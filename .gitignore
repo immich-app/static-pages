@@ -40,6 +40,7 @@ dogfood-output/
 
 # Vitest browser mode
 packages/**/.vitest
+apps/**/.vitest
 
 # Playwright
 apps/**/test-results
