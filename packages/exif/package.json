@@ -1,0 +1,36 @@
+{
+  "name": "@immich/exif",
+  "description": "Interprets raw ExifTool output for Immich",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/immich-app/static-pages.git",
+    "directory": "packages/exif"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build && publint",
+    "test": "vitest --project unit"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "luxon": "^3.6.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.6.2",
+    "geo-tz": "^8.0.0",
+    "publint": "^0.3.0"
+  }
+}

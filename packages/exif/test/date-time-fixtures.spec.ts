@@ -1,0 +1,108 @@
+import geotz from 'geo-tz';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  Confidence,
+  resolveDateTime,
+  RuleId,
+  rules,
+  type DateTimePrecision,
+  type DateTimeResult,
+  type RawTags,
+  type RuleEvent,
+  TraceReason,
+} from '../src/index.js';
+
+type DateTimeFixture = {
+  id: string;
+  scenarios: string[];
+  evidence: {
+    tags: RawTags;
+    sidecarTags: RawTags | null;
+    fileName: string;
+    file: { createdAt: string; modifiedAt: string };
+  };
+  expected: {
+    dateTimeOriginal: string;
+    localDateTime: string;
+    timeZone: string | null;
+    timeZoneSource: string | null;
+    tag: string | null;
+    precision: DateTimePrecision | null;
+    dateConfidence: Confidence;
+    dateConfidenceReasons: TraceReason[];
+    timeZoneConfidence: Confidence;
+    timeZoneConfidenceReasons: TraceReason[];
+    events: RuleEvent[];
+  };
+};
+
+const fixtures = readFileSync(join(import.meta.dirname, 'fixtures/date-time.jsonl'), 'utf8')
+  .trimEnd()
+  .split('\n')
+  .map((line) => JSON.parse(line) as DateTimeFixture);
+
+const RULES_WITHOUT_REAL_FIXTURE = new Set([
+  RuleId.ZoneImmichSidecar,
+  RuleId.SidecarMasksMediaTags,
+  RuleId.ZoneImmichSidecarMismatch,
+  RuleId.ZoneVideoCaptureDelta,
+]);
+
+const lookupTimeZone = (latitude: number, longitude: number) => geotz.find(latitude, longitude)[0];
+
+const resolve = ({ evidence }: DateTimeFixture, ruleList = rules) =>
+  resolveDateTime(
+    {
+      tags: evidence.tags,
+      sidecarTags: evidence.sidecarTags ?? undefined,
+      fileName: evidence.fileName,
+      file: { createdAt: new Date(evidence.file.createdAt), modifiedAt: new Date(evidence.file.modifiedAt) },
+      lookupTimeZone,
+    },
+    { rules: ruleList },
+  );
+
+const toActual = ({ expected }: DateTimeFixture, result: DateTimeResult) => {
+  const trace = new Set(result.trace.map((event) => JSON.stringify(event)));
+  return {
+    dateTimeOriginal: result.dateTimeOriginal.toISOString(),
+    localDateTime: result.localDateTime.toISOString(),
+    timeZone: result.timeZone,
+    timeZoneSource: result.timeZoneSource,
+    tag: result.tag,
+    precision: result.precision,
+    dateConfidence: result.dateConfidence,
+    dateConfidenceReasons: result.dateConfidenceReasons,
+    timeZoneConfidence: result.timeZoneConfidence,
+    timeZoneConfidenceReasons: result.timeZoneConfidenceReasons,
+    events: expected.events.filter((event) => trace.has(JSON.stringify(event))),
+  };
+};
+
+const isUnchanged = (fixture: DateTimeFixture, ruleList: typeof rules) => {
+  try {
+    return JSON.stringify(toActual(fixture, resolve(fixture, ruleList))) === JSON.stringify(fixture.expected);
+  } catch {
+    return false;
+  }
+};
+
+describe('date time real file fixtures (characterisation)', () => {
+  it.each(fixtures.map((fixture) => ({ name: `${fixture.id} ${fixture.scenarios[0]}`, fixture })))(
+    'keeps $name',
+    ({ fixture }) => {
+      expect(toActual(fixture, resolve(fixture))).toEqual(fixture.expected);
+    },
+  );
+
+  it.each(rules.map(({ id }) => id).filter((id) => !RULES_WITHOUT_REAL_FIXTURE.has(id)))(
+    'changes a fixture without %s',
+    (id) => {
+      const withoutRule = rules.filter((rule) => rule.id !== id);
+
+      expect(fixtures.some((fixture) => !isUnchanged(fixture, withoutRule))).toBe(true);
+    },
+  );
+});
