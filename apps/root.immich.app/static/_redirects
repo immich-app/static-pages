@@ -14,3 +14,4 @@
 /img/immich-logo-inline-dark.png https://static.immich.cloud/assets/immich-logo-inline-dark.png 307
 /img/immich-logo-stacked-light.svg https://static.immich.cloud/assets/immich-logo-stacked-light.svg 307
 /img/immich-logo-stacked-dark.svg https://static.immich.cloud/assets/immich-logo-stacked-dark.svg 307
+/tools/datetime-analyzer/inputs/* /200 200

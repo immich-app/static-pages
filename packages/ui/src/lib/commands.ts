@@ -41,6 +41,11 @@ export const CORE_PAGE_COMMANDS = linkCommands([
     href: Constants.Pages.Roadmap,
   },
   {
+    title: 'Tools',
+    description: 'Free tools for setting up Immich and understanding your photos',
+    href: Constants.Pages.Tools,
+  },
+  {
     title: 'Privacy Policy',
     description: 'View how we collect, use, and share information when you use Immich',
     href: Constants.Pages.PrivacyPolicy,
