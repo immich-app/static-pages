@@ -400,6 +400,13 @@
         "websiteUrl": "https://backuparr.com/",
         "sourceCodeUrl": "https://github.com/rsaturns/backuparr",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Smart Albums for Immich",
+        "description": "Albums that fill themselves by rules: person, place, date range, folder or a combination with AND, OR and NOT, kept up to date at every sync. Share them with one overview page per recipient, plus an optional public gallery, tag manager and smart tags. Uses only the Immich API.",
+        "websiteUrl": "https://help.immich.happy-pc.ch/en/smart-albums/overview",
+        "sourceCodeUrl": "https://github.com/rheckly/immich-smart-albums",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
