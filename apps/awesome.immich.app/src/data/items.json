@@ -400,6 +400,12 @@
         "websiteUrl": "https://backuparr.com/",
         "sourceCodeUrl": "https://github.com/rsaturns/backuparr",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich GeoPic",
+        "description": "Georeferencing web app for photos without GPS data. Estimates positions from capture time between geotagged photos and GPX tracks, shows them on a map, and lets you review and save locations to Immich individually or in batches. Also supports reusable places, timestamp correction and time-zone handling. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
