@@ -109,6 +109,6 @@ Lastly, I also finally started making use of the metadata asset samples we've be
 
 ## Next month
 
-Well, that's it for this month. Next month we
+Well, that's it for this month. Next month we plan to release `v4.0.0`! Most of the team are also flying out to Austin for the FUTO Christmas party, which is going to be fun.
 
 As always, if you find the project helpful, you can support us at <https://buy.immich.app/>.
