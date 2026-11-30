@@ -1,12 +1,12 @@
 <script lang="ts">
   import Button from '#lib/components/Button/Button.svelte';
   import IconButton from '#lib/components/IconButton/IconButton.svelte';
-  import type { ActionItem, Color, Shape, Size, Variants } from '#lib/types.js';
+  import type { ActionItem, ActionLink, Color, Shape, Size, Variants } from '#lib/types.js';
   import { isEnabled } from '#lib/utilities/common.js';
   import { mdiPlus } from '@mdi/js';
 
   type Props = {
-    action: ActionItem & { data?: { title?: string } };
+    action: (ActionItem | ActionLink) & { data?: { title?: string } };
     color?: Color;
     shape?: Shape;
     size?: Size;
@@ -15,11 +15,12 @@
   };
 
   const { action, type = 'icon', shape, size, color: colorOverride, variant: variantOverride }: Props = $props();
-  const { title, icon, onAction } = $derived(action);
+  const { title, icon } = $derived(action);
   const common = $derived({
     variant: variantOverride ?? 'ghost',
     color: colorOverride ?? action.color ?? 'secondary',
-    onclick: (event: MouseEvent) => onAction({ action, event }),
+    ...('href' in action && { href: action.href }),
+    ...('onAction' in action && { onclick: (event: MouseEvent) => action.onAction({ action, event }) }),
   });
 </script>
 

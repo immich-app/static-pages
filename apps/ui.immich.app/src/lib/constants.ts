@@ -213,12 +213,13 @@ export const ExampleActions = {
   Link: { title: 'Link', icon: mdiOpenInNew, href: 'https://immich.app/' },
 } satisfies Record<string, ActionItem | ActionLink>;
 
-export const exampleActions: ActionItem[] = [
+export const exampleActions: (ActionItem | ActionLink)[] = [
   ExampleActions.Share,
   ExampleActions.Copy,
   ExampleActions.Download,
   ExampleActions.Edit,
   ExampleActions.Delete,
+  ExampleActions.Link,
 ];
 
 export const exampleMenuItems: MenuItems = [
