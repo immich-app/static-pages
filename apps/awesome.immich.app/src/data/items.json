@@ -5,6 +5,12 @@
     "types": ["client", "clients"],
     "projects": [
       {
+        "title": "Reframe: a native Android Immich slideshow",
+        "description": "Usable as the main (home screen) app on Android photo frames (Frameo), or as screen saver on smart TVs and phones. Connects directly to your Immich server, allowing you to select albums and people to show. Options: daily timer, Ken Burns effect, focus crop around faces, pair up photos with mismatched orientation, and more.",
+        "sourceCodeUrl": "https://github.com/vanviegen/reframe#reframe",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Ethwood Photos for iOS",
         "description": "A native iPhone app for Immich that feels like it shipped with iOS. Your iPhone and server libraries live in one fluid timeline, backups run quietly in the background without ever uploading twice, and a built-in photo and video editor keeps your HDR and Dolby Vision intact. Browse everything offline, too.",
         "sourceCodeUrl": "https://github.com/Arrnav/photos-app",
