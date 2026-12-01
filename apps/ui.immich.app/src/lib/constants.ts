@@ -7,7 +7,6 @@ import {
   toastManager,
   type ActionItem,
   type ActionItemHandler,
-  type ActionLink,
   type CarouselImageItem,
   type IconLike,
   type MenuItems,
@@ -211,9 +210,9 @@ export const ExampleActions = {
   Download: { title: 'Download', icon: mdiDownload, onAction },
   Delete: { title: 'Delete', icon: mdiTrashCanOutline, color: 'danger', onAction },
   Link: { title: 'Link', icon: mdiOpenInNew, href: 'https://immich.app/' },
-} satisfies Record<string, ActionItem | ActionLink>;
+} satisfies Record<string, ActionItem>;
 
-export const exampleActions: (ActionItem | ActionLink)[] = [
+export const exampleActions: ActionItem[] = [
   ExampleActions.Share,
   ExampleActions.Copy,
   ExampleActions.Download,

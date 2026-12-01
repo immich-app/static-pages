@@ -1,7 +1,6 @@
 import { goto } from '$app/navigation';
 import {
   MenuItemType,
-  type ActionLink,
   type GithubLinkProps,
   type GithubLinkType,
   type IfLike,
@@ -147,8 +146,6 @@ export type ArticleMetadata = {
 export const isMenuItemType = (item: MenuItem): item is MenuItemType => {
   return item === MenuItemType.Divider;
 };
-
-export const isActionLink = (item: MenuItem): item is ActionLink => typeof item === 'object' && 'href' in item;
 
 export const resolveMetadata = (site: Metadata, page?: Metadata, article?: ArticleMetadata) => {
   const title = page ? `${page.title} | ${site.title}` : site.title;

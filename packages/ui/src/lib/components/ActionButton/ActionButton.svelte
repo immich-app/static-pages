@@ -1,12 +1,12 @@
 <script lang="ts">
   import Button from '#lib/components/Button/Button.svelte';
   import IconButton from '#lib/components/IconButton/IconButton.svelte';
-  import type { ActionItem, ActionLink, Color, Shape, Size, Variants } from '#lib/types.js';
+  import type { ActionItem, Color, Shape, Size, Variants } from '#lib/types.js';
   import { isEnabled } from '#lib/utilities/common.js';
   import { mdiPlus } from '@mdi/js';
 
   type Props = {
-    action: (ActionItem | ActionLink) & { data?: { title?: string } };
+    action: ActionItem & { data?: { title?: string } };
     color?: Color;
     shape?: Shape;
     size?: Size;
@@ -20,7 +20,7 @@
     variant: variantOverride ?? 'ghost',
     color: colorOverride ?? action.color ?? 'secondary',
     ...('href' in action && { href: action.href }),
-    ...('onAction' in action && { onclick: (event: MouseEvent) => action.onAction({ action, event }) }),
+    ...('onAction' in action && { onclick: (event: MouseEvent) => action.onAction?.({ action, event }) }),
   });
 </script>
 

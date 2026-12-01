@@ -2,20 +2,20 @@ import { defaultProvider } from '#lib/services/command-palette-manager.svelte.js
 import { screencastManager } from '#lib/services/screencast-manager.svelte.js';
 import { themeManager } from '#lib/services/theme-manager.svelte.js';
 import { Constants } from '#lib/site/constants.js';
-import { ThemePreference, type ActionItem, type LinkItem } from '#lib/types.js';
-import { isExternalLink, navigateTo, resolveUrl } from '#lib/utilities/common.js';
+import { ThemePreference, type ActionItem } from '#lib/types.js';
+import { isExternalLink, resolveUrl } from '#lib/utilities/common.js';
 import { mdiKeyboard, mdiOpenInNew, mdiThemeLightDark } from '@mdi/js';
 
-export const linkCommands = (items: LinkItem[]): ActionItem[] => {
+export const linkCommands = (items: (ActionItem & {href: string})[]): ActionItem[] => {
   return items.map((item) => linkCommand(item));
 };
 
-export const linkCommand = (item: LinkItem): ActionItem => ({
+export const linkCommand = (item: (ActionItem & {href: string})): ActionItem => ({
   icon: isExternalLink(resolveUrl(item.href)) ? mdiOpenInNew : undefined,
   iconClass: 'text-indigo-700 dark:text-indigo-200',
   title: item.title,
   description: item.description,
-  onAction: () => navigateTo(item.href),
+  href: item.href,
   text: item.href,
 });
 

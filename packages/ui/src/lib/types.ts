@@ -361,7 +361,7 @@ export enum MenuItemType {
   Divider = 'divider',
 }
 
-export type MenuItem = ActionItem | ActionLink | MenuItemType | undefined;
+export type MenuItem = ActionItem | MenuItemType | undefined;
 export type MenuItems = MenuItem[];
 
 export type MenuProps = {
@@ -405,12 +405,6 @@ export type ActionItemHandler<T extends ActionItem = ActionItem> = (
   actionEvent: ActionEvent<T>,
 ) => unknown | Promise<unknown>;
 
-export type LinkItem = {
-  title: string;
-  description: string;
-  href: string;
-};
-
 export type ActionItemTag = {
   value: string;
   color?: Color;
@@ -418,19 +412,20 @@ export type ActionItemTag = {
   class?: string;
 };
 
-type ActionBase = IfLike & {
+interface ActionItemFunction {
+  onAction: ActionItemHandler;
+}
+interface ActionItemLink {
+  onAction?: ActionItemHandler;
+  href: string;
+}
+
+export type ActionItem = IfLike & (ActionItemFunction | ActionItemLink) & {
   title: string;
   description?: string;
   color?: Color;
   icon?: IconLike;
   iconClass?: string;
-};
-
-export type ActionLink = ActionBase & {
-  href: string;
-};
-
-export type ActionItem = ActionBase & {
   /**
   renders as badges on the item
   */
@@ -443,7 +438,6 @@ export type ActionItem = ActionBase & {
   text that should be highlighted as a match
   */
   highlights?: string[];
-  onAction: ActionItemHandler;
   shortcuts?: MaybeArray<Shortcut>;
   shortcutOptions?: { ignoreInputFields?: boolean; preventDefault?: boolean };
 };
@@ -513,7 +507,7 @@ export type ControlBarProps = {
 } & HTMLAttributes<HTMLElement>;
 
 export type ActionBarProps = ControlBarProps & {
-  actions?: (ActionItem | ActionLink)[];
+  actions?: ActionItem[];
   overflowActions?: MenuItems;
 };
 
