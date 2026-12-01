@@ -1,11 +1,5 @@
 import { goto } from '$app/navigation';
-import {
-  MenuItemType,
-  type GithubLinkProps,
-  type GithubLinkType,
-  type IfLike,
-  type MenuItem,
-} from '#lib/types.js';
+import { MenuItemType, type GithubLinkProps, type GithubLinkType, type IfLike, type MenuItem } from '#lib/types.js';
 import type { DateTime } from 'luxon';
 
 export type QueryValue = number | string;

@@ -20,7 +20,7 @@
     variant: variantOverride ?? 'ghost',
     color: colorOverride ?? action.color ?? 'secondary',
     ...('href' in action && { href: action.href }),
-    onclick: (event: MouseEvent) => action.onAction?.({ action, event })
+    onclick: (event: MouseEvent) => action.onAction?.({ action, event }),
   });
 </script>
 

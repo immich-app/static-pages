@@ -6,11 +6,11 @@ import { ThemePreference, type ActionItem } from '#lib/types.js';
 import { isExternalLink, resolveUrl } from '#lib/utilities/common.js';
 import { mdiKeyboard, mdiOpenInNew, mdiThemeLightDark } from '@mdi/js';
 
-export const linkCommands = (items: (ActionItem & {href: string})[]): ActionItem[] => {
+export const linkCommands = (items: (ActionItem & { href: string })[]): ActionItem[] => {
   return items.map((item) => linkCommand(item));
 };
 
-export const linkCommand = (item: (ActionItem & {href: string})): ActionItem => ({
+export const linkCommand = (item: ActionItem & { href: string }): ActionItem => ({
   icon: isExternalLink(resolveUrl(item.href)) ? mdiOpenInNew : undefined,
   iconClass: 'text-indigo-700 dark:text-indigo-200',
   title: item.title,

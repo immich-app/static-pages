@@ -420,27 +420,28 @@ interface ActionItemLink {
   href: string;
 }
 
-export type ActionItem = IfLike & (ActionItemFunction | ActionItemLink) & {
-  title: string;
-  description?: string;
-  color?: Color;
-  icon?: IconLike;
-  iconClass?: string;
-  /**
-  renders as badges on the item
-  */
-  tags?: Array<string | ActionItemTag>;
-  /**
-  searchable text in addition to title, tags, and description
-  */
-  text?: string | string[];
-  /**
-  text that should be highlighted as a match
-  */
-  highlights?: string[];
-  shortcuts?: MaybeArray<Shortcut>;
-  shortcutOptions?: { ignoreInputFields?: boolean; preventDefault?: boolean };
-};
+export type ActionItem = IfLike &
+  (ActionItemFunction | ActionItemLink) & {
+    title: string;
+    description?: string;
+    color?: Color;
+    icon?: IconLike;
+    iconClass?: string;
+    /**
+    renders as badges on the item
+    */
+    tags?: Array<string | ActionItemTag>;
+    /**
+    searchable text in addition to title, tags, and description
+    */
+    text?: string | string[];
+    /**
+    text that should be highlighted as a match
+    */
+    highlights?: string[];
+    shortcuts?: MaybeArray<Shortcut>;
+    shortcutOptions?: { ignoreInputFields?: boolean; preventDefault?: boolean };
+  };
 
 export type TableOfContentsItem = {
   id: string;
