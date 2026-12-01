@@ -77,8 +77,6 @@ After trying several different node.js file scanning and walking libraries we de
 
 With that and some other optimizations within Immich itself, we managed to make rescans about \~10x faster. While testing we couldn’t even import a 10 million asset library because main crashed, running out of memory, but the new library handles it with ease. Test it out and let us know what you think!
 
-## Roadmap update
-
 ## Releases
 
 - [v3.4.0](https://github.com/immich-app/immich/releases/tag/v3.4.0) - workflow improvements, JPEG XL support, tags on mobile, security and bug fixes
