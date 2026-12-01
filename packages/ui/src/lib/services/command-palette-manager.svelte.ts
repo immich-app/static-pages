@@ -221,7 +221,7 @@ class CommandPaletteManager {
         event.preventDefault();
       }
 
-      action?.onAction?.({ action, event });
+      await action?.onAction?.({ action, event });
       if ('href' in action) {
         await navigateTo(action.href);
       }
