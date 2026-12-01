@@ -20,7 +20,7 @@
   };
 
   const items: MenuItems = [
-    { title: 'Edit album', icon: mdiPencilOutline, href: '#' },
+    { title: 'Edit album', icon: mdiPencilOutline, href: 'https://immich.app/' },
     { title: 'Share', icon: mdiShareVariant, onAction },
     { title: 'Download', icon: mdiDownload, onAction },
     MenuItemType.Divider,
