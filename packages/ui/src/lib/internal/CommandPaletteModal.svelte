@@ -128,7 +128,7 @@
               <CommandPaletteItem
                 {item}
                 selected={commandPaletteManager.isSelected(item)}
-                onSelect={(event) => onClose({ action: item, event })}
+                {onClose}
               />
             {/each}
           </div>
