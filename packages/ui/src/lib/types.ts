@@ -84,7 +84,7 @@ export type IconProps = {
 
 type ButtonOrAnchor =
   | ({ href?: never } & Omit<HTMLButtonAttributes, 'color' | 'size'>)
-  | ({ href: string } & Omit<HTMLAnchorAttributes, 'color' | 'size'>);
+  | ({ href: string } & Omit<HTMLAnchorAttributes, 'color' | 'size'> & { disabled?: boolean });
 
 type ButtonBase = {
   size?: Size;
