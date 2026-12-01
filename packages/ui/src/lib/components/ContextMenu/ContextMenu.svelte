@@ -145,7 +145,7 @@
                       <Link
                         underline={false}
                         {...props}
-                        onClick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
+                        onclick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
                         href={item.href}
                         class={itemStyles({ color: item.color, inset: true })}
                       >
@@ -176,7 +176,7 @@
                             <Link
                               underline={false}
                               {...props}
-                              onClick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
+                              onclick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
                               href={item.href}
                               class={itemStyles({ color: item.color })}
                             >
