@@ -300,6 +300,12 @@
         "description": "MCP server that lets AI assistants (ChatGPT, Claude and other MCP clients) search, view, organize and upload to your Immich library, limited to the albums you allow with allow/exclude lists. Uses only the Immich API with a scoped key; deletes go to trash.",
         "sourceCodeUrl": "https://github.com/mikesimone/immich-mcp",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "ImmiScan",
+        "description": "Turn flatbed scans into an organised Immich library. ImmiScan combines multi-photo cropping, straightening, review, tagging and import in one container with a keyboard-friendly web interface.",
+        "sourceCodeUrl": "https://github.com/afalzon/ImmiScan",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
