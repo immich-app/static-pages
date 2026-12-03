@@ -411,7 +411,7 @@
         "title": "Skimmer",
         "description": "Skim curate fast over hundreds of files",
         "websiteUrl": "https://blog.marcelloavila.com/tools/skimmer/",
-        "sourceCodeUrl": "https://github.com/MarAvFe/skimmer",
+        "sourceCodeUrl": "https://github.com/MarAvFe/immich-skimmer",
         "tags": ["Vibe-Coded"]
       }
     ]
