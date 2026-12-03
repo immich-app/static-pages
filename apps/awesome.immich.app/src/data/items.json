@@ -82,7 +82,7 @@
         "sourceCodeUrl": "https://github.com/alangrainger/immich-public-proxy"
       },
       {
-        "title": "Immich Public Proxy by danibram",
+        "title": "Immich Lightweight Proxy",
         "description": "Lightweight proxy for Immich share links with a photo and video gallery, guest uploads, and bulk ZIP downloads. It respects the upload and download permissions set on each link.",
         "sourceCodeUrl": "https://github.com/danibram/immich-proxy-go"
       },
