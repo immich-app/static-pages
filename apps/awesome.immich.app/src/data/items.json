@@ -41,6 +41,12 @@
         "sourceCodeUrl": "https://github.com/Kartax/immich-desktop-app"
       },
       {
+        "title": "immich desktop (Qt)",
+        "description": "Unofficial native Qt desktop client for Windows, Linux and macOS: Immich-style timeline, explore, albums, search, folder sync with optional per-folder albums, upload/download, video streaming and system tray. Snap, AppImage, .deb, AUR and Windows installers. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/hdmain/immich-desktop",
+        "websiteUrl": "https://github.com/hdmain/immich-desktop#readme"
+      },
+      {
         "title": "Immich Kiosk",
         "description": "Highly configurable slideshows for displaying Immich assets on browsers and devices.",
         "websiteUrl": "https://immichkiosk.app",
