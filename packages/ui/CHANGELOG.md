@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.96.0](https://github.com/immich-app/static-pages/compare/ui-v0.95.1...ui-v0.96.0) (2026-12-04)
+
+
+### Features
+
+* Allow any action to be a link ([#1033](https://github.com/immich-app/static-pages/issues/1033)) ([a5bba60](https://github.com/immich-app/static-pages/commit/a5bba60a6bff689a47b298ced83b2f0aec5fc355))
+
 ## [0.95.1](https://github.com/immich-app/static-pages/compare/ui-v0.95.0...ui-v0.95.1) (2026-11-25)
 
 
