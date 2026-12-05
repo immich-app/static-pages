@@ -152,6 +152,12 @@
         "websiteUrl": "https://immich-samsungtv.app",
         "sourceCodeUrl": "https://github.com/rfsmason/immich-tv-for-samsung",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Foldergram",
+        "description": "Self-hosted photo and video gallery with an Instagram-style feed. Browse selected Immich albums and folders through a read-only API connection, alongside local media. Reuses Immich thumbnails, previews and video playback files.",
+        "websiteUrl": "https://foldergram.app/",
+        "sourceCodeUrl": "https://github.com/foldergram/foldergram"
       }
     ]
   },
