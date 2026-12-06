@@ -47,6 +47,7 @@
   <ActionButton action={ExampleActions.Share} />
   <ActionButton action={ExampleActions.Delete} />
   <ActionButton action={ExampleActions.Download} variant="filled" color="primary" />
+  <ActionButton action={ExampleActions.Link} />
 </div>
 
 <Heading size="small" class="mt-6 mb-2">Buttons</Heading>
@@ -56,6 +57,7 @@
   <ActionButton type="button" action={ExampleActions.Share} />
   <ActionButton type="button" action={ExampleActions.Delete} />
   <ActionButton type="button" action={ExampleActions.Download} variant="filled" color="primary" />
+  <ActionButton type="button" action={ExampleActions.Link} />
 </div>
 
 <CommandPaletteDefaultProvider name="Example action" actions={[DeleteWithShortcuts]} />

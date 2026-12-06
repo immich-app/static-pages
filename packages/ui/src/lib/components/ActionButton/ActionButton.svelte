@@ -15,11 +15,12 @@
   };
 
   const { action, type = 'icon', shape, size, color: colorOverride, variant: variantOverride }: Props = $props();
-  const { title, icon, onAction } = $derived(action);
+  const { title, icon } = $derived(action);
   const common = $derived({
     variant: variantOverride ?? 'ghost',
     color: colorOverride ?? action.color ?? 'secondary',
-    onclick: (event: MouseEvent) => onAction({ action, event }),
+    ...('href' in action && { href: action.href }),
+    onclick: (event: MouseEvent) => action.onAction?.({ action, event }),
   });
 </script>
 
