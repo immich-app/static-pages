@@ -517,6 +517,37 @@ type: release
   });
 
   describe('markdown', () => {
+    it('should drop the backslash lines outline writes for empty paragraphs, keeping hard breaks', async () => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: String.raw`---
+title: Test
+slug: test
+type: release
+---
+
+* Passkeys
+
+
+\
+## What's Changed
+
+first
+
+\
+
+second\
+third`,
+      });
+
+      await sut.run(POST_URL);
+
+      const body = systemMock.write.mock.calls[0][1];
+      expect(body).toContain("- Passkeys\n\n## What's Changed\n\nfirst\n\nsecond\\\nthird\n");
+      expect(body).not.toContain('\\\\');
+    });
+
     it('should not escape angle-bracket placeholders with a backslash', async () => {
       outlineMock.getDocument.mockResolvedValue({
         id: 'post-id-1',
