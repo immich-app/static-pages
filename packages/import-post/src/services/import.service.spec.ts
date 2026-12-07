@@ -538,5 +538,29 @@ type: release
       );
       expect(systemMock.write).toHaveBeenCalledWith(expect.any(String), expect.not.stringContaining(String.raw`\<`));
     });
+
+    it('should straighten smart quotes in markup, which would otherwise break svelte', async () => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: `---
+title: Test
+slug: test
+type: release
+---
+
+<script>
+  import { Button } from ‘@immich/ui’;
+</script>
+
+<Button color=”secondary” href=”/blog/v4-migration”>Read the “migration guide”</Button>`,
+      });
+
+      await sut.run(POST_URL);
+
+      const body = systemMock.write.mock.calls[0][1];
+      expect(body).toContain(`import { Button } from '@immich/ui';`);
+      expect(body).toContain('<Button color="secondary" href="/blog/v4-migration">Read the “migration guide”</Button>');
+    });
   });
 });
