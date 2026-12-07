@@ -6,7 +6,7 @@ import remarkStringify from 'remark-stringify';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 import { Document, isSeq, parse, Scalar, visit as visitYaml } from 'yaml';
-import { ATTACHMENT_PREFIX, DATE_ONLY, PIPELINE_VERSION } from '../constants.js';
+import { ATTACHMENT_PREFIX, DATE_ONLY, MARKUP, PIPELINE_VERSION, SMART_QUOTES } from '../constants.js';
 import type { ConfigRepository } from '../repositories/config.repository.js';
 import type { MediaRepository } from '../repositories/media.repository.js';
 import type { OutlineRepository } from '../repositories/outline.repository.js';
@@ -109,6 +109,11 @@ const relinkBareUrls = (document: MarkdownDocument): void => {
   });
 };
 
+const straightenMarkupQuotes = (content: string): string =>
+  content.replaceAll(MARKUP, (markup) =>
+    Array.from(markup, (character) => SMART_QUOTES[character] ?? character).join(''),
+  );
+
 export class ImportService {
   constructor(
     private readonly configRepository: ConfigRepository,
@@ -156,7 +161,7 @@ export class ImportService {
       return `${r2.publicUrl}/${key}`;
     };
 
-    const document = markdown.parse(content);
+    const document = markdown.parse(straightenMarkupQuotes(content));
     relinkBareUrls(document);
     const firstAsCover = postType !== 'release';
 

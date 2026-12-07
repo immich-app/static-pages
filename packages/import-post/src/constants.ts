@@ -9,3 +9,12 @@ export const PIPELINE_VERSION = 'v5';
 
 // An open import PR references its uploads only on its branch, so recent objects are never stale.
 export const CLEANUP_GRACE_DAYS = 30;
+
+export const MARKUP = /<script\b[\s\S]*?<\/script>|<\/?[A-Za-z][^<>]*>/g;
+
+export const SMART_QUOTES: Record<string, string> = {
+  '‘': "'",
+  '’': "'",
+  '“': '"',
+  '”': '"',
+};
