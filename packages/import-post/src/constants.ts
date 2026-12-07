@@ -18,3 +18,5 @@ export const SMART_QUOTES: Record<string, string> = {
   '“': '"',
   '”': '"',
 };
+
+export const OUTLINE_EMPTY_PARAGRAPH = '\\';
