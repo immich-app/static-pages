@@ -82,6 +82,12 @@
         "sourceCodeUrl": "https://github.com/alangrainger/immich-public-proxy"
       },
       {
+        "title": "Immich Lightweight Proxy",
+        "description": "Lightweight proxy for Immich share links with a photo and video gallery, guest uploads, and bulk ZIP downloads. It respects the upload and download permissions set on each link.",
+        "sourceCodeUrl": "https://github.com/danibram/immich-proxy-go",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Immich Event Gallery",
         "description": "Password-protected photo portal for event guests, forked from Immich Public Proxy. Guests enter a password or scan a QR code and land directly in their album. Includes printable QR cards, photo removal requests and brute-force protection.",
         "sourceCodeUrl": "https://github.com/PottiMc/immich-event-gallery",
