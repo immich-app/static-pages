@@ -418,6 +418,12 @@
         "description": "Finds the plant photos in your Immich library, boxes each plant with its own bundled detector (even in a crowded shot of pots) and groups similar plants into named collections, with BioCLIP-2 species suggestions, species/genus/family views, a map and smart-album sync. Docker (CPU-only) or native on Apple Silicon.",
         "sourceCodeUrl": "https://github.com/cxcxcxcx/botanisense-for-immich",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Quick Rate",
+        "description": "Web app for rating a whole library quickly, folder by folder: one large photo with its neighbours, 1-5 stars by keyboard, click or swipe, filters, videos and several accounts per session. Every user signs in with their own scoped API key; uses only the Immich API and cannot delete anything.",
+        "sourceCodeUrl": "https://github.com/Coernel82/immich-quick-rate",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
