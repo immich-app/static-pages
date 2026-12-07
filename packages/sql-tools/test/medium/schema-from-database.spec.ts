@@ -27,4 +27,14 @@ describe('schemaFromDatabase', () => {
     const schema = await db.schemaFromDatabase();
     expect({ ...schema, databaseName: 'postgres', extensions: [] }).toMatchSnapshot();
   });
+
+  it('should read enum values in their declared order', async () => {
+    await sql
+      .raw(`CREATE TYPE "enum1" AS ENUM ('c', 'b'); ALTER TYPE "enum1" ADD VALUE 'a' BEFORE 'b';`)
+      .execute(db.kysely);
+
+    const schema = await db.schemaFromDatabase();
+
+    expect(schema.enums).toEqual([{ name: 'enum1', values: ['c', 'a', 'b'], synchronize: true }]);
+  });
 });
