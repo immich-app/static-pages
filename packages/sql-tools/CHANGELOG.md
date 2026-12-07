@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/immich-app/static-pages/compare/sql-tools-v0.8.0...sql-tools-v0.8.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **sql-tools:** read enum values in sort order ([#1049](https://github.com/immich-app/static-pages/issues/1049)) ([a9266c9](https://github.com/immich-app/static-pages/commit/a9266c9cfc08de4acdde932da965de5d69690d7f))
+
 ## [0.8.0](https://github.com/immich-app/static-pages/compare/sql-tools-v0.7.1...sql-tools-v0.8.0) (2026-11-26)
 
 
