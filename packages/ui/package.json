@@ -77,7 +77,7 @@
     "tailwind-variants": "^4.0.0"
   },
   "volta": {
-    "node": "26.13.1"
+    "node": "26.14.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
