@@ -240,7 +240,7 @@
       },
       {
         "title": "immichpy",
-        "description": "The stable, typed Python API layer for Immich automation and integrations.",
+        "description": "Typed Python client and CLI for the Immich API.",
         "websiteUrl": "https://immichpy.timonrieger.de",
         "sourceCodeUrl": "https://github.com/timonrieger/immichpy"
       },
