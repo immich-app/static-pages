@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.96.1](https://github.com/immich-app/static-pages/compare/ui-v0.96.0...ui-v0.96.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ui:** select option key collision ([#1065](https://github.com/immich-app/static-pages/issues/1065)) ([a0ae622](https://github.com/immich-app/static-pages/commit/a0ae62268248a8faf28ad6256295dd6fa6127866))
+
 ## [0.96.0](https://github.com/immich-app/static-pages/compare/ui-v0.95.1...ui-v0.96.0) (2026-12-04)
 
 
