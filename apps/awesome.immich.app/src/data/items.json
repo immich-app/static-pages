@@ -431,6 +431,12 @@
         "description": "Web app for rating a whole library quickly, folder by folder: one large photo with its neighbours, 1-5 stars by keyboard, click or swipe, filters, videos and several accounts per session. Every user signs in with their own scoped API key; uses only the Immich API and cannot delete anything.",
         "sourceCodeUrl": "https://github.com/Coernel82/immich-quick-rate",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immichbettersearch",
+        "description": "Smart search in 38 European languages: a small proxy in front of Immich's smart search fixes typos, translates the query to English with local OPUS-MT models and adds date and place filters. Falls back to plain Immich search if it is down. Uses only the Immich API and runs fully offline; Docker add-on.",
+        "sourceCodeUrl": "https://github.com/NikoProV1/immichbettersearch",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
