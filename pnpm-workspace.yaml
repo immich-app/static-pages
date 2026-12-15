@@ -27,3 +27,7 @@ verifyDepsBeforeRun: install
 
 overrides:
   svelte-highlight: 7.27.1
+
+minimumReleaseAgeExclude:
+  - '@futo-org/*'
+  - '@immich/*'
