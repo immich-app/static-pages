@@ -556,8 +556,8 @@ importers:
   apps/datasets.immich.app/backend:
     dependencies:
       '@tsndr/cloudflare-worker-jwt':
-        specifier: ^3.2.0
-        version: 3.2.4
+        specifier: ^4.0.0
+        version: 4.0.0
       class-transformer:
         specifier: ^0.5.1
         version: 0.5.1
@@ -2501,8 +2501,9 @@ packages:
   '@tokenizer/token@0.3.0':
     resolution: {integrity: sha512-OvjF+z51L3ov0OyAU0duzsYuvO01PH7x4t6DJx+guahgTnBHkhJdG7soQeTSFLWN3efnHyibZ4Z8l2EuWwJN3A==}
 
-  '@tsndr/cloudflare-worker-jwt@3.2.4':
-    resolution: {integrity: sha512-AMOPcdnZHobth8EivV+kAX55+TQAUvHQ9Aycxi6vxEZLJrkQVEEK6oltHtf++uYnSq5jBfXE51vLu8aeWbUL9A==}
+  '@tsndr/cloudflare-worker-jwt@4.0.0':
+    resolution: {integrity: sha512-thY0IthK5CtBCQIrW9YPLK6Ey8FZ+ko3wPa1GjLJCdFbEGNr2N7eBMdQDMDGQf4oSXABez8U8ibp4DoX+OAM7A==}
+    engines: {node: '>=18'}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -6181,7 +6182,7 @@ snapshots:
 
   '@tokenizer/token@0.3.0': {}
 
-  '@tsndr/cloudflare-worker-jwt@3.2.4': {}
+  '@tsndr/cloudflare-worker-jwt@4.0.0': {}
 
   '@types/chai@5.2.3':
     dependencies:
