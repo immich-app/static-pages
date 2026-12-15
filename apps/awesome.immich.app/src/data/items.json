@@ -165,6 +165,13 @@
         "websiteUrl": "https://immich-samsungtv.app",
         "sourceCodeUrl": "https://github.com/rfsmason/immich-tv-for-samsung",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "atrium",
+        "description": "Native Android photo frame and screensaver for tablets. Registers a real Android DreamService, so the system starts the slideshow when the tablet is docked or charging, and talks to Immich v3 directly with an API key: no WebView, no proxy, no companion server. Album stories, memories, videos, smart crop, photo details and overlays, a night sleep window with a dim clock and burn-in protection for 24/7 display use.",
+        "websiteUrl": "https://neoscaler.github.io/atrium/",
+        "sourceCodeUrl": "https://github.com/neoscaler/atrium",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
