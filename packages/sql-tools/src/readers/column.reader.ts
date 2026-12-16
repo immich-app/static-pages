@@ -54,7 +54,11 @@ export const readColumns: Reader = async (ctx, db) => {
     .select((eb) => [
       'pg_type.typname as name',
       jsonArrayFrom(
-        eb.selectFrom('pg_enum as e').select(['e.enumlabel as value']).whereRef('e.enumtypid', '=', 'pg_type.oid'),
+        eb
+          .selectFrom('pg_enum as e')
+          .select(['e.enumlabel as value'])
+          .whereRef('e.enumtypid', '=', 'pg_type.oid')
+          .orderBy('e.enumsortorder'),
       ).as('values'),
     ])
     .execute();
