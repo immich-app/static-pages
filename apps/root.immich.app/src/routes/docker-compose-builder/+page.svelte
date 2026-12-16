@@ -40,7 +40,6 @@
     Text,
     toastManager,
     type ActionItem,
-    type ActionLink,
   } from '@immich/ui';
   import {
     mdiArrowLeft,
@@ -213,19 +212,19 @@
   const SOURCE_URL = 'https://github.com/immich-app/static-pages/tree/main/apps/root.immich.app/src/lib/compose';
   const ISSUE_URL = 'https://github.com/immich-app/static-pages/issues/new';
 
-  const Source: ActionLink = {
+  const Source: ActionItem = {
     title: 'View source',
     icon: siGithub,
     href: SOURCE_URL,
   };
 
-  const ReportIssue: ActionLink = {
+  const ReportIssue: ActionItem = {
     title: 'Report a problem',
     icon: mdiBugOutline,
     href: ISSUE_URL,
   };
 
-  const About: ActionLink = {
+  const About: ActionItem = {
     title: 'About',
     icon: mdiInformationOutline,
     href: '/blog/docker-compose-builder',

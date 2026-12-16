@@ -232,7 +232,7 @@
           <Icon icon={mdiArrowUp} />
         </Select.ScrollUpButton>
         <Select.Viewport>
-          {#each options as { value, label, disabled }, i (i + value)}
+          {#each options as { value, label, disabled }, i (`${i}:${value}`)}
             <Select.Item class={cleanClass(itemStyles({ size, disabled }))} {value} {label} {disabled}>
               {#snippet children({ selected })}
                 <div class="flex items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors">

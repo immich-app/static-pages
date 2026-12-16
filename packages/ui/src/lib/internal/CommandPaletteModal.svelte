@@ -125,11 +125,7 @@
         {#if commandPaletteManager.results.length > 0}
           <div class="flex flex-col">
             {#each items as item (item.id)}
-              <CommandPaletteItem
-                {item}
-                selected={commandPaletteManager.isSelected(item)}
-                onSelect={(event) => onClose({ action: item, event })}
-              />
+              <CommandPaletteItem {item} selected={commandPaletteManager.isSelected(item)} {onClose} />
             {/each}
           </div>
         {/if}

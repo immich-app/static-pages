@@ -1,6 +1,6 @@
 {
   "name": "@immich/ui",
-  "version": "0.95.1",
+  "version": "0.96.1",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -77,7 +77,7 @@
     "tailwind-variants": "^4.0.0"
   },
   "volta": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
