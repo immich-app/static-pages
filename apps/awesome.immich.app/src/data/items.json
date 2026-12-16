@@ -450,6 +450,13 @@
         "description": "Smart search in 38 European languages: a small proxy in front of Immich's smart search fixes typos, translates the query to English with local OPUS-MT models and adds date and place filters. Falls back to plain Immich search if it is down. Uses only the Immich API and runs fully offline; Docker add-on.",
         "sourceCodeUrl": "https://github.com/NikoProV1/immichbettersearch",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Smart Albums for Immich",
+        "description": "Albums that fill themselves by rules: person, place, date range, folder or a combination with AND, OR and NOT, kept up to date at every sync. Share them with one overview page per recipient, plus an optional public gallery, tag manager and smart tags. Uses only the Immich API.",
+        "websiteUrl": "https://help.immich.happy-pc.ch/en/smart-albums/overview",
+        "sourceCodeUrl": "https://github.com/rheckly/immich-smart-albums",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
