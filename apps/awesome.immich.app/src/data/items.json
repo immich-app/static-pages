@@ -178,6 +178,13 @@
         "description": "Self-hosted photo and video gallery with an Instagram-style feed. Browse selected Immich albums and folders through a read-only API connection, alongside local media. Reuses Immich thumbnails, previews and video playback files.",
         "websiteUrl": "https://foldergram.app/",
         "sourceCodeUrl": "https://github.com/foldergram/foldergram"
+      },
+      {
+        "title": "Retrace for Immich",
+        "description": "Your photos on a map and a timeline: see where you've been, and replay a trip photo by photo along its route.",
+        "websiteUrl": "https://immich-retrace-demo.holoskii.me",
+        "sourceCodeUrl": "https://github.com/holoskii/immich-retrace",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
