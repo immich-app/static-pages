@@ -17,9 +17,9 @@
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.0.0",
     "@tailwindcss/vite": "^4.2.2",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitest/browser": "^4.1.0",
+    "@vitest/browser": "^5.0.0",
     "dotenv": "^18.0.0",
     "globals": "^17.0.0",
     "playwright": "^1.55.1",
@@ -28,7 +28,7 @@
     "tailwindcss": "^4.2.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.0.12",
-    "vitest": "^4.1.0",
+    "vitest": "^5.0.0",
     "vitest-browser-svelte": "^3.0.0"
   },
   "dependencies": {
@@ -36,7 +36,7 @@
     "@mdi/js": "^7.4.47",
     "simple-icons": "^16.0.0",
     "svelte-highlight": "^7.8.4",
-    "tailwind-variants": "^3.1.1"
+    "tailwind-variants": "^4.0.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",

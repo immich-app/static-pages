@@ -1,5 +1,105 @@
 # Changelog
 
+## [0.96.1](https://github.com/immich-app/static-pages/compare/ui-v0.96.0...ui-v0.96.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ui:** select option key collision ([#1065](https://github.com/immich-app/static-pages/issues/1065)) ([a0ae622](https://github.com/immich-app/static-pages/commit/a0ae62268248a8faf28ad6256295dd6fa6127866))
+
+## [0.96.0](https://github.com/immich-app/static-pages/compare/ui-v0.95.1...ui-v0.96.0) (2026-12-04)
+
+
+### Features
+
+* Allow any action to be a link ([#1033](https://github.com/immich-app/static-pages/issues/1033)) ([a5bba60](https://github.com/immich-app/static-pages/commit/a5bba60a6bff689a47b298ced83b2f0aec5fc355))
+
+## [0.95.1](https://github.com/immich-app/static-pages/compare/ui-v0.95.0...ui-v0.95.1) (2026-11-25)
+
+
+### Bug Fixes
+
+* **ui:** controlled select ([#1023](https://github.com/immich-app/static-pages/issues/1023)) ([ba71163](https://github.com/immich-app/static-pages/commit/ba71163aa1110c89fa8a90763909254a0d042db8))
+
+## [0.95.0](https://github.com/immich-app/static-pages/compare/ui-v0.94.0...ui-v0.95.0) (2026-11-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** stacked modals ([#1015](https://github.com/immich-app/static-pages/issues/1015))
+
+### Features
+
+* **ui:** button group component ([#1000](https://github.com/immich-app/static-pages/issues/1000)) ([78518a5](https://github.com/immich-app/static-pages/commit/78518a55273a421707d8a1b5515d060c88059ce1))
+
+
+### Bug Fixes
+
+* **ui:** carousel navigation in RTL ([#1011](https://github.com/immich-app/static-pages/issues/1011)) ([3bc493a](https://github.com/immich-app/static-pages/commit/3bc493af83e3c0eac18c7001e9e547a9abe6daa0))
+* **ui:** checkbox field label ([#1012](https://github.com/immich-app/static-pages/issues/1012)) ([8ff1903](https://github.com/immich-app/static-pages/commit/8ff19038c29e43294b8de92e5a7c333ac0ae2013))
+* **ui:** command palette enter lockup ([#1007](https://github.com/immich-app/static-pages/issues/1007)) ([37e7a28](https://github.com/immich-app/static-pages/commit/37e7a285a3b6fd744f8efb0c418bcebf14c1f016))
+* **ui:** disabled link buttons ([#1008](https://github.com/immich-app/static-pages/issues/1008)) ([42b1c63](https://github.com/immich-app/static-pages/commit/42b1c63342a42274b9a4dab90bd13ad26e8e7157))
+* **ui:** ignore shortcuts in editable fields ([#1009](https://github.com/immich-app/static-pages/issues/1009)) ([a31ae03](https://github.com/immich-app/static-pages/commit/a31ae03715beaffcb73023e17e2880731f1ece58))
+* **ui:** sorting on Chrome 109 ([#1013](https://github.com/immich-app/static-pages/issues/1013)) ([54fa4d0](https://github.com/immich-app/static-pages/commit/54fa4d059400391cc1c191d9c05913b130b9b43f))
+* **ui:** stacked modals ([#1015](https://github.com/immich-app/static-pages/issues/1015)) ([7779fbc](https://github.com/immich-app/static-pages/commit/7779fbc2bedc3027a6772d6e5a6684233c5e538b))
+* **ui:** toast duplicate id ([#1010](https://github.com/immich-app/static-pages/issues/1010)) ([5b36f69](https://github.com/immich-app/static-pages/commit/5b36f696c1b08cdbf4746beb191a2924c8506666))
+* **ui:** unreadable theme storage ([#1017](https://github.com/immich-app/static-pages/issues/1017)) ([655ef56](https://github.com/immich-app/static-pages/commit/655ef56c7d7b4053ff39a14df568641cde2df223))
+
+## [0.94.0](https://github.com/immich-app/static-pages/compare/ui-v0.93.0...ui-v0.94.0) (2026-11-24)
+
+
+### Features
+
+* **ui:** add FutoLogo component ([#986](https://github.com/immich-app/static-pages/issues/986)) ([ee72ab3](https://github.com/immich-app/static-pages/commit/ee72ab33274c7ea9c7453dfa44980ae29d6ac5f7))
+
+
+### Bug Fixes
+
+* **ui:** keep partially typed numbers in NumberInput ([#999](https://github.com/immich-app/static-pages/issues/999)) ([9c00337](https://github.com/immich-app/static-pages/commit/9c0033772e95efc53612bbf7766b7e19b5cbab12))
+
+## [0.93.0](https://github.com/immich-app/static-pages/compare/ui-v0.92.0...ui-v0.93.0) (2026-11-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** load CodeBlock highlight themes from CSS ([#967](https://github.com/immich-app/static-pages/issues/967))
+
+### Bug Fixes
+
+* **ui:** ignore shortcuts while an IME is composing text ([#971](https://github.com/immich-app/static-pages/issues/971)) ([36b46e3](https://github.com/immich-app/static-pages/commit/36b46e39b56ee4241c32503025e34d2fc9ebccbc))
+* **ui:** load CodeBlock highlight themes from CSS ([#967](https://github.com/immich-app/static-pages/issues/967)) ([c16d198](https://github.com/immich-app/static-pages/commit/c16d1983c5b58839607350d1060c0de34553adc6))
+
+## [0.92.0](https://github.com/immich-app/static-pages/compare/ui-v0.91.1...ui-v0.92.0) (2026-11-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** migrate shortcuts to attachments ([#956](https://github.com/immich-app/static-pages/issues/956))
+
+### Features
+
+* **ui:** tooltip customization ([#932](https://github.com/immich-app/static-pages/issues/932)) ([41bbe6a](https://github.com/immich-app/static-pages/commit/41bbe6a614c942a19642942946b50b241527423e))
+
+
+### Bug Fixes
+
+* header ids ([#935](https://github.com/immich-app/static-pages/issues/935)) ([f2bf763](https://github.com/immich-app/static-pages/commit/f2bf7636fb3cca997785410ad60b9a9ac4f779ee))
+* markdown links ([#940](https://github.com/immich-app/static-pages/issues/940)) ([daf92d5](https://github.com/immich-app/static-pages/commit/daf92d5dfc59abd9744527f7131b888010bbfd95))
+
+
+### Code Refactoring
+
+* **ui:** migrate shortcuts to attachments ([#956](https://github.com/immich-app/static-pages/issues/956)) ([1baa06d](https://github.com/immich-app/static-pages/commit/1baa06dbcdf8cbac3714a1edc0a5c0fdafbbb332))
+
+## [0.91.1](https://github.com/immich-app/static-pages/compare/ui-v0.91.0...ui-v0.91.1) (2026-10-28)
+
+
+### Bug Fixes
+
+* **blog:** prevent hydration crash on markdown images ([#921](https://github.com/immich-app/static-pages/issues/921)) ([9def885](https://github.com/immich-app/static-pages/commit/9def885a4e3d99ed0d837abf1c00b74595085c54))
+* **deps:** update dependency runed to ^0.37.0 ([#917](https://github.com/immich-app/static-pages/issues/917)) ([18e2752](https://github.com/immich-app/static-pages/commit/18e2752b69c8c84b9100f110ea946c118f31b5c9))
+* **ui:** resize textareas when their width changes ([#922](https://github.com/immich-app/static-pages/issues/922)) ([af750c6](https://github.com/immich-app/static-pages/commit/af750c6fda2723294781fc8cce4f9bd1e7d5b4d3))
+
 ## [0.91.0](https://github.com/immich-app/static-pages/compare/ui-v0.90.0...ui-v0.91.0) (2026-10-16)
 
 

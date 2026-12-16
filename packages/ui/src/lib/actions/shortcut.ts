@@ -1,3 +1,4 @@
+import { editableFieldTypes } from '#lib/constants.js';
 import type { IconLike } from '#lib/types.js';
 import {
   mdiAppleKeyboardCommand,
@@ -12,7 +13,7 @@ import {
   mdiKeyboardTabReverse,
   mdiMicrosoftWindows,
 } from '@mdi/js';
-import type { ActionReturn } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 import { on } from 'svelte/events';
 
 export type Shortcut = {
@@ -23,7 +24,7 @@ export type Shortcut = {
   meta?: boolean;
 };
 
-export type ShortcutOptions<T = HTMLElement> = {
+export type ShortcutOptions<T extends HTMLElement | Window = HTMLElement | Window> = {
   shortcut: Shortcut;
   /**
   If true, the event handler will not execute if the event comes from an input field
@@ -54,15 +55,15 @@ export const shortcutLabel = (shortcut: Shortcut) => {
 };
 
 /** Determines whether an event should be ignored. The event will be ignored if:
- - The element dispatching the event is not the same as the element which the event listener is attached to
- - The element dispatching the event is an input field
+- The element dispatching the event is not the same as the element which the event listener is attached to
+- The element dispatching the event is an input field
 */
 export const shouldIgnoreEvent = (event: KeyboardEvent | ClipboardEvent): boolean => {
   if (event.target === event.currentTarget) {
     return false;
   }
-  const type = (event.target as HTMLInputElement).type;
-  return ['textarea', 'text', 'date', 'datetime-local', 'email', 'password'].includes(type);
+  const target = event.target as HTMLInputElement;
+  return target.isContentEditable || editableFieldTypes.has(target.type);
 };
 
 export const matchesShortcut = (event: KeyboardEvent, shortcut: Shortcut) => {
@@ -155,55 +156,39 @@ export const renderShortcut = ({ alt, meta, ctrl, shift, key }: Shortcut): Short
 /**
 Bind a single keyboard shortcut to node.
 */
-export const shortcut = <T extends HTMLElement>(
-  node: T,
-  option: ShortcutOptions<T>,
-): ActionReturn<ShortcutOptions<T>> => {
-  const { update: shortcutsUpdate, destroy } = shortcuts(node, [option]);
-
-  return {
-    update(newOption) {
-      shortcutsUpdate?.([newOption]);
-    },
-    destroy,
-  };
-};
+export const shortcut = <T extends HTMLElement | Window>(option: ShortcutOptions<T>): Attachment<T> =>
+  shortcuts([option]);
 
 /**
 Binds multiple keyboard shortcuts to node
 */
-export const shortcuts = <T extends HTMLElement>(
-  node: T,
-  options: ShortcutOptions<T>[],
-): ActionReturn<ShortcutOptions<T>[]> => {
-  function onKeydown(event: KeyboardEvent) {
-    if (event.defaultPrevented) {
-      return;
-    }
-    const ignoreShortcut = shouldIgnoreEvent(event);
-    for (const { shortcut, onShortcut, ignoreInputFields = true, preventDefault = true } of options) {
-      if (ignoreInputFields && ignoreShortcut) {
-        continue;
-      }
-
-      if (matchesShortcut(event, shortcut)) {
-        if (preventDefault) {
-          event.preventDefault();
-        }
-        onShortcut(event as KeyboardEvent & { currentTarget: T });
+export const shortcuts =
+  <T extends HTMLElement | Window>(options: ShortcutOptions<T>[]): Attachment<T> =>
+  (node: T) => {
+    function onKeydown(event: KeyboardEvent) {
+      if (event.defaultPrevented) {
         return;
       }
+      // Keys typed while an IME composes text belong to the IME.
+      // eslint-disable-next-line unicorn/prefer-keyboard-event-key -- Safari only reports them as keyCode 229
+      if (event.isComposing || event.keyCode === 229) {
+        return;
+      }
+      const ignoreShortcut = shouldIgnoreEvent(event);
+      for (const { shortcut, onShortcut, ignoreInputFields = true, preventDefault = true } of options) {
+        if (ignoreInputFields && ignoreShortcut) {
+          continue;
+        }
+
+        if (matchesShortcut(event, shortcut)) {
+          if (preventDefault) {
+            event.preventDefault();
+          }
+          onShortcut(event as KeyboardEvent & { currentTarget: T });
+          return;
+        }
+      }
     }
-  }
 
-  const off = on(node, 'keydown', onKeydown);
-
-  return {
-    update(newOptions) {
-      options = newOptions;
-    },
-    destroy() {
-      off();
-    },
+    return on(node as EventTarget, 'keydown', onKeydown as EventListener);
   };
-};

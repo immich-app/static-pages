@@ -1,9 +1,8 @@
 import { matchesShortcut, shortcuts, shouldIgnoreEvent } from '#lib/actions/shortcut.js';
 import CommandPaletteModal from '#lib/internal/CommandPaletteModal.svelte';
 import { modalManager } from '#lib/services/modal-manager.svelte.js';
-import { isModalOpen } from '#lib/state/modal-state.svelte.js';
 import type { ActionEvent, ActionItem, MaybePromise, TranslationProps } from '#lib/types.js';
-import { isEnabled } from '#lib/utilities/common.js';
+import { isEnabled, navigateTo } from '#lib/utilities/common.js';
 import { asArray, generateId } from '#lib/utilities/internal.js';
 import Fuse, { type FuseResult, type FuseResultMatch, type IFuseOptions } from 'fuse.js';
 import { on } from 'svelte/events';
@@ -92,7 +91,7 @@ const asHighlight = (matches?: readonly FuseResultMatch[]) => {
 
     // merge window slices
     const merged: Array<[number, number]> = [];
-    for (const [startIndex, endIndex] of windows.toSorted((a, b) => a[0] - b[0])) {
+    for (const [startIndex, endIndex] of [...windows].sort((a, b) => a[0] - b[0])) {
       const last = merged.at(-1);
       if (last && startIndex <= last[1]) {
         last[1] = Math.max(last[1], endIndex);
@@ -148,11 +147,11 @@ class CommandPaletteManager {
       return;
     }
 
-    shortcuts(document.body, [
+    shortcuts([
       { shortcut: { key: 'k', meta: true }, onShortcut: () => this.open() },
       { shortcut: { key: 'k', ctrl: true }, onShortcut: () => this.open() },
       { shortcut: { key: '/' }, preventDefault: true, onShortcut: () => this.open() },
-    ]);
+    ])(document.body);
     on(document.body, 'keydown', (event) => this.#handleKeydown(event));
   }
 
@@ -197,7 +196,7 @@ class CommandPaletteManager {
   }
 
   async #handleKeydown(event: KeyboardEvent) {
-    if (event.defaultPrevented || isModalOpen()) {
+    if (event.defaultPrevented || modalManager.isOpen()) {
       return;
     }
 
@@ -222,13 +221,21 @@ class CommandPaletteManager {
         event.preventDefault();
       }
 
-      action?.onAction({ action, event });
+      await action?.onAction?.({ action, event });
+      if ('href' in action) {
+        await navigateTo(action.href);
+      }
       return;
     }
   }
 
   async #onClose(actionEvent?: ActionEvent) {
-    await actionEvent?.action.onAction(actionEvent);
+    if (actionEvent?.action) {
+      await actionEvent.action.onAction?.(actionEvent);
+      if ('href' in actionEvent.action) {
+        await navigateTo(actionEvent.action.href);
+      }
+    }
     this.#isOpen = false;
     this.#results = [];
   }

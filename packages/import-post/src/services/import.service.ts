@@ -6,7 +6,14 @@ import remarkStringify from 'remark-stringify';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 import { Document, isSeq, parse, Scalar, visit as visitYaml } from 'yaml';
-import { ATTACHMENT_PREFIX, DATE_ONLY, PIPELINE_VERSION } from '../constants.js';
+import {
+  ATTACHMENT_PREFIX,
+  DATE_ONLY,
+  MARKUP,
+  OUTLINE_EMPTY_PARAGRAPH,
+  PIPELINE_VERSION,
+  SMART_QUOTES,
+} from '../constants.js';
 import type { ConfigRepository } from '../repositories/config.repository.js';
 import type { MediaRepository } from '../repositories/media.repository.js';
 import type { OutlineRepository } from '../repositories/outline.repository.js';
@@ -80,6 +87,58 @@ const markdown = unified()
   .use(remarkGfm)
   .use(remarkStringify, { bullet: '-', emphasis: '_', strong: '*', rule: '-' });
 
+const removeEmptyParagraphs = (document: MarkdownDocument): void => {
+  visit(document, 'paragraph', (node, index, parent) => {
+    const [child] = node.children;
+    if (
+      !parent ||
+      typeof index !== 'number' ||
+      node.children.length !== 1 ||
+      child.type !== 'text' ||
+      child.value !== OUTLINE_EMPTY_PARAGRAPH
+    ) {
+      return;
+    }
+
+    parent.children.splice(index, 1);
+    return index;
+  });
+};
+
+const relinkBareUrls = (document: MarkdownDocument): void => {
+  visit(document, 'link', (node, index, parent) => {
+    const [child] = node.children;
+    if (
+      !parent ||
+      typeof index !== 'number' ||
+      node.title ||
+      node.children.length !== 1 ||
+      child.type !== 'text' ||
+      child.value !== node.url
+    ) {
+      return;
+    }
+
+    const [paragraph, ...rest] = markdown.parse(node.url).children;
+    if (rest.length > 0 || paragraph?.type !== 'paragraph') {
+      return;
+    }
+
+    const links = paragraph.children.filter(({ type }) => type === 'link');
+    if (links.length !== 1) {
+      return;
+    }
+
+    parent.children.splice(index, 1, ...paragraph.children);
+    return index + paragraph.children.length;
+  });
+};
+
+const straightenMarkupQuotes = (content: string): string =>
+  content.replaceAll(MARKUP, (markup) =>
+    Array.from(markup, (character) => SMART_QUOTES[character] ?? character).join(''),
+  );
+
 export class ImportService {
   constructor(
     private readonly configRepository: ConfigRepository,
@@ -127,7 +186,9 @@ export class ImportService {
       return `${r2.publicUrl}/${key}`;
     };
 
-    const document = markdown.parse(content);
+    const document = markdown.parse(straightenMarkupQuotes(content));
+    relinkBareUrls(document);
+    removeEmptyParagraphs(document);
     const firstAsCover = postType !== 'release';
 
     let cover: Record<string, unknown> | undefined;

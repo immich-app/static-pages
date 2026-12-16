@@ -27,9 +27,6 @@ const IMAGE_VARIANTS = RUNGS.map(([width, height]) => ({
 // eslint-disable-next-line unicorn/no-unnecessary-parameters
 const variantKeys = (hash: string) => RUNGS.map(([width]) => `blog/post-id-1/${hash}-${width}.avif`);
 
-type Mock<T extends object> = Mocked<Pick<T, keyof T>>;
-type Real<T> = T extends Mock<infer U> ? U : never;
-
 const config = {
   outlineApiKey: 'key',
   rootPath: '/tmp/repo',
@@ -43,6 +40,7 @@ const config = {
 };
 
 describe(ImportService.name, () => {
+  type Mock<T extends object> = Mocked<Pick<T, keyof T>>;
   let configMock: Mock<ConfigRepository>;
   let outlineMock: Mock<OutlineRepository>;
   let systemMock: Mock<SystemRepository>;
@@ -51,6 +49,7 @@ describe(ImportService.name, () => {
   let sut: ImportService;
 
   beforeEach(() => {
+    type Real<T> = T extends Mock<infer U> ? U : never;
     configMock = {
       get: vi.fn().mockReturnValue(config),
     };
@@ -170,6 +169,53 @@ slug: test
 
       expect(systemMock.md5).toHaveBeenCalledTimes(1);
       expect(systemMock.md5).toHaveBeenCalledWith(Buffer.concat([Buffer.from(PIPELINE_VERSION), SOURCE_BUFFER]));
+    });
+  });
+
+  describe('links', () => {
+    const write = async (body: string) => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: `---
+title: Test
+slug: test
+---
+
+${body}`,
+      });
+
+      await sut.run(POST_URL);
+
+      return systemMock.write.mock.calls[0][1];
+    };
+
+    it('should move trailing punctuation out of a bare url', async () => {
+      await expect(write('Support us at [https://buy.immich.app/.](https://buy.immich.app/.)')).resolves.toContain(
+        'Support us at <https://buy.immich.app/>.',
+      );
+    });
+
+    it('should move trailing punctuation out of an autolink', async () => {
+      await expect(write('See <https://github.com/immich-app/immich/pull/32194.>')).resolves.toContain(
+        'See <https://github.com/immich-app/immich/pull/32194>.',
+      );
+    });
+
+    it('should keep balanced parentheses in a bare url', async () => {
+      await expect(write('<https://en.wikipedia.org/wiki/Immich_(software)>')).resolves.toContain(
+        '<https://en.wikipedia.org/wiki/Immich_(software)>',
+      );
+    });
+
+    it('should leave a link with custom text alone', async () => {
+      await expect(write('[docs](https://immich.app/docs/.)')).resolves.toContain('[docs](https://immich.app/docs/.)');
+    });
+
+    it('should leave a link with a title alone', async () => {
+      await expect(write('[https://buy.immich.app/.](https://buy.immich.app/. "Donate")')).resolves.toContain(
+        '[https://buy.immich.app/.](https://buy.immich.app/. "Donate")',
+      );
     });
   });
 
@@ -471,6 +517,37 @@ type: release
   });
 
   describe('markdown', () => {
+    it('should drop the backslash lines outline writes for empty paragraphs, keeping hard breaks', async () => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: String.raw`---
+title: Test
+slug: test
+type: release
+---
+
+* Passkeys
+
+
+\
+## What's Changed
+
+first
+
+\
+
+second\
+third`,
+      });
+
+      await sut.run(POST_URL);
+
+      const body = systemMock.write.mock.calls[0][1];
+      expect(body).toContain("- Passkeys\n\n## What's Changed\n\nfirst\n\nsecond\\\nthird\n");
+      expect(body).not.toContain('\\\\');
+    });
+
     it('should not escape angle-bracket placeholders with a backslash', async () => {
       outlineMock.getDocument.mockResolvedValue({
         id: 'post-id-1',
@@ -491,6 +568,30 @@ type: release
         expect.stringContaining('<example placeholder?>'),
       );
       expect(systemMock.write).toHaveBeenCalledWith(expect.any(String), expect.not.stringContaining(String.raw`\<`));
+    });
+
+    it('should straighten smart quotes in markup, which would otherwise break svelte', async () => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: `---
+title: Test
+slug: test
+type: release
+---
+
+<script>
+  import { Button } from ‘@immich/ui’;
+</script>
+
+<Button color=”secondary” href=”/blog/v4-migration”>Read the “migration guide”</Button>`,
+      });
+
+      await sut.run(POST_URL);
+
+      const body = systemMock.write.mock.calls[0][1];
+      expect(body).toContain(`import { Button } from '@immich/ui';`);
+      expect(body).toContain('<Button color="secondary" href="/blog/v4-migration">Read the “migration guide”</Button>');
     });
   });
 });

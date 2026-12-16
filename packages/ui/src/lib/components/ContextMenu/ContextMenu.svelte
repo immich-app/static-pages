@@ -4,8 +4,8 @@
   import Text from '#lib/components/Text/Text.svelte';
   import { zIndex } from '#lib/constants.js';
   import { styleVariants } from '#lib/styles.js';
-  import { type ActionItem, type ActionLink, type ContextMenuProps, type MenuItems } from '#lib/types.js';
-  import { isActionLink, isEnabled, isMenuItemType } from '#lib/utilities/common.js';
+  import { type ActionItem, type ContextMenuProps, type MenuItems } from '#lib/types.js';
+  import { isEnabled, isMenuItemType } from '#lib/utilities/common.js';
   import { cleanClass } from '#lib/utilities/internal.js';
   import { DropdownMenu } from 'bits-ui';
   import { fly } from 'svelte/transition';
@@ -118,10 +118,14 @@
   const { side, align } = $derived(getAlignment(position));
 </script>
 
-{#snippet itemText(item: ActionItem | ActionLink)}
+{#snippet itemIcon(item: ActionItem)}
   {#if item.icon}
     <Icon icon={item.icon} class="m-2 shrink-0" />
   {/if}
+{/snippet}
+
+{#snippet itemText(item: ActionItem)}
+  {@render itemIcon(item)}
   <Text class="grow text-start font-medium select-none" size="medium">{item.title}</Text>
 {/snippet}
 
@@ -135,12 +139,13 @@
               {#each filteredItems as item, i (isMenuItemType(item) ? i : item.title)}
                 {#if isMenuItemType(item)}
                   <DropdownMenu.Separator class="dark:border-light-300 my-0.5 border-t" />
-                {:else if isActionLink(item)}
+                {:else if 'href' in item}
                   <DropdownMenu.Item>
                     {#snippet child({ props })}
                       <Link
                         underline={false}
                         {...props}
+                        onclick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
                         href={item.href}
                         class={itemStyles({ color: item.color, inset: true })}
                       >
@@ -165,15 +170,31 @@
                 <div class="flex gap-1 px-1">
                   {#each filteredBottomItems as item (item.title)}
                     {#if item.icon}
-                      <DropdownMenu.Item
-                        textValue={item.title}
-                        closeOnSelect
-                        onSelect={(event) => item.onAction({ action: item, event })}
-                        title={item.title}
-                        class={itemStyles({ color: item.color })}
-                      >
-                        <Icon icon={item.icon} class="m-2 shrink-0" />
-                      </DropdownMenu.Item>
+                      {#if 'href' in item}
+                        <DropdownMenu.Item>
+                          {#snippet child({ props })}
+                            <Link
+                              underline={false}
+                              {...props}
+                              onclick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
+                              href={item.href}
+                              class={itemStyles({ color: item.color })}
+                            >
+                              {@render itemIcon(item)}
+                            </Link>
+                          {/snippet}
+                        </DropdownMenu.Item>
+                      {:else}
+                        <DropdownMenu.Item
+                          textValue={item.title}
+                          closeOnSelect
+                          onSelect={(event) => item.onAction({ action: item, event })}
+                          title={item.title}
+                          class={itemStyles({ color: item.color })}
+                        >
+                          {@render itemIcon(item)}
+                        </DropdownMenu.Item>
+                      {/if}
                     {/if}
                   {/each}
                 </div>

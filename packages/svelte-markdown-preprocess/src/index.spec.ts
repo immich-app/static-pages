@@ -125,7 +125,7 @@ describe(svelteMarkdownPreprocess.name, () => {
 
     it('should render a component preceded by prose on the same line', async () => {
       await expect(render('Look at this <Markdown.Image src="a.webp" />')).resolves.toContain(
-        '<Markdown.Paragraph>Look at this <Markdown.Image src="a.webp" /></Markdown.Paragraph>',
+        '<Markdown.Paragraph>Look at this </Markdown.Paragraph>\n<Markdown.Image src="a.webp" />',
       );
     });
 
@@ -145,9 +145,48 @@ describe(svelteMarkdownPreprocess.name, () => {
         '<Markdown.Code code={`' + String.raw`$\{PORT\}:\{PORT\}` + '`} />',
       );
     });
+
+    it('should derive heading ids from plain text, including inline code', async () => {
+      await expect(render('## Upcoming `v3.0.0`')).resolves.toContain(
+        '<Markdown.Heading id="upcoming-v300" level={2}>',
+      );
+    });
+
+    it('should suffix repeated heading ids within a file', async () => {
+      const code = await render('## Setup\n\n## Setup');
+
+      expect(code).toContain('<Markdown.Heading id="setup" level={2}>');
+      expect(code).toContain('<Markdown.Heading id="setup-1" level={2}>');
+    });
+
+    it('should start numbering again for each file', async () => {
+      const plugin = svelteMarkdownPreprocess();
+      await plugin.markup({ filename: 'a.md', content: '## Setup' });
+
+      await expect(plugin.markup({ filename: 'b.md', content: '## Setup' })).resolves.toMatchObject({
+        code: expect.stringContaining('<Markdown.Heading id="setup" level={2}>'),
+      });
+    });
   });
 
   describe('images', () => {
+    it('should not wrap an image only paragraph in a p element', async () => {
+      await expect(
+        svelteMarkdownPreprocess().markup({
+          filename: 'test.md',
+          content: `![Alt text](https://immich.app/image.webp)`,
+        }),
+      ).resolves.toMatchObject({
+        code: expect.stringContaining(`<Markdown.Image src="https://immich.app/image.webp" alt="Alt text"/>\n`),
+      });
+
+      const result = await svelteMarkdownPreprocess().markup({
+        filename: 'test.md',
+        content: `![Alt text](https://immich.app/image.webp)`,
+      });
+      expect(result?.code).not.toContain('<Markdown.Paragraph>');
+    });
+
     it('should import relative images so vite can optimize them', async () => {
       const result = await svelteMarkdownPreprocess().markup({
         filename: 'test.md',

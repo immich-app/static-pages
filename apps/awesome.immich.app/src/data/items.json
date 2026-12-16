@@ -5,6 +5,24 @@
     "types": ["client", "clients"],
     "projects": [
       {
+        "title": "Ethwood Photos for iOS",
+        "description": "A native iPhone app for Immich that feels like it shipped with iOS. Your iPhone and server libraries live in one fluid timeline, backups run quietly in the background without ever uploading twice, and a built-in photo and video editor keeps your HDR and Dolby Vision intact. Browse everything offline, too.",
+        "sourceCodeUrl": "https://github.com/Arrnav/photos-app",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "TV Client for Immich",
+        "description": "Unofficial Android TV and Google TV client in the style of Immich: smooth timeline, memories, smart search, world map and a photo screensaver. Highly configurable and extensively tested on real TV hardware.",
+        "sourceCodeUrl": "https://github.com/neforce/android-tv-immich-client",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Photos for Android TV (Community Fork)",
+        "description": "Independent Android TV / Google TV fork of TV Client for Immich with direct 4K/10-bit HDR video playback on Amlogic without server transcoding, D-Pad seek HUD, justified Folders grid, Shuffle feed, SomaFM background radio, 10 UI languages, and a fully English codebase.",
+        "sourceCodeUrl": "https://github.com/zer0like/immich-photos-android-tv",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Immich Face Sheet",
         "description": "Create contact sheets, collages, and photomosaics from a person's face crops in your Immich library.",
         "websiteUrl": "https://github.com/tiagonmas/immich-face-sheet",
@@ -21,6 +39,13 @@
         "description": "MacOS app that surfaces your Immich library in the Finder sidebar and every file dialog. Photos appear as on-demand files with thumbnails.",
         "websiteUrl": "https://kartax.github.io/immich-desktop-app/",
         "sourceCodeUrl": "https://github.com/Kartax/immich-desktop-app"
+      },
+      {
+        "title": "immich desktop (Qt)",
+        "description": "Unofficial native Qt desktop client for Windows, Linux and macOS: Immich-style timeline, explore, albums, search, folder sync with optional per-folder albums, upload/download, video streaming and system tray. Snap, AppImage, .deb, AUR and Windows installers. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/hdmain/immich-desktop",
+        "websiteUrl": "https://github.com/hdmain/immich-desktop#readme",
+        "tags": ["Vibe-Coded"]
       },
       {
         "title": "Immich Kiosk",
@@ -64,9 +89,21 @@
         "sourceCodeUrl": "https://github.com/alangrainger/immich-public-proxy"
       },
       {
+        "title": "Immich Lightweight Proxy",
+        "description": "Lightweight proxy for Immich share links with a photo and video gallery, guest uploads, and bulk ZIP downloads. It respects the upload and download permissions set on each link.",
+        "sourceCodeUrl": "https://github.com/danibram/immich-proxy-go",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Immich Event Gallery",
         "description": "Password-protected photo portal for event guests, forked from Immich Public Proxy. Guests enter a password or scan a QR code and land directly in their album. Includes printable QR cards, photo removal requests and brute-force protection.",
         "sourceCodeUrl": "https://github.com/PottiMc/immich-event-gallery",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Folio",
+        "description": "Self-hosted photography portfolio that turns Immich albums into a public-facing gallery, acting as a secure reverse proxy so your Immich server stays private.",
+        "sourceCodeUrl": "https://github.com/ralksta/immich-folio",
         "tags": ["Vibe-Coded"]
       },
       {
@@ -109,6 +146,38 @@
         "description": "Unofficial Immich client for Wear OS. Browse recent photos, albums, favorites and memories, view EXIF data and favorite assets from your wrist, with a watch face tile and an optional phone companion app for credential-free setup.",
         "sourceCodeUrl": "https://github.com/nikosavola/immich-wear",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Fotoroll",
+        "description": "Unofficial native Linux desktop client (Flutter/GTK) aiming for parity with the web and mobile apps: timeline, memories, viewer with live and 360° photos, faces, albums, sharing, map, search, admin settings, folder backup and tray. AppImage available.",
+        "sourceCodeUrl": "https://github.com/Pacuka/fotoroll",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Splash",
+        "description": "System-tray app for Windows and Linux that backs up chosen PC folders to Immich, with a library browser styled like the web app. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/TypicalZedF/immich-splash",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich TV for Samsung",
+        "description": "Unofficial read-only Samsung Smart TV client for Tizen 5.0+ (2019 and newer): timeline, albums, people, memories, search, videos and Live Photos, slideshows and an ambient photo-frame mode, all driven by the Smart Remote. Installs through Apps2Samsung, which can fill in the server and API key for you.",
+        "websiteUrl": "https://immich-samsungtv.app",
+        "sourceCodeUrl": "https://github.com/rfsmason/immich-tv-for-samsung",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "atrium",
+        "description": "Native Android photo frame and screensaver for tablets. Registers a real Android DreamService, so the system starts the slideshow when the tablet is docked or charging, and talks to Immich v3 directly with an API key: no WebView, no proxy, no companion server. Album stories, memories, videos, smart crop, photo details and overlays, a night sleep window with a dim clock and burn-in protection for 24/7 display use.",
+        "websiteUrl": "https://neoscaler.github.io/atrium/",
+        "sourceCodeUrl": "https://github.com/neoscaler/atrium",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Foldergram",
+        "description": "Self-hosted photo and video gallery with an Instagram-style feed. Browse selected Immich albums and folders through a read-only API connection, alongside local media. Reuses Immich thumbnails, previews and video playback files.",
+        "websiteUrl": "https://foldergram.app/",
+        "sourceCodeUrl": "https://github.com/foldergram/foldergram"
       },
       {
         "title": "Retrace for Immich",
@@ -191,9 +260,15 @@
       },
       {
         "title": "immichpy",
-        "description": "The stable, typed Python API layer for Immich automation and integrations.",
+        "description": "Typed Python client and CLI for the Immich API.",
         "websiteUrl": "https://immichpy.timonrieger.de",
         "sourceCodeUrl": "https://github.com/timonrieger/immichpy"
+      },
+      {
+        "title": "immich-rs",
+        "description": "Rust client library and SDK for the Immich API.",
+        "sourceCodeUrl": "https://github.com/boul2gom/immich-rs",
+        "websiteUrl": "https://crates.io/crates/immich-rs"
       },
       {
         "title": "lrimmich",
@@ -251,6 +326,18 @@
         "title": "Rollfilm",
         "description": "Desktop photo manager for macOS, Windows and Linux. Import from a memory card, cull, rate and edit RAW files, then mirror photos and albums to Immich in the background. Semantic search runs locally.",
         "sourceCodeUrl": "https://github.com/pasqualkreher/rollfilm",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immich-mcp",
+        "description": "MCP server that lets AI assistants (ChatGPT, Claude and other MCP clients) search, view, organize and upload to your Immich library, limited to the albums you allow with allow/exclude lists. Uses only the Immich API with a scoped key; deletes go to trash.",
+        "sourceCodeUrl": "https://github.com/mikesimone/immich-mcp",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "ImmiScan",
+        "description": "Turn flatbed scans into an organised Immich library. ImmiScan combines multi-photo cropping, straightening, review, tagging and import in one container with a keyboard-friendly web interface.",
+        "sourceCodeUrl": "https://github.com/afalzon/ImmiScan",
         "tags": ["Vibe-Coded"]
       }
     ]
@@ -313,6 +400,63 @@
         "title": "immich-edit",
         "description": "Self-hosted, non-destructive RAW editor that uses Immich as its photo library while keeping originals unchanged.",
         "sourceCodeUrl": "https://github.com/haavardnk/immich-edit"
+      },
+      {
+        "title": "Immich Analyze",
+        "description": "AI-powered image description generator for Immich that analyzes photos with Ollama models and updates database metadata",
+        "sourceCodeUrl": "https://github.com/timasoft/immich-analyze",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Memories",
+        "description": "Turn photos, videos and Live Photos from an Immich library into memory films with titles and music. Review the cut in a web UI or schedule automatic films.",
+        "websiteUrl": "https://sam-dumont.github.io/immich-memories/",
+        "sourceCodeUrl": "https://github.com/sam-dumont/immich-memories",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "self-host",
+        "description": "Installs Immich and other self-hosted apps with Docker Compose and sets them up: admin accounts, API keys and the apps connected to each other. Terminal dashboard, and a built-in skill so an agent can do it for you.",
+        "websiteUrl": "https://self-host.fyi",
+        "sourceCodeUrl": "https://github.com/ajnart/self-host"
+      },
+      {
+        "title": "immich-exporter",
+        "description": "Prometheus exporter for what your library holds: assets, storage, people, places, cameras, jobs, backups and integrity checks. Comes with a Grafana dashboard and alert rules, and uses only the Immich API.",
+        "websiteUrl": "https://grafana.com/grafana/dashboards/26030-immich-library/",
+        "sourceCodeUrl": "https://github.com/moond4rk/immich-exporter",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Puzzle for Immich",
+        "description": "Turn a photo from your Immich library into a shared link where a jigsaw puzzle of 24 to 500 pieces assembles itself live in the browser, with music and a caption. Uses only the Immich API, read-only. For a quick test it also runs without Immich, with uploaded photos.",
+        "sourceCodeUrl": "https://github.com/rheckly/immich-puzzle",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Backuparr",
+        "description": "Scheduled, encrypted backups of Immich's database, alongside 26 other self-hosted apps, to local storage, Google Drive, OneDrive or Dropbox, with restores from its web UI. Uses only the Immich API: Immich makes the dump, Backuparr downloads it and then deletes it. Photos and videos aren't included.",
+        "websiteUrl": "https://backuparr.com/",
+        "sourceCodeUrl": "https://github.com/rsaturns/backuparr",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "BotaniSense for Immich",
+        "description": "Finds the plant photos in your Immich library, boxes each plant with its own bundled detector (even in a crowded shot of pots) and groups similar plants into named collections, with BioCLIP-2 species suggestions, species/genus/family views, a map and smart-album sync. Docker (CPU-only) or native on Apple Silicon.",
+        "sourceCodeUrl": "https://github.com/cxcxcxcx/botanisense-for-immich",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Quick Rate",
+        "description": "Web app for rating a whole library quickly, folder by folder: one large photo with its neighbours, 1-5 stars by keyboard, click or swipe, filters, videos and several accounts per session. Every user signs in with their own scoped API key; uses only the Immich API and cannot delete anything.",
+        "sourceCodeUrl": "https://github.com/Coernel82/immich-quick-rate",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immichbettersearch",
+        "description": "Smart search in 38 European languages: a small proxy in front of Immich's smart search fixes typos, translates the query to English with local OPUS-MT models and adds date and place filters. Falls back to plain Immich search if it is down. Uses only the Immich API and runs fully offline; Docker add-on.",
+        "sourceCodeUrl": "https://github.com/NikoProV1/immichbettersearch",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },

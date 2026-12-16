@@ -11,10 +11,10 @@
   type Props = {
     item: ActionItem;
     selected: boolean;
-    onSelect: (event: MouseEvent) => void;
+    onClose: () => void;
   };
 
-  const { item, selected, onSelect }: Props = $props();
+  const { item, selected, onClose }: Props = $props();
 
   const renderedShortcuts = $derived.by(() => {
     const shortcuts =
@@ -33,11 +33,17 @@
 
   const normalizeTags = (tags: Array<string | ActionItemTag>) =>
     tags.map((tag) => (typeof tag === 'string' ? { value: tag } : tag)) as ActionItemTag[];
+
+  const handleClick = (event: MouseEvent) => {
+    item.onAction?.({ action: item, event });
+    onClose();
+  };
 </script>
 
 <div bind:this={ref} class="p-1">
   <Button
-    onclick={(event: MouseEvent) => onSelect(event)}
+    {...'href' in item ? { href: item.href } : {}}
+    onclick={handleClick}
     fullWidth
     variant={selected ? 'outline' : 'ghost'}
     color="secondary"
@@ -69,9 +75,9 @@
       {#if item.tags && item.tags.length > 0}
         <div class="mt-2 flex gap-1">
           {#each normalizeTags(item.tags) as tag (tag.value)}
-            <Badge color={tag.color ?? 'primary'} size="small" shape={tag.shape ?? 'round'} class={tag.class}
-              >{tag.value}</Badge
-            >
+            <Badge color={tag.color ?? 'primary'} size="small" shape={tag.shape ?? 'round'} class={tag.class}>
+              {tag.value}
+            </Badge>
           {/each}
         </div>
       {/if}

@@ -9,9 +9,11 @@
     "build": "npm run sync && vite build && node ../../bin/postbuild.js",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "sync": "svelte-kit sync"
+    "sync": "svelte-kit sync",
+    "test:medium": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@sveltejs/adapter-static": "^4.0.0",
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/package": "^3.0.0",
@@ -27,7 +29,7 @@
     "tailwindcss": "^4.2.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.0.12",
-    "vitest": "^4.1.0"
+    "vitest": "^5.0.0"
   },
   "dependencies": {
     "@immich/svelte-markdown-preprocess": "workspace:*",
@@ -41,10 +43,10 @@
     "svelte-check": "^4.3.2",
     "svelte-highlight": "^7.8.4",
     "tailwind-merge": "^3.0.0",
-    "tailwind-variants": "^3.0.0"
+    "tailwind-variants": "^4.0.0"
   },
   "volta": {
-    "node": "24.22.0"
+    "node": "26.15.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",

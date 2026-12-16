@@ -48,6 +48,21 @@ export const resolveIcon = ({
 
 export const asArray = <T>(items?: MaybeArray<T>) => (Array.isArray(items) ? items : items ? [items] : []);
 
+export const toNumberInputValue = (value: number | undefined) => (typeof value === 'number' ? value : null);
+
+export const fromNumberInputValue = (value: string | number | null) => {
+  if (typeof value === 'number') {
+    return value;
+  }
+
+  if (!value) {
+    return;
+  }
+
+  const parsed = Number(value);
+  return Number.isNaN(parsed) ? undefined : parsed;
+};
+
 export const escapeHtml = (text: string) => {
   return text
     .replaceAll('&', '&amp;')
@@ -65,7 +80,7 @@ export const highlightHtml = (text: string, highlights: string[]): string => {
   // "back" vs "backup") doesn't win the regex alternation and mark only part.
   const terms = highlights
     .filter(Boolean)
-    .toSorted((a, b) => b.length - a.length)
+    .sort((a, b) => b.length - a.length)
     .map((term) => escapeRegExp(term));
   if (terms.length === 0) {
     return escaped;

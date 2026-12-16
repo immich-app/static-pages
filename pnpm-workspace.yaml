@@ -6,6 +6,8 @@ packages:
 dedupePeerDependents: true
 
 allowBuilds:
+  '@parcel/watcher': false
+  '@scarf/scarf': false
   '@tailwindcss/oxide': true
   better-sqlite3: true
   core-js: false
@@ -24,4 +26,4 @@ shamefullyHoist: false
 verifyDepsBeforeRun: install
 
 overrides:
-  svelte-highlight: 7.14.1
+  svelte-highlight: 7.27.1

@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.8.1](https://github.com/immich-app/static-pages/compare/sql-tools-v0.8.0...sql-tools-v0.8.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **sql-tools:** read enum values in sort order ([#1049](https://github.com/immich-app/static-pages/issues/1049)) ([a9266c9](https://github.com/immich-app/static-pages/commit/a9266c9cfc08de4acdde932da965de5d69690d7f))
+
+## [0.8.0](https://github.com/immich-app/static-pages/compare/sql-tools-v0.7.1...sql-tools-v0.8.0) (2026-11-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **npm:** update dependency postgres to v4 ([#954](https://github.com/immich-app/static-pages/issues/954))
+
+### Features
+
+* **npm:** update dependency postgres to v4 ([#954](https://github.com/immich-app/static-pages/issues/954)) ([26bbe14](https://github.com/immich-app/static-pages/commit/26bbe147d9697ced0966e42dc979780624485910))
+
+## [0.7.1](https://github.com/immich-app/static-pages/compare/sql-tools-v0.7.0...sql-tools-v0.7.1) (2026-11-25)
+
+
+### Bug Fixes
+
+* **sql-tools:** match pg_depend by classid when reading functions ([#964](https://github.com/immich-app/static-pages/issues/964)) ([4c8ec15](https://github.com/immich-app/static-pages/commit/4c8ec1554b082c9567718513bd43d4b069563854))
+
+## [0.7.0](https://github.com/immich-app/static-pages/compare/sql-tools-v0.6.6...sql-tools-v0.7.0) (2026-11-05)
+
+
+### Features
+
+* **sql-tools:** option to ignore tables/enums/func by prefix ([#957](https://github.com/immich-app/static-pages/issues/957)) ([819dc8f](https://github.com/immich-app/static-pages/commit/819dc8f9929fc4c5d28f3984f42e41b2fef8a3b5))
+
 ## [0.6.6](https://github.com/immich-app/static-pages/compare/sql-tools-v0.6.5...sql-tools-v0.6.6) (2026-10-19)
 
 

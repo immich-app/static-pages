@@ -6,10 +6,16 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import eslintPluginBetterTailwindcss from 'eslint-plugin-better-tailwindcss';
-import { readdirSync } from 'node:fs';
+import eslintPluginCompat from 'eslint-plugin-compat';
+import eslintPluginTscompat from '@koddsson/eslint-plugin-tscompat';
+import { readdirSync, readFileSync } from 'node:fs';
 import { RulesConfig } from 'eslint';
 
-// eslint-disable-next-line unicorn/no-top-level-side-effects
+const uiBrowsers = readFileSync(`${import.meta.dirname}/packages/ui/.browserslistrc`, 'utf8')
+  .split('\n')
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith('#'));
+
 export default defineConfig([
   js.configs.recommended,
   // TODO switch to recommendedTypeChecked
@@ -38,11 +44,36 @@ export default defineConfig([
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    files: ['**/src/**/*.ts', '**/src/**/*.svelte'],
+    files: ['**/src/**/*.ts', '**/src/**/*.svelte', '**/test/**/*.svelte'],
     ignores: ['**/*spec.ts'],
     rules: {
       'svelte/no-navigation-without-resolve': 'off',
       '@typescript-eslint/require-array-sort-compare': 'error',
+    },
+  },
+  {
+    files: ['packages/ui/src/**/*.ts', 'packages/ui/src/**/*.svelte'],
+    rules: {
+      'unicorn/no-array-reverse': 'off',
+      'unicorn/no-array-sort': 'off',
+      'unicorn/prefer-promise-with-resolvers': 'off',
+    },
+  },
+  {
+    files: ['packages/ui/src/**/*.ts', 'packages/ui/src/**/*.svelte'],
+    ignores: ['**/*.spec.ts'],
+    plugins: {
+      compat: eslintPluginCompat,
+      tscompat: eslintPluginTscompat,
+    },
+    settings: {
+      browsers: uiBrowsers,
+      polyfills: [],
+      lintAllEsApis: true,
+    },
+    rules: {
+      'compat/compat': 'error',
+      'tscompat/tscompat': ['error', { browserslist: uiBrowsers }],
     },
   },
   ...readdirSync('apps').map((name) => ({
@@ -88,6 +119,7 @@ export default defineConfig([
       'unicorn/prefer-simple-condition-first': 'off',
       'unicorn/prefer-ternary': 'off',
       'unicorn/prefer-combined-guards': 'off',
+      'unicorn/prefer-options-parameter': 'off',
       // prefer the typescript-eslint type-aware version
       'unicorn/require-array-sort-compare': 'off',
       'unicorn/class-reference-in-static-methods': ['error', { preferThis: false, preferSuper: false }],

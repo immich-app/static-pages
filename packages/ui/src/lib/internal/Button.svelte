@@ -38,6 +38,8 @@
 
   const disabled = $derived((restProps as HTMLButtonAttributes).disabled || loading);
 
+  const disabledLinkProps: HTMLAnchorAttributes = { href: undefined, role: 'link', tabindex: -1, onclick: undefined };
+
   const buttonVariants = tv({
     base: 'flex items-center justify-center gap-1 rounded-md text-sm font-medium outline-offset-2 transition-colors focus-visible:outline-2',
     variants: {
@@ -49,13 +51,7 @@
       fullWidth: {
         true: 'w-full',
       },
-      textPadding: {
-        tiny: 'px-3 py-1',
-        small: 'px-4 py-2',
-        medium: 'px-5 py-2',
-        large: 'px-8 py-2.5',
-        giant: 'px-10 py-3',
-      },
+      textPadding: styleVariants.buttonPadding,
       textSize: styleVariants.textSize,
       iconSize: {
         tiny: 'h-6 w-6',
@@ -64,39 +60,12 @@
         large: 'h-12 w-12',
         giant: 'h-14 w-14',
       },
-      roundedSize: {
-        tiny: 'rounded-lg',
-        small: 'rounded-lg',
-        medium: 'rounded-xl',
-        large: 'rounded-xl',
-        giant: 'rounded-2xl',
-      },
-      focusOutlineColor: {
-        primary: 'outline-primary',
-        secondary: 'outline-dark',
-        success: 'outline-success',
-        danger: 'outline-danger',
-        warning: 'outline-warning',
-        info: 'outline-info',
-      },
+      roundedSize: styleVariants.buttonRoundedSize,
+      focusOutlineColor: styleVariants.focusOutlineColor,
       filledColor: styleVariants.filledColor,
       filledColorHover: styleVariants.filledColorHover,
-      outlineColor: {
-        primary: 'border-primary bg-primary/10 text-primary not-disabled:hover:bg-primary/20 border',
-        secondary: 'border-dark bg-light-100 text-dark not-disabled:hover:bg-light-200 border',
-        success: 'border-success bg-success/10 text-success not-disabled:hover:bg-success/20 border',
-        danger: 'border-danger bg-danger/10 text-danger not-disabled:hover:bg-danger/20 border',
-        warning: 'border-warning bg-warning/10 text-warning not-disabled:hover:bg-warning/20 border',
-        info: 'border-info bg-info/10 text-info not-disabled:hover:bg-info/20 border',
-      },
-      ghostColor: {
-        primary: 'text-primary not-disabled:hover:bg-primary/15',
-        secondary: 'text-dark not-disabled:hover:bg-dark/10',
-        success: 'text-success not-disabled:hover:bg-success/15',
-        danger: 'text-danger not-disabled:hover:bg-danger/15',
-        warning: 'text-warning not-disabled:hover:bg-warning/15',
-        info: 'text-info not-disabled:hover:bg-info/15',
-      },
+      outlineColor: styleVariants.outlineColor,
+      ghostColor: styleVariants.ghostColor,
     },
   });
 
@@ -168,6 +137,7 @@
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
         {...restProps as HTMLAnchorAttributes}
+        {...disabled ? disabledLinkProps : {}}
       >
         {@render wrapper()}
       </a>
