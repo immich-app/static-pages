@@ -464,6 +464,13 @@
         "websiteUrl": "https://help.immich.happy-pc.ch/en/smart-albums/overview",
         "sourceCodeUrl": "https://github.com/rheckly/immich-smart-albums",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Skimmer",
+        "description": "Skim through your pictures in a Tinder-like format to keep or remove them.",
+        "websiteUrl": "https://blog.marcelloavila.com/tools/skimmer/",
+        "sourceCodeUrl": "https://github.com/MarAvFe/immich-skimmer",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
