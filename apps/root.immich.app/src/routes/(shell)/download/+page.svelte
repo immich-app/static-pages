@@ -9,6 +9,7 @@
   import featureMobile from '#lib/assets/img/feature-mobile.webp';
   import FeatureHighlight from '#lib/components/FeatureHighlight.svelte';
   import PageContent from '#lib/components/PageContent.svelte';
+  import ThemedImage from '#lib/components/ThemedImage.svelte';
   import {
     appStoreBadge,
     Button,
@@ -20,7 +21,6 @@
     playStoreBadge,
     SiteMetadata,
     Text,
-    themeManager,
   } from '@immich/ui';
   import { mdiOpenInNew } from '@mdi/js';
   import { siDocker } from 'simple-icons';
@@ -60,7 +60,7 @@
             <img src={appStoreBadge} alt="AppStore Badge" class="w-48" />
           </a>
         </div>
-        <img src={themeManager.value === 'dark' ? qrCodeDark : qrCodeLight} alt="QRCode" class="h-36 rounded-xl" />
+        <ThemedImage light={qrCodeLight} dark={qrCodeDark} alt="QRCode" class="h-36 rounded-xl" />
       </div>
     </div>
   {/snippet}

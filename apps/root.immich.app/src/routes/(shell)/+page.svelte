@@ -13,6 +13,7 @@
   import PageContent from '#lib/components/PageContent.svelte';
   import SupportCard from '#lib/components/SupportCard.svelte';
   import SupportLinkCard from '#lib/components/SupportLinkCard.svelte';
+  import ThemedImage from '#lib/components/ThemedImage.svelte';
   import {
     appStoreBadge,
     Button,
@@ -68,8 +69,7 @@
       </div>
 
       <div class="relative -z-10">
-        <img loading="lazy" src={screenshotLight} alt="Immich application" class="dark:hidden" />
-        <img loading="lazy" src={screenshotDark} alt="Immich application" class="hidden dark:block" />
+        <ThemedImage loading="lazy" light={screenshotLight} dark={screenshotDark} alt="Immich application" />
 
         <div class="absolute top-[-55%] left-0 -z-10 h-[200%] w-full overflow-visible">
           <Logo size="giant" class="z-10 mb-2 size-full antialiased opacity-20 blur-3xl" />
@@ -98,8 +98,7 @@
             <img loading="lazy" src={appStoreBadge} alt="AppStore Badge" class="w-48" />
           </a>
         </div>
-        <img loading="lazy" src={qrCodeLight} alt="QRCode" class="h-36 rounded-xl dark:hidden" />
-        <img loading="lazy" src={qrCodeDark} alt="QRCode" class="hidden h-36 rounded-xl dark:block" />
+        <ThemedImage loading="lazy" light={qrCodeLight} dark={qrCodeDark} alt="QRCode" class="h-36 rounded-xl" />
       </div>
     </div>
   {/snippet}
