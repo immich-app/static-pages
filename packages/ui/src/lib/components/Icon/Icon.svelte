@@ -16,13 +16,14 @@
     spin = false,
     strokeColor = 'transparent',
     strokeWidth = 2,
-    role = 'img',
     title,
     icon,
     color = 'currentColor',
     description,
     ...restProps
   }: IconProps & HTMLAttributes<EventTarget> = $props();
+
+  const labeled = $derived(!!title || !!restProps['aria-label'] || !!restProps['aria-labelledby']);
 
   const indicator = $derived.by(() => {
     const [_, yStart, xEnd, yEnd] = viewBox.split(' ', 4);
@@ -60,7 +61,8 @@
   class={cleanClass(className, flip, flopped && 'rotate-180', spin && 'animate-spin')}
   stroke={strokeColor}
   stroke-width={strokeWidth}
-  {role}
+  role={labeled ? 'img' : undefined}
+  aria-hidden={labeled ? undefined : 'true'}
   {...restProps}
 >
   {#if title}
