@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { browser } from '$app/env';
   import qrCodeDark from '$common/img/app-qr-code-dark.svg';
   import qrCodeLight from '$common/img/app-qr-code-light.svg';
   import screenshotDark from '$common/img/screenshot-dark.webp';
@@ -34,7 +35,11 @@
 <PageContent>
   <Container size="large" center>
     <VStack gap={8} class="mt-4 text-center lg:mt-16">
-      <Logo size="giant" variant="stacked-futo" />
+      {#if browser}
+        <Logo size="giant" variant="stacked-futo" />
+      {:else}
+        <div class="h-24"></div>
+      {/if}
 
       <Heading size="title" tag="h1" fontWeight="extra-bold">
         Self-hosted <span class="text-primary">photo and<br class="hidden lg:block" /> video management</span> solution

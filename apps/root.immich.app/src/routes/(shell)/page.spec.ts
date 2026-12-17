@@ -9,4 +9,10 @@ describe('home page', () => {
     expect(body).toContain('<h1');
     expect(body).toContain('Immich application');
   });
+
+  test('leaves the themed logo to the browser, which knows the theme', () => {
+    const { body } = render(Page);
+
+    expect(body).not.toContain('immich-logo-futo');
+  });
 });
