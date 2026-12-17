@@ -6,7 +6,8 @@
   import type { TranslationProps } from '#lib/types.js';
   import { mdiCheckCircle, mdiContentCopy } from '@mdi/js';
   import { Highlight, LineNumbers } from 'svelte-highlight';
-  import { typescript, type LanguageType } from 'svelte-highlight/languages';
+  import type { LanguageType } from 'svelte-highlight/languages';
+  import typescript from 'svelte-highlight/languages/typescript';
 
   type Props = {
     code: string;

@@ -1,7 +1,9 @@
 <script lang="ts">
   import Code from '#lib/components/Code/Code.svelte';
   import CodeBlock from '#lib/components/CodeBlock/CodeBlock.svelte';
-  import * as languages from 'svelte-highlight/languages';
+  import { loadLanguage } from '#lib/components/Markdown/languages.js';
+  import type { LanguageType } from 'svelte-highlight/languages';
+  import plaintext from 'svelte-highlight/languages/plaintext';
 
   type Props = {
     code: string;
@@ -11,25 +13,32 @@
 
   const { code, lang, multiline }: Props = $props();
 
-  const getLanguage = (lang: string | undefined) => {
-    switch (lang) {
-      case 'js': {
-        lang = 'javascript';
-        break;
-      }
+  let language = $state<LanguageType<string>>(plaintext);
 
-      case 'ts': {
-        lang = 'typescript';
-        break;
+  const highlight = async (name: string, isCurrent: () => boolean) => {
+    try {
+      const loaded = await loadLanguage(name);
+      if (loaded && isCurrent()) {
+        language = loaded;
       }
-    }
-
-    if (lang) {
-      return languages[lang as keyof typeof languages];
+    } catch (error) {
+      console.error(`Failed to load the ${name} language`, error);
     }
   };
 
-  let language = $derived(getLanguage(lang) ?? languages.plaintext);
+  $effect(() => {
+    language = plaintext;
+    if (!lang || !multiline) {
+      return;
+    }
+
+    let isCurrent = true;
+    void highlight(lang, () => isCurrent);
+
+    return () => {
+      isCurrent = false;
+    };
+  });
 </script>
 
 {#if multiline}
