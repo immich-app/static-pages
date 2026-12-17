@@ -90,18 +90,23 @@
         <div class="my-8 flex h-full gap-4 sm:justify-start lg:my-4">
           <div class="flex flex-col items-start gap-4">
             <a href={Constants.Get.Android}>
-              <img src={playStoreBadge} alt="Playstore Badge" class="w-48" />
+              <img loading="lazy" src={playStoreBadge} alt="Playstore Badge" class="w-48" />
             </a>
             <a href={Constants.Get.iOS}>
-              <img src={appStoreBadge} alt="AppStore Badge" class="w-48" />
+              <img loading="lazy" src={appStoreBadge} alt="AppStore Badge" class="w-48" />
             </a>
           </div>
-          <img src={themeManager.value === 'dark' ? qrCodeDark : qrCodeLight} alt="QRCode" class="h-36 rounded-xl" />
+          <img
+            loading="lazy"
+            src={themeManager.value === 'dark' ? qrCodeDark : qrCodeLight}
+            alt="QRCode"
+            class="h-36 rounded-xl"
+          />
         </div>
       </div>
     {/snippet}
     {#snippet media()}
-      <img src={featureMobile} alt="Mobile app" class="object-scale-down" />
+      <img loading="lazy" src={featureMobile} alt="Mobile app" class="object-scale-down" />
     {/snippet}
   </FeatureHighlight>
 
@@ -114,7 +119,7 @@
       </Text>
     {/snippet}
     {#snippet media()}
-      <img src={featureSharing} alt="Sharing" class="object-scale-down" />
+      <img loading="lazy" src={featureSharing} alt="Sharing" class="object-scale-down" />
     {/snippet}
   </FeatureHighlight>
 
@@ -128,6 +133,7 @@
     {/snippet}
     {#snippet media()}
       <img
+        loading="lazy"
         src={featureFacialRecognition}
         alt="Face box around a detected person"
         class="rounded-xl object-scale-down"
