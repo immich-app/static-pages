@@ -40,11 +40,11 @@
     "node-emoji": "^2.2.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "vite": "^8.0.0",
     "vitest": "^5.0.0"
   },
   "volta": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   }
 }

@@ -41,6 +41,13 @@
         "sourceCodeUrl": "https://github.com/Kartax/immich-desktop-app"
       },
       {
+        "title": "immich desktop (Qt)",
+        "description": "Unofficial native Qt desktop client for Windows, Linux and macOS: Immich-style timeline, explore, albums, search, folder sync with optional per-folder albums, upload/download, video streaming and system tray. Snap, AppImage, .deb, AUR and Windows installers. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/hdmain/immich-desktop",
+        "websiteUrl": "https://github.com/hdmain/immich-desktop#readme",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Immich Kiosk",
         "description": "Highly configurable slideshows for displaying Immich assets on browsers and devices.",
         "websiteUrl": "https://immichkiosk.app",
@@ -80,6 +87,12 @@
         "description": "Share your Immich photos and albums in a safe way without exposing your Immich instance to the public.",
         "websiteUrl": "https://docs.ipp.nz",
         "sourceCodeUrl": "https://github.com/alangrainger/immich-public-proxy"
+      },
+      {
+        "title": "Immich Lightweight Proxy",
+        "description": "Lightweight proxy for Immich share links with a photo and video gallery, guest uploads, and bulk ZIP downloads. It respects the upload and download permissions set on each link.",
+        "sourceCodeUrl": "https://github.com/danibram/immich-proxy-go",
+        "tags": ["Vibe-Coded"]
       },
       {
         "title": "Immich Event Gallery",
@@ -151,6 +164,26 @@
         "description": "Unofficial read-only Samsung Smart TV client for Tizen 5.0+ (2019 and newer): timeline, albums, people, memories, search, videos and Live Photos, slideshows and an ambient photo-frame mode, all driven by the Smart Remote. Installs through Apps2Samsung, which can fill in the server and API key for you.",
         "websiteUrl": "https://immich-samsungtv.app",
         "sourceCodeUrl": "https://github.com/rfsmason/immich-tv-for-samsung",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "atrium",
+        "description": "Native Android photo frame and screensaver for tablets. Registers a real Android DreamService, so the system starts the slideshow when the tablet is docked or charging, and talks to Immich v3 directly with an API key: no WebView, no proxy, no companion server. Album stories, memories, videos, smart crop, photo details and overlays, a night sleep window with a dim clock and burn-in protection for 24/7 display use.",
+        "websiteUrl": "https://neoscaler.github.io/atrium/",
+        "sourceCodeUrl": "https://github.com/neoscaler/atrium",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Foldergram",
+        "description": "Self-hosted photo and video gallery with an Instagram-style feed. Browse selected Immich albums and folders through a read-only API connection, alongside local media. Reuses Immich thumbnails, previews and video playback files.",
+        "websiteUrl": "https://foldergram.app/",
+        "sourceCodeUrl": "https://github.com/foldergram/foldergram"
+      },
+      {
+        "title": "Retrace for Immich",
+        "description": "Your photos on a map and a timeline: see where you've been, and replay a trip photo by photo along its route.",
+        "websiteUrl": "https://immich-retrace-demo.holoskii.me",
+        "sourceCodeUrl": "https://github.com/holoskii/immich-retrace",
         "tags": ["Vibe-Coded"]
       }
     ]
@@ -227,7 +260,7 @@
       },
       {
         "title": "immichpy",
-        "description": "The stable, typed Python API layer for Immich automation and integrations.",
+        "description": "Typed Python client and CLI for the Immich API.",
         "websiteUrl": "https://immichpy.timonrieger.de",
         "sourceCodeUrl": "https://github.com/timonrieger/immichpy"
       },
@@ -414,8 +447,27 @@
         "tags": ["Vibe-Coded"]
       },
       {
+        "title": "Immich Quick Rate",
+        "description": "Web app for rating a whole library quickly, folder by folder: one large photo with its neighbours, 1-5 stars by keyboard, click or swipe, filters, videos and several accounts per session. Every user signs in with their own scoped API key; uses only the Immich API and cannot delete anything.",
+        "sourceCodeUrl": "https://github.com/Coernel82/immich-quick-rate",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immichbettersearch",
+        "description": "Smart search in 38 European languages: a small proxy in front of Immich's smart search fixes typos, translates the query to English with local OPUS-MT models and adds date and place filters. Falls back to plain Immich search if it is down. Uses only the Immich API and runs fully offline; Docker add-on.",
+        "sourceCodeUrl": "https://github.com/NikoProV1/immichbettersearch",
+        "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Smart Albums for Immich",
+        "description": "Albums that fill themselves by rules: person, place, date range, folder or a combination with AND, OR and NOT, kept up to date at every sync. Share them with one overview page per recipient, plus an optional public gallery, tag manager and smart tags. Uses only the Immich API.",
+        "websiteUrl": "https://help.immich.happy-pc.ch/en/smart-albums/overview",
+        "sourceCodeUrl": "https://github.com/rheckly/immich-smart-albums",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Skimmer",
-        "description": "Skim curate fast over hundreds of files",
+        "description": "Skim through your pictures in a Tinder-like format to keep or remove them.",
         "websiteUrl": "https://blog.marcelloavila.com/tools/skimmer/",
         "sourceCodeUrl": "https://github.com/MarAvFe/immich-skimmer",
         "tags": ["Vibe-Coded"]
