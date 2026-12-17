@@ -279,6 +279,12 @@
         "title": "Immich Custom Memories",
         "description": "Create customized Memories in Immich.",
         "sourceCodeUrl": "https://github.com/SinTan1729/immich-custom-memories"
+      },
+      {
+        "title": "immich-album-kml",
+        "description": "Export the GPS-tagged photos of an Immich album to KML 2.2 or KMZ, with timestamps, camera metadata, optional per-day folders and a chronological route track. Read-only album API with your own API key, or offline from exported album JSON.",
+        "sourceCodeUrl": "https://github.com/TaroSchenker/immich-album-kml",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
