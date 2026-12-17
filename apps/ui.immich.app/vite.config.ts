@@ -19,6 +19,7 @@ export default defineConfig({
         vitePreprocess(),
       ],
       adapter: adapter(),
+      files: { assets: '../../static' },
       alias: {
         $common: '../../common',
         '$common/*': '../../common/*',

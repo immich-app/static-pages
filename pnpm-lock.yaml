@@ -881,6 +881,9 @@ importers:
         specifier: ^4.0.0
         version: 4.1.0
     devDependencies:
+      '@futo-org/squint':
+        specifier: ^0.2.0
+        version: 0.2.0(@playwright/test@1.65.2)
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.66.0
@@ -1537,6 +1540,15 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@futo-org/squint@0.2.0':
+    resolution: {integrity: sha512-CgD3F9ESdmHgnecfNt1viki8cqplIqDN4btKBoovsgyQI9SK6/iBbZvA/8j8CwkKrII+72tANLq78X0xC359NA==}
+    hasBin: true
+    peerDependencies:
+      '@playwright/test': ^1.40.0
+    peerDependenciesMeta:
+      '@playwright/test':
+        optional: true
+
   '@grpc/grpc-js@1.14.4':
     resolution: {integrity: sha512-k9Dj3DV/itK9D06Y8f190Qgop7/Ui+D0njFV3LHMPwPT75DpXLQohE9Wmz0QElrJnzsjB7KPWiKJbOl7IPDArQ==}
     engines: {node: '>=12.10.0'}
@@ -2027,6 +2039,41 @@ packages:
         optional: true
       typescript:
         optional: true
+
+  '@odiff/darwin-arm64@4.5.1':
+    resolution: {integrity: sha512-rDd5zMqAMSorOS7AAMWGljdTInW8cowo6+yOmK2AilWNsy2WJtYrCgROfpULX1qXMlM2k9UsKhuaxmp0euOmow==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@odiff/darwin-x64@4.5.1':
+    resolution: {integrity: sha512-L1zisONnppY0k4n8GdNolY5K/MSto1AIxbaqUD6mdFwl/LJHBmrrdH26pz21smzyJEOLkFJbe508RnredbBGkQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@odiff/linux-arm64@4.5.1':
+    resolution: {integrity: sha512-ZNyFh/BT/UjycHYhFHZFWK8vABlu8qkil4Zqm63kkh3c0UKhhYHezpWL7N9dejZuS4JxfBNKS9cZyK4L1YcBNQ==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@odiff/linux-riscv64@4.5.1':
+    resolution: {integrity: sha512-ymQ9HXJvtpDM8mPoL49pbtM3L3LzXqnRTQ+0ASRRDqk4zXwttzeEi6kPfuEf7o4EDWwzOrG5MWn+6sVY7YYadQ==}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@odiff/linux-x64@4.5.1':
+    resolution: {integrity: sha512-rgd3ikpOsk+XblZGL/KOyj08ag8cUL40MSBTTWOQ462j1xvI51PJNKVpOVR6rM+KaSrXqNNuaXGLiPgp3As6BA==}
+    cpu: [x64]
+    os: [linux]
+
+  '@odiff/win32-arm64@4.5.1':
+    resolution: {integrity: sha512-xnRgXcfqtstqRrUEUTQYkVbpfbuPwy3mvIBcCNTFcXHQUWNv8HzDkZqDiQonz3YUPfthwFQRJ9kkbYmVPnTnhA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@odiff/win32-x64@4.5.1':
+    resolution: {integrity: sha512-NDRqxvEu/hb89giq9wSTCoCvIkV8wjvq1lWnJMeHsYtFWtCxtu/74wWsVTNH8oqqtn0iCPhn6e/+nj32qtFXow==}
+    cpu: [x64]
+    os: [win32]
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -4157,6 +4204,10 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
+  odiff-bin@4.5.1:
+    resolution: {integrity: sha512-ZINvpMKgL3kVq+Q8vrRUfYRtFFLO8mIHJ7GYMEx3V6LNAfxaDssDb7YIpR+rVtZqiziovqt0PR/ku4zEHosVtg==}
+    hasBin: true
+
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
@@ -5437,6 +5488,13 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@futo-org/squint@0.2.0(@playwright/test@1.65.2)':
+    dependencies:
+      odiff-bin: 4.5.1
+      pngjs: 7.0.0
+    optionalDependencies:
+      '@playwright/test': 1.65.2
+
   '@grpc/grpc-js@1.14.4':
     dependencies:
       '@grpc/proto-loader': 0.8.1
@@ -5814,6 +5872,27 @@ snapshots:
       class-transformer: 0.5.1
       class-validator: 0.15.1
       typescript: 6.0.3
+
+  '@odiff/darwin-arm64@4.5.1':
+    optional: true
+
+  '@odiff/darwin-x64@4.5.1':
+    optional: true
+
+  '@odiff/linux-arm64@4.5.1':
+    optional: true
+
+  '@odiff/linux-riscv64@4.5.1':
+    optional: true
+
+  '@odiff/linux-x64@4.5.1':
+    optional: true
+
+  '@odiff/win32-arm64@4.5.1':
+    optional: true
+
+  '@odiff/win32-x64@4.5.1':
+    optional: true
 
   '@oxc-project/types@0.161.0': {}
 
@@ -7944,6 +8023,16 @@ snapshots:
   normalize-path@3.0.0: {}
 
   obug@3.0.0: {}
+
+  odiff-bin@4.5.1:
+    optionalDependencies:
+      '@odiff/darwin-arm64': 4.5.1
+      '@odiff/darwin-x64': 4.5.1
+      '@odiff/linux-arm64': 4.5.1
+      '@odiff/linux-riscv64': 4.5.1
+      '@odiff/linux-x64': 4.5.1
+      '@odiff/win32-arm64': 4.5.1
+      '@odiff/win32-x64': 4.5.1
 
   once@1.4.0:
     dependencies:
