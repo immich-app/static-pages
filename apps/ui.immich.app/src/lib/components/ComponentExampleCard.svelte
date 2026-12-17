@@ -36,7 +36,7 @@
   {@html atomOneDark}
 </svelte:head>
 
-<Card>
+<Card role="region" aria-label={title}>
   <CardHeader>
     <div class="flex justify-between">
       <CardTitle tag="h2">{title}</CardTitle>
