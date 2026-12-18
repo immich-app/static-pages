@@ -50,6 +50,7 @@ export { default as ControlBarHeader } from '#lib/components/ControlBar/ControlB
 export { default as ControlBarOverflow } from '#lib/components/ControlBar/ControlBarOverflow.svelte';
 export { default as ControlBarTitle } from '#lib/components/ControlBar/ControlBarTitle.svelte';
 export { default as DatePicker } from '#lib/components/DatePicker/DatePicker.svelte';
+export { default as EmptyState } from '#lib/components/EmptyState/EmptyState.svelte';
 export { default as Field } from '#lib/components/Field/Field.svelte';
 export { default as FormatBytes } from '#lib/components/FormatBytes/FormatBytes.svelte';
 export { default as FormModal } from '#lib/components/FormModal/FormModal.svelte';

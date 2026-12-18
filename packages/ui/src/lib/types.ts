@@ -141,6 +141,18 @@ export type ContextMenuButtonProps = ButtonBase & {
   translations?: TranslationProps<'open_menu'>;
 } & Omit<HTMLButtonAttributes, 'color' | 'size'>;
 
+export type EmptyStateProps = {
+  title?: string;
+  description?: string;
+  src?: string;
+  image?: Snippet;
+  icon?: IconLike;
+  action?: ActionItem;
+  size?: Size;
+  fullWidth?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'title'>;
+
 export type IconButtonProps = ButtonBase & {
   icon: IconLike;
   /**
