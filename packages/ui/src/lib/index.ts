@@ -13,6 +13,8 @@ export { default as obtainiumBadge } from '#lib/assets/obtainium-badge.png';
 export { default as playStoreBadge } from '#lib/assets/playstore-badge.png';
 
 // components
+export { default as Accordion } from '#lib/components/Accordion/Accordion.svelte';
+export { default as AccordionItem } from '#lib/components/Accordion/AccordionItem.svelte';
 export { default as ActionBar } from '#lib/components/ActionBar/ActionBar.svelte';
 export { default as ActionButton } from '#lib/components/ActionButton/ActionButton.svelte';
 export { default as Alert } from '#lib/components/Alert/Alert.svelte';
