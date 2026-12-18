@@ -63,6 +63,15 @@
 
   .code-block :global {
     @include meta.load-css('svelte-highlight/styles/vs.css');
+
+    pre:has(> code.hljs) {
+      overflow-x: auto;
+    }
+
+    pre > code.hljs {
+      overflow-x: visible;
+      min-width: max-content;
+    }
   }
 
   :global(.dark) .code-block :global {
