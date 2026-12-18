@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.97.0](https://github.com/immich-app/static-pages/compare/ui-v0.96.2...ui-v0.97.0) (2026-12-18)
+
+
+### Features
+
+* **ui:** accordion component ([#1113](https://github.com/immich-app/static-pages/issues/1113)) ([7349140](https://github.com/immich-app/static-pages/commit/73491402f6f4f25fedcb04e748627601877b3d82))
+* **ui:** empty state component ([#1108](https://github.com/immich-app/static-pages/issues/1108)) ([1436865](https://github.com/immich-app/static-pages/commit/1436865f404c830c66f2d7b7bb30a636b083a0fb))
+* **ui:** site metadata from layout context ([#1103](https://github.com/immich-app/static-pages/issues/1103)) ([8c0d58b](https://github.com/immich-app/static-pages/commit/8c0d58bdcb0ad81557763086443196317a98d197))
+
+
+### Bug Fixes
+
+* **ui:** app shell main landmark ([#1092](https://github.com/immich-app/static-pages/issues/1092)) ([576cbc3](https://github.com/immich-app/static-pages/commit/576cbc3b8ada77be7dad7c3f4119bbb2467b980d))
+* **ui:** code block diff row width ([#1101](https://github.com/immich-app/static-pages/issues/1101)) ([8bb7676](https://github.com/immich-app/static-pages/commit/8bb7676fef53d40147686987b288d3dfa3cc26a1))
+* **ui:** hide unlabeled icons from assistive tech ([#1091](https://github.com/immich-app/static-pages/issues/1091)) ([8cf4333](https://github.com/immich-app/static-pages/commit/8cf43332d1e554539551c79ae1b98c1810839121))
+* **ui:** keep query and hash in resolveUrl ([#1110](https://github.com/immich-app/static-pages/issues/1110)) ([d9ac0c5](https://github.com/immich-app/static-pages/commit/d9ac0c53a25d91c0593530ac7a947e845fb96de2))
+
 ## [0.96.2](https://github.com/immich-app/static-pages/compare/ui-v0.96.1...ui-v0.96.2) (2026-12-17)
 
 
