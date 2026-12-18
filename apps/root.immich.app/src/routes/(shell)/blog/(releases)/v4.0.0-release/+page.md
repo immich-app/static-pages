@@ -91,7 +91,9 @@ Between now and then, you’ll be able to use FUTO Backups fully for free on all
 
 Right now, FUTO Backups only supports backing up to FUTO “Cloud”, but we’ll add support for arbitrary S3 providers _before_ we transition to a fully paid product, with buddy backups planned soon afterwards.
 
-It’s been an absolutely massive amount of work to get here. We want to thank every one of our beta testers that have been flagging issues for us for months now. Over the holidays, the Backups team will slow down and our incident response for anything not security related will be best-effort, as it’s our last holiday season without paying customers, and as such, on-call.\n\nAgain, you can reach out to us on discord in the [#backups-general ](https://discord.gg/JtcrRtMQT)channel.
+It’s been an absolutely massive amount of work to get here. We want to thank every one of our beta testers that have been flagging issues for us for months now. Over the holidays, the Backups team will slow down and our incident response for anything not security related will be best-effort, as it’s our last holiday season without paying customers, and as such, on-call.
+
+Again, you can reach out to us on Discord in the [#backups-general](https://discord.gg/JtcrRtMQT) channel.
 
 ### Passkeys
 
