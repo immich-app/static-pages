@@ -27,6 +27,13 @@ import {
   mdiTrashCanOutline,
 } from '@mdi/js';
 
+export const siteMetadata = {
+  title: 'Immich API',
+  description: 'Documentation and examples for the Immich API',
+  imageUrl: '/img/social-preview.png',
+  separator: ' · ',
+};
+
 export enum ApiPage {
   Introduction = '/introduction',
   GettingStarted = '/getting-started',
