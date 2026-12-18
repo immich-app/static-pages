@@ -348,14 +348,13 @@ export const getSearchProvider = ({ tags, models }: ReturnType<typeof parseSpec>
     });
 
     for (const endpoint of tag.endpoints) {
-      const methodRoute = `${endpoint.method} ${endpoint.route}`;
       actions.push({
         icon: mdiApi,
         iconClass: 'text-indigo-700 dark:text-indigo-200',
-        title: endpoint.name,
+        title: `${endpoint.name} | ${endpoint.method} ${endpoint.route}`,
         description: endpoint.description,
-        tags: [{ value: methodRoute, shape: 'rectangle', class: 'font-mono' }, 'Endpoint', tag.name],
-        text: [methodRoute, endpoint.summary ?? ''],
+        tags: ['Endpoint', tag.name],
+        text: endpoint.summary,
         href: endpoint.href,
       });
     }

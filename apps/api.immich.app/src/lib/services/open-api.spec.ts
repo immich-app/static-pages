@@ -31,24 +31,26 @@ describe('getSearchProvider', () => {
   it('matches an endpoint by method and route', async () => {
     const [first] = await search('POST /albums');
 
-    expect(first).toBe('createAlbum');
+    expect(first).toBe('createAlbum | POST /albums');
   });
 
   it('matches an endpoint by route alone', async () => {
-    await expect(search('/assets/{id}')).resolves.toEqual(expect.arrayContaining(['getAssetInfo', 'deleteAsset']));
+    await expect(search('/assets/{id}')).resolves.toEqual(
+      expect.arrayContaining(['getAssetInfo | GET /assets/{id}', 'deleteAsset | DELETE /assets/{id}']),
+    );
   });
 
   it('matches an endpoint by summary', async () => {
     const [first] = await search('Retrieve an asset');
 
-    expect(first).toBe('getAssetInfo');
+    expect(first).toBe('getAssetInfo | GET /assets/{id}');
   });
 
-  it('shows the method and route on an endpoint row', async () => {
+  it('shows the method and route in an endpoint title', async () => {
     const items = await getSearchProvider(parseSpec(specStub)).onSearch('createAlbum');
-    const item = items.find(({ title }) => title === 'createAlbum');
+    const item = items.find(({ title }) => title === 'createAlbum | POST /albums');
 
-    expect(item?.tags).toContainEqual(expect.objectContaining({ value: 'POST /albums' }));
+    expect(item?.tags).toEqual(['Endpoint', 'Albums']);
     expect(item && href(item)).toBe('/endpoints/albums/createAlbum');
   });
 });
