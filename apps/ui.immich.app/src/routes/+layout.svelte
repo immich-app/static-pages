@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { getDocsProviders } from '#lib/constants.js';
+  import { getDocsProviders, siteMetadata } from '#lib/constants.js';
   import {
     commandPaletteManager,
     CommandPaletteProvider,
     getSiteProviders,
     ScreencastOverlay,
+    setSiteMetadata,
     toastManager,
     TooltipProvider,
   } from '@immich/ui';
@@ -15,6 +16,7 @@
 
   toastManager.setOptions({ class: 'top-[58px]' });
 
+  setSiteMetadata(siteMetadata);
   commandPaletteManager.enable();
   commandPaletteManager.setTranslations({
     command_palette_prompt_default: 'Quickly find components, links, and commands',

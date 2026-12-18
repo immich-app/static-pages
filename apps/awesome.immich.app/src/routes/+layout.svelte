@@ -14,6 +14,7 @@
     ControlBarOverflow,
     getSiteProviders,
     Logo,
+    setSiteMetadata,
     ThemeSwitcher,
     TooltipProvider,
   } from '@immich/ui';
@@ -26,6 +27,7 @@
 
   const { children }: Props = $props();
 
+  setSiteMetadata(siteMetadata);
   commandPaletteManager.enable();
 </script>
 

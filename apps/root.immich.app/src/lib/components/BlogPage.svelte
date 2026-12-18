@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { asBlogPost, blogMetadata, BlogType, getPostNeighbors, posts } from '#lib';
+  import { asBlogPost, BlogType, getPostNeighbors, posts } from '#lib';
   import { Routes } from '#lib/route.js';
   import {
     Heading,
@@ -36,7 +36,7 @@
   const asNavigationLink = (item?: BlogPost) => (item ? { title: item.title, href: item.url } : undefined);
 </script>
 
-<SiteMetadata site={blogMetadata} page={{ title, description }} />
+<SiteMetadata page={{ title, description }} />
 
 <div class="grid grid-cols-1 xl:grid-cols-[1fr_auto_1fr]">
   <article

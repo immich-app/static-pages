@@ -28,7 +28,7 @@
   let selected = $derived(fromParam<BlogType>('type', isBlogType));
 </script>
 
-<SiteMetadata site={blogMetadata} />
+<SiteMetadata />
 
 <div>
   <Heading size="title" tag="h1" fontWeight="bold" class="mb-1">Blog</Heading>
