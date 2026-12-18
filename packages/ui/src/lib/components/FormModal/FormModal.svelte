@@ -81,7 +81,7 @@
       <Button shape="round" color={cancelColor} fullWidth onclick={() => onClose()} disabled={loading}>
         {cancelText}
       </Button>
-      <Button shape="round" type="submit" tabindex={1} color={submitColor} fullWidth {disabled} {loading} form={formId}>
+      <Button shape="round" type="submit" color={submitColor} fullWidth {disabled} {loading} form={formId}>
         {submitText}
       </Button>
     </HStack>
