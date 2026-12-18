@@ -27,6 +27,7 @@
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/browser": "^5.0.0",
+    "@vitest/browser-playwright": "^5.1.1",
     "dotenv": "^18.0.0",
     "globals": "^17.0.0",
     "luxon": "^3.7.2",
@@ -42,8 +43,10 @@
     "vitest-browser-svelte": "^3.0.0"
   },
   "dependencies": {
+    "@immich/exif": "workspace:*",
     "@immich/ui": "workspace:*",
     "@mdi/js": "^7.4.47",
+    "@photostructure/tz-lookup": "11.8.0",
     "deepmerge": "^4.3.1",
     "diff": "^9.0.0",
     "feed": "^6.0.0",
@@ -57,6 +60,7 @@
   },
   "imports": {
     "#lib": "./src/lib/index.js",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#test/*": "./test/*"
   }
 }

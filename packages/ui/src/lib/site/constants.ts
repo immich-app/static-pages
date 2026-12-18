@@ -33,6 +33,7 @@ export const Constants = {
     Blog: 'https://immich.app/blog',
     CursedKnowledge: 'https://immich.app/cursed-knowledge',
     Roadmap: 'https://immich.app/roadmap',
+    Tools: 'https://immich.app/tools',
     PrivacyPolicy: 'https://immich.app/privacy-policy',
     Faq: 'https://docs.immich.app/FAQ',
   },
