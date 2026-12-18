@@ -13,12 +13,15 @@
     Heading,
     Link,
     Logo,
+    SiteMetadata,
     Text,
     ThemeSwitcher,
     VStack,
   } from '@immich/ui';
   import { mdiCubeOutline, mdiOpenInNew } from '@mdi/js';
 </script>
+
+<SiteMetadata />
 
 <AppShell>
   <AppShellHeader class="w-full">
