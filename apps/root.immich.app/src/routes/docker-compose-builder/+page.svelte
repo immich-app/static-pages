@@ -1,7 +1,6 @@
 <script lang="ts">
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { siteMetadata } from '#lib';
   import PageContent from '#lib/components/PageContent.svelte';
   import { buildCompose, buildComposeFields } from '#lib/compose/build.js';
   import { DEFAULT_CONFIG, FOLDER_OVERRIDES, StorageType, validate, withoutAdvanced } from '#lib/compose/config.js';
@@ -268,7 +267,7 @@
   {/if}
 {/snippet}
 
-<SiteMetadata site={siteMetadata} page={pageMetadata} />
+<SiteMetadata page={pageMetadata} />
 
 <div class="flex h-dvh flex-col">
   <AppShell class="h-auto min-h-0 grow">

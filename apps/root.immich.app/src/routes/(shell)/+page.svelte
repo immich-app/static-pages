@@ -4,7 +4,6 @@
   import qrCodeLight from '$common/img/app-qr-code-light.svg';
   import screenshotDark from '$common/img/screenshot-dark.webp';
   import screenshotLight from '$common/img/screenshot-light.webp';
-  import { siteMetadata } from '#lib';
   import featureFacialRecognition from '#lib/assets/img/feature-facial-recognition.webp';
   import featureMobile from '#lib/assets/img/feature-mobile.webp';
   import featureSharing from '#lib/assets/img/feature-sharing.webp';
@@ -31,7 +30,7 @@
   import { siDiscord, siGithub } from 'simple-icons';
 </script>
 
-<SiteMetadata site={siteMetadata} />
+<SiteMetadata />
 
 <PageContent>
   <Container size="large" center>

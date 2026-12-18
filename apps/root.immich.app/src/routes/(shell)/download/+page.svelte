@@ -5,7 +5,6 @@
   import portainerIcon from '$common/img/portainer.svg';
   import truenasIcon from '$common/img/truenas-scale.svg';
   import unraidIcon from '$common/img/unraid.svg';
-  import { siteMetadata } from '#lib';
   import featureMobile from '#lib/assets/img/feature-mobile.webp';
   import FeatureHighlight from '#lib/components/FeatureHighlight.svelte';
   import PageContent from '#lib/components/PageContent.svelte';
@@ -31,7 +30,7 @@
   };
 </script>
 
-<SiteMetadata site={siteMetadata} page={pageMetadata} />
+<SiteMetadata page={pageMetadata} />
 
 <PageContent>
   <Container size="large" center class="my-16 flex flex-col items-center text-center">

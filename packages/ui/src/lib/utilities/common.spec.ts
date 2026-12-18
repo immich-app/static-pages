@@ -86,6 +86,15 @@ describe(resolveMetadata.name, () => {
     });
   });
 
+  it('should join the page and site title with the site separator', () => {
+    expect(
+      resolveMetadata(
+        { title: 'Immich API', description: 'Site description', separator: ' · ' },
+        { title: 'Retrieve an asset', description: 'Page description' },
+      ),
+    ).toMatchObject({ title: 'Retrieve an asset · Immich API' });
+  });
+
   it('should handle page metadata with an image', () => {
     expect(
       resolveMetadata(
