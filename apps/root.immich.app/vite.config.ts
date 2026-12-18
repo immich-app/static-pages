@@ -123,6 +123,15 @@ export default defineConfig({
   },
   optimizeDeps: {
     exclude: ['@immich/ui', '@immich/svelte-markdown-preprocess'],
+    include: [
+      '@immich/ui > @internationalized/date',
+      '@immich/ui > bits-ui',
+      '@immich/ui > fuse.js',
+      '@immich/ui > runed',
+      '@immich/ui > tailwind-merge',
+      'svelte-highlight',
+      'svelte-highlight/languages/*',
+    ],
   },
   test: {
     expect: { requireAssertions: true },
