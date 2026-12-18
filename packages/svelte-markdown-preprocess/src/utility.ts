@@ -29,9 +29,11 @@ export const createSlugger = () => {
   };
 };
 
+const AMPERSAND_OUTSIDE_ENTITY_REGEX = /&(?!(?:#\d{1,7}|#[Xx][\dA-Fa-f]{1,6}|[A-Za-z][\dA-Za-z]*);)/g;
+
 export const escapeHtml = (text: string) => {
   return text
-    .replaceAll('&', '&amp;')
+    .replaceAll(AMPERSAND_OUTSIDE_ENTITY_REGEX, '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
