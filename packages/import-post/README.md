@@ -7,6 +7,7 @@ Imports an [Outline](https://www.getoutline.com/) document into the blog. It:
 3. Optimizes each image into a responsive ladder, capped at the source width, and uploads every
    rung to R2 as `<hash>-<rung>.<ext>`. The hash covers the source bytes and the pipeline version,
    so an encoder change invalidates what is already in the bucket.
+   HDR images (JPEGs with a gain map) are never re-encoded: the original is uploaded as-is.
 4. Replaces the markdown image with `<Markdown.Image src srcset width height alt />`, so a post
    keeps the variants it was built with and a later ladder change cannot orphan it.
 5. Writes the updated markdown to disk
