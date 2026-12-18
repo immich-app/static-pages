@@ -26,7 +26,11 @@ export class MediaRepository {
   }
 
   async optimizeImage(buffer: Buffer): Promise<ImageVariant[]> {
-    const { pages, width, hasProfile } = await sharp(buffer).metadata();
+    const { pages, width, height, hasProfile, gainMap } = await sharp(buffer).metadata();
+    if (gainMap) {
+      // Re-encoding would drop the gain map, and with it the HDR rendering
+      return [{ buffer, width, height, extension: 'jpeg' }];
+    }
     return pages && pages > 1 ? this.encodeAnimations(buffer, width) : this.encodeStills(buffer, hasProfile);
   }
 
