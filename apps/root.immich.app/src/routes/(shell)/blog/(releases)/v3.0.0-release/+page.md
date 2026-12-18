@@ -57,7 +57,7 @@ As part of this release, we're happy to announce we also have some new swag for 
 - Kids clothing: For those who are likely the reason for your Immich library's size
 - Colored embroidery: We now have clothes with a full color embroidered Immich logo
 
-![](https://static.immich.cloud/blog/f044daa9-6bea-47e9-a8c8-5e97e617530a/e7c798bd63a583a072ffa34f53d494d8.webp)
+![Immich merch kids shirts and baby bodysuit with robot mascot and embroidered logo](https://static.immich.cloud/blog/f044daa9-6bea-47e9-a8c8-5e97e617530a/e7c798bd63a583a072ffa34f53d494d8.webp)
 
 Check it out now at [https://immich.store](https://immich.store/en-eur/collections/immich-3-0)!
 
@@ -81,7 +81,7 @@ Now, let's get right into all the new features in this release:
 
 ### Mobile non-destructive editing
 
-![](https://static.immich.cloud/blog/f044daa9-6bea-47e9-a8c8-5e97e617530a/e5af5b12a037ee6177eee07a412a0252.webp)
+![Mobile editor with crop handles and aspect ratio options](https://static.immich.cloud/blog/f044daa9-6bea-47e9-a8c8-5e97e617530a/e5af5b12a037ee6177eee07a412a0252.webp)
 
 This is a follow-up to Image Editing on the web, which was released in `v2.5.0`. This feature allows you to make non-destructive edits to your photos inside of Immich. Until now, the mobile editor used a completely different system that created new assets instead of editing the photo in place.
 
@@ -165,7 +165,7 @@ The maintenance page has gotten a new addition: integrity reports! Immich will s
 
 You can configure when and how long the job runs each night.
 
-![](https://static.immich.cloud/blog/f044daa9-6bea-47e9-a8c8-5e97e617530a/33060ae7668a7e1fd824facf6a9493bc.webp)
+![Web admin settings for integrity checks with missing files and checksum options](https://static.immich.cloud/blog/f044daa9-6bea-47e9-a8c8-5e97e617530a/33060ae7668a7e1fd824facf6a9493bc.webp)
 
 ### Slideshow (mobile)
 

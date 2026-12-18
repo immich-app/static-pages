@@ -30,9 +30,9 @@ _This feature was requested ages ago. So long in fact, that it has a 3-digit ID 
 
 **Free Up Space** allows you to remove local media files from your device that have already been successfully backed up to your Immich server (and are not in Immich trash). This helps reclaim storage on your mobile device without losing your memories. The feature can be accessed from the user profile panel or from the Settings page in the mobile app.
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/ab7ae4ff2126e02e931e4e3840e68fda.webp)
+![Mobile account panel with the Free Up Space entry highlighted](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/ab7ae4ff2126e02e931e4e3840e68fda.webp)
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/d2e5fa9ac343c3b801d6144cf63bbcb9.webp)
+![Mobile Free Up Space flow across four steps, from cutoff date to confirmation](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/d2e5fa9ac343c3b801d6144cf63bbcb9.webp)
 
 There are configuration options and steps to make sure that everything is verified before deleting from the app.
 
@@ -74,7 +74,7 @@ When you download an edited asset, Immich provides the edited version by default
 
 You can click on the following icon to enter edit mode
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/aa8c175a274997a4f945329840a63a80.webp)
+![Web asset viewer toolbar with the edit icon highlighted](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/aa8c175a274997a4f945329840a63a80.webp)
 
 Currently, Immich supports the following types of edits:
 
@@ -82,7 +82,7 @@ Currently, Immich supports the following types of edits:
 - Rotation
 - Mirroring
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/787a98ecc49aa8dbbee6de61fdf9c1fa.webp)
+![Web photo editor with crop and orientation options](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/787a98ecc49aa8dbbee6de61fdf9c1fa.webp)
 
 Opening the editor on an edited asset will load the existing edits back in so you can make adjustments and changes.
 
@@ -106,27 +106,27 @@ This release also improves foreground upload in the mobile app. The previous imp
 
 We are taking back more control over handling uploads with the _try-and-true_ method used in the old timeline, but this time it is supercharged with concurrent uploads and also correctly handles assets with missing file extensions from software such as DJI or Fusion Camera.
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/edd6b2023fb5031f656aacf5141387cd.webp)
+![Mobile upload details screen with three videos uploading concurrently](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/edd6b2023fb5031f656aacf5141387cd.webp)
 
 ### Visual refresh across all platforms
 
 This release also brings you a refreshed look and feel across the web, mobile app, and the documentation sites, with a new font face ("The-name-must-not-be-named" Sans) that improves reading legibility, especially for numbers and smaller text.
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/d320fedac1a2a71e1db2c34f1f12bd3e.webp)
+![Web asset info panel in the refreshed font showing capture details](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/d320fedac1a2a71e1db2c34f1f12bd3e.webp)
 
 The UI library (https://ui.immich.app/) components have also been added to the web app in more places. You should see a more standardized, coherent, and better hierarchy for UI components across the app.
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/ed522c27617e380a5d50eb4057cd36fa.webp)
+![Web album options panel with display order, people and shared links](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/ed522c27617e380a5d50eb4057cd36fa.webp)
 
 All icon buttons now come with a tooltip, so you don't have to guess what function the button serves
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/ae10e866df18abfb2eb67894ad4e6c90.webp)
+![Web asset viewer toolbar with an Info tooltip on the icon button](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/ae10e866df18abfb2eb67894ad4e6c90.webp)
 
 ### Star rating (mobile)
 
 Mobile now has the star-rating feature, similar to the web application. If you don't see a star rating on either platform, make sure the feature is enabled [here](https://my.immich.app/user-settings?isOpen=feature+rating).
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/70173c867d555d42a52c46a0c27a0388.webp)
+![Mobile asset detail sheet with a five star rating and map location](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/70173c867d555d42a52c46a0c27a0388.webp)
 
 \
 
@@ -152,13 +152,13 @@ Some existing endpoints have been assigned fine-grained permissions, allowing th
 
 All image-generation settings now include a new option to enable progressive JPEGs. When enabled, supported browsers will progressively render the image.
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/607188f8be08c630080554cb5fd799c6.webp)
+![Web thumbnail settings with the Progressive JPEG toggle enabled](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/607188f8be08c630080554cb5fd799c6.webp)
 
 ### Slideshow loop option (web)
 
 The slideshow settings on the web now include an option to automatically start the slideshow over.
 
-![](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/3be6130900c6eb58bad782adaf570537.webp)
+![Web slideshow settings with the Repeat slideshow toggle enabled](https://static.immich.cloud/blog/78d9a7a7-a406-4ac0-b653-f3f77c754272/3be6130900c6eb58bad782adaf570537.webp)
 
 ### Native HTTP clients
 

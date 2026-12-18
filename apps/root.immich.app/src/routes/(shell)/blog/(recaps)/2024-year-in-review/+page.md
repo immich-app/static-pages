@@ -35,14 +35,14 @@ Similar to <Link href="/blog/2023-year-in-review">last year</Link>, here's a rec
 - Search enhancement with advanced filtering <img src={improvedSearch} alt="Better search and filter functionality" class="p-4" />
 - Built-in OpenTelemetry metrics
 - Read-only albums
-- Email notifications <img src={emailNotifications} alt="Email notifications" class="p-4" />
+- Email notifications <img src={emailNotifications} alt="Admin notification settings with email and email template sections" class="p-4" />
 - Microservices container be gone
 - Web translation
 - Immich-hosted map tiles
 - Star rating
 - Basic editing on mobile
 - Theming on mobile
-- Folder view <img src={folderView} alt="Folder view" class="p-4" />
+- Folder view <img src={folderView} alt="Web folder view with a folder tree and photo thumbnails" class="p-4" />
 - Tag support
 - Album sync on mobile
 - Automatic database backup

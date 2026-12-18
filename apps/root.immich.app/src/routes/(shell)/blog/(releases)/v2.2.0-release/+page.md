@@ -11,7 +11,7 @@ title: Release v2.2.0
 
 _The month following our_ [_stable release _](/blog/v2.0.0-release)**_🎉_** _has flown by! We are blown away by the support from everyone around this milestone, especially for the_ [_Retro DVD _](https://immich.store/products/immich-retro)**\*📀\*\***! If you want to get one for yourself, you still can, but once this batch is gone, we won't be making any more, **EVER!** So get one while you can from* [_immich.store_](https://immich.store/)*!\*
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/bc2d474202aa75e83ad36a7dc13cd77f.webp)
+![Side view of the Immich Retro DVD case labeled Demo v2.0.0](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/bc2d474202aa75e83ad36a7dc13cd77f.webp)
 
 ## Highlights
 
@@ -40,11 +40,11 @@ OCR search has been one of the most requested features on our users' wishlists. 
 
 The OCR pipeline is integrated into the existing machine learning flow. For new uploads, it will run automatically with the existing machine learning flow. For existing setups, you can go to `Administration > Job > Click on "All" for OCR job` to extract OCR information for your gallery
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/c1ecf308e41b2ddce9ed342b20770ed7.webp)
+![Admin jobs page OCR card with the All button highlighted](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/c1ecf308e41b2ddce9ed342b20770ed7.webp)
 
 To search for letters in photos, a new radio button has been added to the search type on the web app, and in the dropdown list on the mobile app.
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/c5e26338e4e6d68f8a4ac3723ae8b70f.webp)
+![Web search type options with OCR selected and a search term entered](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/c5e26338e4e6d68f8a4ac3723ae8b70f.webp)
 
 ### \[Web\] WASM implementation for justified layout calculation 🦀
 
@@ -54,25 +54,25 @@ This release comes with a blazing-fast re-implementation of the justified layout
 
 To help you decide which asset to keep in a group of duplicates, more information has been added to the info section below each asset, including date/time, location, and the number of albums the asset is in. The info section has been redesigned to make scanning the information faster, with different properties getting highlighted. We will keep improving on this interface to make it more intuitive
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/e62e4ba82985f795af706374e81281f0.webp)
+![Web duplicate review comparing two photos with keep and trash labels and metadata](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/e62e4ba82985f795af706374e81281f0.webp)
 
 ### \[Mobile\] Show albums in the asset's detail sheet
 
 You can view and navigate to the albums that the asset belongs to in the info sheet
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/c606960b670aabf3cd6c0393d4e47035.webp)
+![Mobile asset detail sheet with location, details and the albums the asset appears in](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/c606960b670aabf3cd6c0393d4e47035.webp)
 
 ### \[Mobile\] Show similar photos
 
 The popular feature "Show similar photos" has made its way to the mobile app. You can use the button in the detail sheet to find similar images to the one you are viewing.
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/92082f99d45167381e0db8c9eb48fcde.webp)
+![Mobile asset detail sheet with the View similar photos action highlighted](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/92082f99d45167381e0db8c9eb48fcde.webp)
 
 ### \[Mobile\] Chat-style for album activity view
 
 The album's activity view now displays the messages and actions in a chat-style view, making it easier to follow
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/88e659e79be7f4469d20d51b61a2739a.webp)
+![Mobile album activity view with chat-style comments and likes](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/88e659e79be7f4469d20d51b61a2739a.webp)
 
 ### \[Mobile\] High precision seeking for video
 
@@ -84,11 +84,11 @@ As we are now in the stable-era, we want to make the notification of a new versi
 
 When your server version is older than the available one, a message with a clickable link is displayed, directing you to the latest release notes.
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/810a2d2125aeb86ac2bcb6b66f8c4cc7.webp)
+![Mobile account panel showing a server update is available](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/810a2d2125aeb86ac2bcb6b66f8c4cc7.webp)
 
 When your mobile app version is older than the one available on the App Store, a message with a clickable link appears, directing you to the App Store to perform the update.
 
-![](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/bd14a6bc918d3dabe41d24e8ccf3612b.webp)
+![Mobile account panel showing an app update is available](https://static.immich.cloud/blog/2c257fa0-5605-472c-a08b-7617de2dacb4/bd14a6bc918d3dabe41d24e8ccf3612b.webp)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
 
