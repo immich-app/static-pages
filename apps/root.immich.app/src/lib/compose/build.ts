@@ -148,6 +148,7 @@ const build = (config: ImmichConfig, version: string): { spec: ComposeFile; fiel
           `${config.storage.uploadLocation}:/data`,
           ...overrideMounts,
           ...libraryMounts,
+          './cache:/cache',
           '/etc/localtime:/etc/localtime:ro',
         ],
         environment: serverEnvironment,
