@@ -10,7 +10,7 @@ title: Release v2.3.0
 
 _Loa loa loa, the stock is running low on_ [_Retro DVD _](https://immich.store/products/immich-retro)**\*📀\*\***! If you want to get one for yourself, you still can, but once this batch is gone, we won't be making any more, **EVER!** So get one while you can from* [_immich.store_](https://immich.store/)*!\*
 
-![](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/bc2d474202aa75e83ad36a7dc13cd77f.webp)
+![Side view of the Immich Retro DVD case labeled Demo v2.0.0](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/bc2d474202aa75e83ad36a7dc13cd77f.webp)
 
 ## Highlights
 
@@ -34,17 +34,17 @@ This release includes several enhancements to the OCR feature. There are now lan
 
 To switch to one of these models, you can navigate to the [OCR settings](https://my.immich.app/admin/system-settings?isOpen=machine-learning+ocr), choose the relevant model, save, then re-run OCR on all assets through the [Job Status](https://my.immich.app/admin/jobs-status) page.
 
-![](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/23baebfce2a046200557f057cb3841ce.webp)
+![Web OCR settings with the OCR model dropdown open](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/23baebfce2a046200557f057cb3841ce.webp)
 
 The OCR information can now be viewed by toggling a button in the web viewer. You can hover the mouse over the text and copy it.
 
-![](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/4514ab9b246dc584e15ab46bda9869ca.webp)
+![Web viewer with OCR text boxes over a screenshot of the mobile app logs](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/4514ab9b246dc584e15ab46bda9869ca.webp)
 
 ### Delete synchronization on Android.
 
 This release restores the previous mechanism for synchronizing the deletion action between the web and the mobile app. In addition to putting the asset in Immich's trash bin, the mechanism also puts the deleted asset in the device's trash system when the app opens. The mechanism has been reworked to align with the new data sync mechanism in the mobile app. You can enable the mechanism in the `App Settings > Advanced > Sync Remote Deletions`
 
-![](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/cd17fece0b6138afb50ae57f21eb739f.webp)
+![Mobile advanced settings with the Sync remote deletions toggle enabled](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/cd17fece0b6138afb50ae57f21eb739f.webp)
 
 ### Notable fixes: app freezes on resume on iOS
 
@@ -64,9 +64,9 @@ This mode will allow the admin to put the server into a state where no one can a
 
 The foundation of workflows and plugins also made its way to the server; the UI is being worked on. This feature will enable many more custom use cases that are not available in the core application. The community can write custom plugins and share them. We are very excited to see this happening faster than anticipated. Below is a screenshot of how the feature could look.
 
-![](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/643689df9875092b673d4198b41b35cf.webp)
+![Web workflow editor with trigger, filter and action sections](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/643689df9875092b673d4198b41b35cf.webp)
 
-![](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/261f5d6aed41d97fecd9523cca8ca8bf.webp)
+![Workflow action steps for favorite, add to album and archive, with a summary panel](https://static.immich.cloud/blog/798e74f4-a2ef-40d9-915f-6452d4162723/261f5d6aed41d97fecd9523cca8ca8bf.webp)
 
 ## What's Changed
 

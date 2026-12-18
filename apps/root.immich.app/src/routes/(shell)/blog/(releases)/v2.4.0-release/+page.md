@@ -22,25 +22,25 @@ Welcome to the release `v2.4.0` of Immich. This release focuses on bug fixes, Qo
 
 On the web, in shared albums, you can now toggle an option to display the asset's owner name at the bottom right corner of the thumbnail.
 
-![](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/f5bf6e4d6cde57a6114e30d615787ceb.webp)
+![Web shared album menu with the View asset owners option](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/f5bf6e4d6cde57a6114e30d615787ceb.webp)
 
 ### Command palette
 
 The web app now has an integrated command palette, which can be opened `ctrl + k` on Windows/Linux or `cmd + k` on macOS. This first iteration of this lets you quickly navigate between administration pages by typing the name of the page you want to go to. It also already supports some common actions when on the respective admin pages, many of which also support shortcuts. Have a look around and check them out!
 
-![](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/f7c2b1fb4d8623aebf23ada89f251af2.webp)
+![Web command palette search listing admin pages](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/f7c2b1fb4d8623aebf23ada89f251af2.webp)
 
 ### Change search type directly in the search bar
 
 You can now click on the pill from the search bar to select a different search type without opening the search filter panel.
 
-![](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/ad21a1517bd05797625a0ab35bed6a03.webp)
+![Web search bar with the search type dropdown open and OCR selected](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/ad21a1517bd05797625a0ab35bed6a03.webp)
 
 ### Better placement of action buttons in the mobile asset viewer
 
 Previously, to perform a specific action on the asset, you needed first to swipe up to open the detail panel, then swipe all the way to the right and tap the action. It limits the discoverability of some actions. To help resolve that issue, all the action buttons in the detail panel are now moved to the drop-down menu when tapping on the vertical dot icon (or kebab menu), along with some buttons that used to be on the top bar, clearing up space to display more helpful information when viewing the asset.
 
-![](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/4e56897ae1e9a61b54df55f052f535b8.webp)
+![Mobile asset viewer with action menu and bottom action buttons](https://static.immich.cloud/blog/3659cef6-8952-4de0-a939-f1c967ea3e47/4e56897ae1e9a61b54df55f052f535b8.webp)
 
 ## What's Changed
 
