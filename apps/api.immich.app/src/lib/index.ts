@@ -72,8 +72,8 @@ export const getIcon = (name: string) => icons[name] || mdiCodeJson;
 
 export const getPageProvider = () => {
   return defaultProvider({
-    name: 'Pages',
-    types: ['page', 'pages'],
+    name: 'Docs',
+    types: ['doc', 'docs'],
     actions: linkCommands([
       {
         title: 'Introduction',
