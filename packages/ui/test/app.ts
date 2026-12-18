@@ -16,6 +16,7 @@ export const createApp = () => ({
   radio: (name: string) => page.getByRole('radio', { name, exact: true }),
   image: (name: string) => page.getByRole('img', { name, exact: true }),
   link,
+  main: () => page.getByRole('main'),
   textarea: (label: string) => page.getByRole('textbox', { name: label, exact: true }),
   commandPalette: () => page.getByPlaceholder('Search...', { exact: true }),
   press: (keys: string) => userEvent.keyboard(keys),

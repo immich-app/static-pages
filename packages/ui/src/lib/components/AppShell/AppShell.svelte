@@ -30,8 +30,10 @@
     {#if sidebar}
       {@render sidebar.children?.()}
     {/if}
-    <Scrollable class="grow" resetOnNavigate>
-      {@render children?.()}
-    </Scrollable>
+    <main class="flex min-w-0 grow">
+      <Scrollable resetOnNavigate>
+        {@render children?.()}
+      </Scrollable>
+    </main>
   </div>
 </div>
