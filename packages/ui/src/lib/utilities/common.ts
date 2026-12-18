@@ -105,7 +105,7 @@ export const resolveUrl = (url: string, currentHostname?: string) => {
     const target = new URL(url);
     const targetApp = getImmichApp(target.hostname);
     const currentApp = getImmichApp(currentHostname ?? globalThis.location?.hostname ?? 'ui.immich.app');
-    return targetApp && targetApp === currentApp ? target.pathname : target.href;
+    return targetApp && targetApp === currentApp ? target.pathname + target.search + target.hash : target.href;
   } catch {
     return url;
   }
