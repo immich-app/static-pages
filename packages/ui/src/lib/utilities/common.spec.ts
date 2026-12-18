@@ -35,6 +35,16 @@ describe('resolve', () => {
     { url: 'https://my.immich.app/test', host: 'immich.app', expected: 'https://my.immich.app/test' },
     { url: 'https://my.immich.app/test', host: 'pr-123.immich.app', expected: 'https://my.immich.app/test' },
 
+    // query and hash
+    { url: 'https://immich.app/test?page=2', host: 'immich.app', expected: '/test?page=2' },
+    { url: 'https://immich.app/test#section', host: 'immich.app', expected: '/test#section' },
+    { url: 'https://immich.app/test?page=2#section', host: 'immich.app', expected: '/test?page=2#section' },
+    {
+      url: 'https://my.immich.app/test?page=2#section',
+      host: 'immich.app',
+      expected: 'https://my.immich.app/test?page=2#section',
+    },
+
     // edge cases
     { url: '/test', host: 'pr-123.immich.app', expected: '/test' },
   ];
