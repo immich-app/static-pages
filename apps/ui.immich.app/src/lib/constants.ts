@@ -30,6 +30,8 @@ import {
   mdiCheckboxMultipleMarked,
   mdiCheckboxMultipleMarkedOutline,
   mdiCheckboxOutline,
+  mdiChevronDownBox,
+  mdiChevronDownBoxOutline,
   mdiCircle,
   mdiCircleOutline,
   mdiClock,
@@ -131,6 +133,7 @@ export type ComponentGroup = {
 };
 
 export const components: ComponentItem[] = [
+  { name: 'Accordion', icon: mdiChevronDownBoxOutline, activeIcon: mdiChevronDownBox },
   { name: 'ActionBar', icon: mdiCardOutline, activeIcon: mdiCard },
   { name: 'ActionButton', icon: mdiButtonPointer },
   { name: 'Alert', icon: mdiAlertOutline, activeIcon: mdiAlert },

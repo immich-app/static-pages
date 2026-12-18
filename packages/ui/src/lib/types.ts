@@ -102,6 +102,36 @@ export type ButtonProps = ButtonBase & {
   trailingIcon?: IconLike;
 } & ButtonOrAnchor;
 
+export type AccordionProps = {
+  type?: 'single' | 'multiple';
+  disabled?: boolean;
+  class?: string;
+  ref?: HTMLElement | null;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'color' | 'dir' | 'id'>;
+
+export type AccordionItemProps = {
+  title: string;
+  description?: string;
+  icon?: IconLike;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  disabled?: boolean;
+  class?: string;
+  ref?: HTMLElement | null;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'title' | 'color' | 'dir' | 'id'>;
+
+export type AccordionEntry = {
+  readonly value: string;
+  isOpen: () => boolean;
+  setOpen: (open: boolean) => void;
+};
+
+export type AccordionContext = {
+  register: (entry: AccordionEntry) => () => void;
+};
+
 export type ButtonGroupItem<T extends string = string> = {
   value: T;
   label?: string;
