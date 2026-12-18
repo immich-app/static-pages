@@ -1,6 +1,6 @@
 import { Session } from '#lib/exif/session.svelte.js';
 import { isRedirect } from '@sveltejs/kit';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { MemoryStorage } from '#test/memory-storage.js';
 import { FileTimeSource, InputSource, TagFormat } from '#lib/exif/enums.js';
 
@@ -15,6 +15,8 @@ const input = {
 };
 
 let storage: MemoryStorage;
+
+beforeAll(() => import('./+page'), 30_000);
 
 beforeEach(() => {
   vi.resetModules();
