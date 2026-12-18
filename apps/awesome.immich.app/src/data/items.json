@@ -477,6 +477,12 @@
         "websiteUrl": "https://blog.marcelloavila.com/tools/skimmer/",
         "sourceCodeUrl": "https://github.com/MarAvFe/immich-skimmer",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "iCloud to Immich",
+        "description": "Guided web wizard that moves an iCloud Photos library into Immich. Every file is checksum-verified in Immich, Live Photos, edits, albums and favorites are kept, and it can optionally free up iCloud space by deleting only what's verified. Docker, Windows and Mac.",
+        "sourceCodeUrl": "https://github.com/xkenricx/icloud-to-immich",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
