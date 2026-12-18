@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import '#lib/app.css';
+  import { getPageProvider } from '#lib';
   import ErrorLayout from '#lib/components/ErrorLayout.svelte';
   import { getOpenApiProviders } from '#lib/services/open-api.js';
   import {
@@ -21,7 +22,7 @@
   commandPaletteManager.enable();
 </script>
 
-<CommandPaletteProvider providers={[...getOpenApiProviders(), ...getSiteProviders()]} />
+<CommandPaletteProvider providers={[getPageProvider(), ...getOpenApiProviders(), ...getSiteProviders()]} />
 <ScreencastOverlay />
 
 <TooltipProvider>
