@@ -30,7 +30,7 @@ describe('buildCompose', () => {
     expect(withTz.services['immich-server'].environment.TZ).toBe('Europe/Amsterdam');
   });
 
-  it('adds only non-empty folder overrides, between the base and localtime mounts', () => {
+  it('adds only non-empty folder overrides, between the base and cache mounts', () => {
     const config = structuredClone(DEFAULT_CONFIG);
     config.storage.customFolders = true;
     config.storage.overrides.thumbs = '/mnt/fast/thumbs';
@@ -40,6 +40,7 @@ describe('buildCompose', () => {
       './library:/data',
       '/mnt/fast/thumbs:/data/thumbs',
       '/mnt/slow/backups:/data/backups',
+      './cache:/cache',
       '/etc/localtime:/etc/localtime:ro',
     ]);
   });
@@ -48,7 +49,7 @@ describe('buildCompose', () => {
     const config = structuredClone(DEFAULT_CONFIG);
     config.storage.overrides.thumbs = '/mnt/fast/thumbs';
     const volumes = parse(buildCompose(config, VERSION)).services['immich-server'].volumes;
-    expect(volumes).toEqual(['./library:/data', '/etc/localtime:/etc/localtime:ro']);
+    expect(volumes).toEqual(['./library:/data', './cache:/cache', '/etc/localtime:/etc/localtime:ro']);
   });
 
   it('inlines the transcoding backend into immich-server, merging environment', () => {
@@ -60,6 +61,7 @@ describe('buildCompose', () => {
     expect(server.environment).toEqual({ TZ: 'Europe/Amsterdam', LIBVA_DRIVER_NAME: 'd3d12' });
     expect(server.volumes).toEqual([
       `${DEFAULT_CONFIG.storage.uploadLocation}:/data`,
+      './cache:/cache',
       '/etc/localtime:/etc/localtime:ro',
       '/usr/lib/wsl:/usr/lib/wsl',
     ]);
@@ -193,6 +195,7 @@ describe('buildCompose', () => {
       './library:/data',
       '/mnt/media/photos:/mnt/media/photos:ro',
       '/mnt/media/writable:/mnt/media/writable',
+      './cache:/cache',
       '/etc/localtime:/etc/localtime:ro',
     ]);
   });
