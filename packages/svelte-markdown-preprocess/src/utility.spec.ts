@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { escapeSvelteCode, getIdFromText } from './utility.js';
+import { escapeHtml, escapeSvelteCode, getIdFromText } from './utility.js';
 
 describe('utility', () => {
   describe(getIdFromText.name, () => {
@@ -22,6 +22,21 @@ describe('utility', () => {
 
     it('should keep underscores like github does', () => {
       expect(getIdFromText('Removed MACHINE_LEARNING_PRELOAD__CLIP')).toBe('removed-machine_learning_preload__clip');
+    });
+  });
+
+  describe(escapeHtml.name, () => {
+    it.each([
+      ['a < b > c', 'a &lt; b &gt; c'],
+      ['AT&T', 'AT&amp;T'],
+      ['a && b', 'a &amp;&amp; b'],
+      ['fish & chips; done', 'fish &amp; chips; done'],
+      [`"it's"`, '&quot;it&#39;s&quot;'],
+      ['one &mdash; two', 'one &mdash; two'],
+      ['a&nbsp;b', 'a&nbsp;b'],
+      ['&#8212; and &#x2014;', '&#8212; and &#x2014;'],
+    ])('should escape %j as %j', (text, expected) => {
+      expect(escapeHtml(text)).toBe(expected);
     });
   });
 
