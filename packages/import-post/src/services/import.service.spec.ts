@@ -548,6 +548,32 @@ third`,
       expect(body).not.toContain('\\\\');
     });
 
+    it.each([
+      { name: 'one hard break as a line break', text: String.raw`on-call.\nAgain`, expected: 'on-call.\\\nAgain\n' },
+      {
+        name: 'two hard breaks as a new paragraph',
+        text: String.raw`on-call.\n\nAgain`,
+        expected: 'on-call.\n\nAgain\n',
+      },
+      {
+        name: 'a hard break after a link',
+        text: String.raw`[docs](https://a.b)\nnext`,
+        expected: '[docs](https://a.b)\\\nnext\n',
+      },
+      { name: 'an escaped backslash as text', text: String.raw`a \\n b`, expected: 'a \\n b\n' },
+      { name: 'code as written', text: String.raw`call ${'`'}printf("\n")${'`'}`, expected: 'call `printf("\\n")`\n' },
+    ])('should render outline $name', async ({ text, expected }) => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: `---\ntitle: Test\nslug: test\ntype: release\n---\n\n${text}`,
+      });
+
+      await sut.run(POST_URL);
+
+      expect(systemMock.write.mock.calls[0][1].split('---\n\n').at(-1)).toBe(expected);
+    });
+
     it('should not escape angle-bracket placeholders with a backslash', async () => {
       outlineMock.getDocument.mockResolvedValue({
         id: 'post-id-1',

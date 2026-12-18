@@ -1,4 +1,4 @@
-import type { Image, Link, Parent } from 'mdast';
+import type { Break, Image, Link, Parent, PhrasingContent } from 'mdast';
 import { join } from 'node:path';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
@@ -9,8 +9,10 @@ import { Document, isSeq, parse, Scalar, visit as visitYaml } from 'yaml';
 import {
   ATTACHMENT_PREFIX,
   DATE_ONLY,
+  MARKDOWN_ESCAPABLE,
   MARKUP,
   OUTLINE_EMPTY_PARAGRAPH,
+  OUTLINE_HARD_BREAK,
   PIPELINE_VERSION,
   SMART_QUOTES,
 } from '../constants.js';
@@ -86,6 +88,82 @@ const markdown = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkStringify, { bullet: '-', emphasis: '_', strong: '*', rule: '-' });
+
+const convertHardBreaks = (document: MarkdownDocument, source: string): void => {
+  visit(document, 'text', (node, index, parent) => {
+    if (!parent || typeof index !== 'number' || !node.position) {
+      return;
+    }
+
+    const lines = splitHardBreaks(source.slice(node.position.start.offset, node.position.end.offset));
+    if (lines.length === 1 || lines.join(`\\${OUTLINE_HARD_BREAK}`) !== node.value) {
+      return;
+    }
+
+    const children = lines.flatMap((value, lineIndex): PhrasingContent[] => [
+      ...(lineIndex === 0 ? [] : [{ type: 'break' } satisfies Break]),
+      ...(value ? [{ type: 'text' as const, value }] : []),
+    ]);
+    parent.children.splice(index, 1, ...children);
+    return index + children.length;
+  });
+
+  splitParagraphsOnBreakRuns(document);
+};
+
+const splitHardBreaks = (source: string): string[] => {
+  const lines = [''];
+  for (let index = 0; index < source.length; index++) {
+    const character = source[index];
+    const next = source[index + 1];
+    if (character === '\\' && next === OUTLINE_HARD_BREAK) {
+      lines.push('');
+      index++;
+      continue;
+    }
+
+    if (character === '\\' && next !== undefined && MARKDOWN_ESCAPABLE.test(next)) {
+      lines[lines.length - 1] += next;
+      index++;
+      continue;
+    }
+
+    lines[lines.length - 1] += character;
+  }
+
+  return lines;
+};
+
+const splitParagraphsOnBreakRuns = (document: MarkdownDocument): void => {
+  visit(document, 'paragraph', (node, index, parent) => {
+    if (!parent || typeof index !== 'number') {
+      return;
+    }
+
+    const groups: PhrasingContent[][] = [[]];
+    for (const [childIndex, child] of node.children.entries()) {
+      const isInRun =
+        child.type === 'break' &&
+        (node.children[childIndex - 1]?.type === 'break' || node.children[childIndex + 1]?.type === 'break');
+      if (!isInRun) {
+        groups.at(-1)!.push(child);
+        continue;
+      }
+
+      if (groups.at(-1)!.length > 0) {
+        groups.push([]);
+      }
+    }
+
+    const paragraphs = groups.filter((children) => children.length > 0).map((children) => ({ ...node, children }));
+    if (paragraphs.length === 1) {
+      return;
+    }
+
+    parent.children.splice(index, 1, ...paragraphs);
+    return index + paragraphs.length;
+  });
+};
 
 const removeEmptyParagraphs = (document: MarkdownDocument): void => {
   visit(document, 'paragraph', (node, index, parent) => {
@@ -186,7 +264,9 @@ export class ImportService {
       return `${r2.publicUrl}/${key}`;
     };
 
-    const document = markdown.parse(straightenMarkupQuotes(content));
+    const source = straightenMarkupQuotes(content);
+    const document = markdown.parse(source);
+    convertHardBreaks(document, source);
     relinkBareUrls(document);
     removeEmptyParagraphs(document);
     const firstAsCover = postType !== 'release';
