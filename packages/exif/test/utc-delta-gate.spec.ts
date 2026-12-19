@@ -48,6 +48,17 @@ describe('zone.timestamp-delta-gated', () => {
     });
   });
 
+  it('skips a capture tag that is not a date', () => {
+    const result = resolve({
+      Make: 'SAMSUNG',
+      SubSecCreateDate: '0000:00:00 00:00:00',
+      DateTimeOriginal: '2024:09:06 15:45:41',
+      TimeStamp: '2024:09:06 19:50:40Z',
+    });
+
+    expect(result.timeZone).toBe('UTC-4');
+  });
+
   it('rejects a TimeStamp 301 seconds from a quarter hour', () => {
     const result = resolve({
       Make: 'SAMSUNG',

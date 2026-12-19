@@ -3,7 +3,6 @@ import { Constants } from '../../constants.js';
 import { parseExifDateTime } from '../../parse/date-time.js';
 import { isUtcZone } from '../../parse/zone.js';
 import { DateFallback, FilenameClock, GpsStatus, RuleId, TagSource, TraceReason } from '../../enum.js';
-import { findFirst } from '../../find-first.js';
 import { findUtcDelta, findZonelessCapture, getQuarterHourZone, type QuarterHourZone } from '../clocks.js';
 import { getGeolocationZone, lookUpCoordinates } from '../zone-evidence.js';
 import { defineZoneRule } from '../zone-rule.js';
@@ -74,20 +73,18 @@ export const timestampDeltaZone = defineZoneRule(RuleId.ZoneTimestampDeltaGated,
     return { subject, value, reason: TraceReason.LocalTimestampMake, detail: { make } };
   }
 
-  const captured = findFirst(Constants.Tags.CapturedAt, (tag) => {
-    const text = tags[tag]?.text;
-    const parsed = text === undefined ? undefined : { tag, value: parseExifDateTime(text) };
-    return parsed?.value?.zone === undefined ? parsed : undefined;
-  });
-  if (!captured?.value) {
+  const local = findZonelessCapture(tags);
+  if (!local) {
     return { subject, value, reason: TraceReason.NoZonelessCapture };
   }
 
-  const deltaSeconds = captured.value.dateTime.toUnixInteger() - timestamp.dateTime.toUnixInteger();
   return {
-    subject: `${captured.tag} - ${subject}`,
+    subject: `${local.tag} - ${subject}`,
     value,
-    ...getQuarterHourZone(deltaSeconds, Constants.Time.UtcClockMaxResidualSeconds),
+    ...getQuarterHourZone(
+      local.seconds - timestamp.dateTime.toUnixInteger(),
+      Constants.Time.UtcClockMaxResidualSeconds,
+    ),
   };
 });
 
