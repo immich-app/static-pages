@@ -36,7 +36,7 @@
             </div>
             <div class="flex flex-col items-end gap-1">
               <Text color="muted" size="large">{endpoint.operationId}</Text>
-              {#if endpoint.state}
+              {#if endpoint.state && endpoint.state !== 'Stable'}
                 <ApiState state={endpoint.state} />
               {/if}
             </div>

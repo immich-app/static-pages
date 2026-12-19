@@ -99,6 +99,22 @@ const methodColor: Partial<Record<ApiMethod, string>> = {
 export const getEndpointColor = (endpoint: ApiEndpoint) =>
   endpoint.deprecated ? '' : (methodColor[endpoint.method] ?? '');
 
+export const getAuthMethods = ({ authentication, sharedLinkRoute }: ApiEndpoint) => {
+  const methods = new Set(authentication);
+  return [
+    methods.has('ApiKey') && 'API key',
+    (methods.has('Bearer') || methods.has('Cookie')) && 'Session',
+    sharedLinkRoute && 'Shared link',
+  ].filter((method) => typeof method === 'string');
+};
+
+export const getParamColumns = (
+  params: Array<{ name: string; description?: string; state?: State; history?: HistoryItem[] }>,
+) => ({
+  status: params.some(({ state, history }) => state || history),
+  description: params.some(({ description }) => description),
+});
+
 export const parseSpec = (spec: OpenAPIObject) => {
   const modelsMap: Record<string, ApiModel> = {};
   for (const [name, schema] of Object.entries(spec.components?.schemas ?? {})) {

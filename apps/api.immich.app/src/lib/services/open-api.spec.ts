@@ -1,6 +1,6 @@
 import { getPageProvider } from '#lib';
-import { getSearchProvider, parseSpec } from '#lib/services/open-api.js';
-import type { OpenAPIObject } from '#lib/services/open-api.d.js';
+import { getAuthMethods, getParamColumns, getSearchProvider, parseSpec } from '#lib/services/open-api.js';
+import type { HistoryItem, OpenAPIObject } from '#lib/services/open-api.d.js';
 import type { ActionItem } from '@immich/ui';
 import { describe, expect, it } from 'vitest';
 
@@ -66,5 +66,60 @@ describe('getPageProvider', () => {
     const items = await getPageProvider().onSearch(title);
 
     expect(items[0]).toMatchObject({ title, href: path });
+  });
+});
+
+describe('getAuthMethods', () => {
+  const getEndpoint = (operation: object) => {
+    const { getById } = parseSpec({
+      ...specStub,
+      paths: {
+        '/albums/{id}': { get: { operationId: 'getAlbumInfo', tags: ['Albums'], responses: {}, ...operation } },
+      },
+    } as unknown as OpenAPIObject);
+    return getById('getAlbumInfo')!;
+  };
+
+  const sessionAndApiKey = [{ bearer: [] }, { cookie: [] }, { api_key: [] }];
+
+  it('lists API key and session for a regular endpoint', () => {
+    expect(getAuthMethods(getEndpoint({ security: sessionAndApiKey }))).toEqual(['API key', 'Session']);
+  });
+
+  it('adds shared link when the endpoint takes a shared link key', () => {
+    const parameters = [{ name: 'key', in: 'query', required: false, schema: { type: 'string' } }];
+
+    expect(getAuthMethods(getEndpoint({ security: sessionAndApiKey, parameters }))).toEqual([
+      'API key',
+      'Session',
+      'Shared link',
+    ]);
+  });
+
+  it('lists nothing for a public endpoint', () => {
+    expect(getAuthMethods(getEndpoint({ security: [] }))).toEqual([]);
+  });
+});
+
+describe('getParamColumns', () => {
+  it('hides status and description when every row is empty', () => {
+    expect(getParamColumns([{ name: 'id' }, { name: 'key' }])).toEqual({ status: false, description: false });
+  });
+
+  it('shows status when any row has a state', () => {
+    expect(getParamColumns([{ name: 'id' }, { name: 'key', state: 'Beta' }])).toEqual({
+      status: true,
+      description: false,
+    });
+  });
+
+  it('shows status when any row has history', () => {
+    const history: HistoryItem[] = [{ version: 'v1', state: 'Added' }];
+
+    expect(getParamColumns([{ name: 'id', history }]).status).toBe(true);
+  });
+
+  it('shows description when any row has one', () => {
+    expect(getParamColumns([{ name: 'id' }, { name: 'key', description: 'Shared link key' }]).description).toBe(true);
   });
 });
