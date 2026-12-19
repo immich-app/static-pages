@@ -43,8 +43,10 @@ describe(runEngine.name, () => {
 
     expect(run.summary?.confidence).toEqual({
       date: Confidence.High,
+      dateScore: 92,
       dateReasons: [],
       timeZone: Confidence.Medium,
+      timeZoneScore: 78,
       timeZoneReasons: [TraceReason.ZoneFromLocation],
     });
   });

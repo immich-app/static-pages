@@ -34,7 +34,7 @@
                 <Text size="large">{formatDate(summary)}</Text>
               {/if}
             </div>
-            <ConfidenceBadge subject="date" level={summary.confidence.date} />
+            <ConfidenceBadge subject="date" level={summary.confidence.date} score={summary.confidence.dateScore} />
           </div>
 
           <div
@@ -45,7 +45,11 @@
             {@render heading(zoneId, 'Time zone')}
             {#if summary.timeZone}
               <span class="text-2xl font-semibold sm:text-3xl">{formatZone(summary.timeZone)}</span>
-              <ConfidenceBadge subject="zone" level={summary.confidence.timeZone} />
+              <ConfidenceBadge
+                subject="zone"
+                level={summary.confidence.timeZone}
+                score={summary.confidence.timeZoneScore}
+              />
             {:else}
               <span class="text-2xl font-semibold text-gray-500 sm:text-3xl dark:text-gray-400">No time zone</span>
               <Text size="small" color="muted">Immich shows this time as written.</Text>

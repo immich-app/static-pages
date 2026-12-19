@@ -57,7 +57,7 @@ describe('ResultDetail', () => {
     expect(text('SubSecDateTimeOriginal')).toContain('Used for the date and time zone');
     expect(text('GPSDateTime')).toContain('Used for the time zone');
     expect(text('SubSecCreateDate')).toContain('Skipped: lower priority than SubSecDateTimeOriginal');
-    expect(text('GeolocationTimeZone')).toContain('Skipped: not needed');
+    expect(text('GeolocationTimeZone')).toContain('Skipped: lower priority than SubSecDateTimeOriginal - GPSDateTime');
     expect(text('Make')).not.toMatch(/Used|Skipped/);
   });
 

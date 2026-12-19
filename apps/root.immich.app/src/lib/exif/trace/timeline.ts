@@ -1,6 +1,6 @@
 import { RuleOutcome, TagSource } from '@immich/exif';
 import { Constants } from '#lib/exif/constants.js';
-import { reasonMessages, ruleTitles } from './texts';
+import { evidenceLabels, reasonMessages, ruleTitles, voteTexts } from './texts';
 
 type TraceEventLike = {
   rule: string;
@@ -12,7 +12,9 @@ type TraceEventLike = {
   result?: string | null;
 };
 
-type EngineEvent = TraceEventLike & { detail?: Record<string, string | number> | null };
+type EventDetail = Record<string, string | number>;
+
+type EngineEvent = TraceEventLike & { detail?: EventDetail | null };
 
 export type TimelineEvent = {
   rule: string;
@@ -29,7 +31,7 @@ export type TimelineStep = { rule: string; title: string | null; outcome: string
 const outcomePriority: string[] = [RuleOutcome.Selected, RuleOutcome.Rejected];
 
 export const fromEngineTrace = (events: EngineEvent[]): TimelineEvent[] =>
-  events.map((event) => toTimelineEvent(event, event.reason ? formatReason(event.reason, event.detail) : null));
+  events.map((event) => toTimelineEvent(event, describeEvent(event)));
 
 export const buildTimeline = (events: TimelineEvent[], { showSkipped }: { showSkipped: boolean }) => {
   const isSkipped = ({ outcome }: TimelineEvent) => !outcomePriority.includes(outcome);
@@ -47,7 +49,25 @@ const toTimelineEvent = ({ rule, source, subject, value, outcome, result }: Trac
   reason,
 });
 
-export const formatReason = (code: string, detail?: Record<string, string | number> | null): string => {
+const describeEvent = ({ reason, detail }: EngineEvent) => {
+  const sentences = [reason && formatReason(reason, detail), ...describeVotes(detail ?? {})].filter(
+    (sentence): sentence is string => !!sentence,
+  );
+  return sentences.length > 0 ? sentences.join(Constants.Texts.SentenceSeparator) : null;
+};
+
+const describeVotes = ({ agree, disagree }: EventDetail) => [
+  agree !== undefined && fillTemplate(voteTexts.agree, { kinds: formatEvidenceKinds(String(agree)) }),
+  disagree !== undefined && fillTemplate(voteTexts.disagree, { kinds: formatEvidenceKinds(String(disagree)) }),
+];
+
+const formatEvidenceKinds = (kinds: string) =>
+  kinds
+    .split(Constants.Texts.EvidenceKindSeparator)
+    .map((kind) => evidenceLabels[kind] ?? kind)
+    .join(Constants.Texts.ListSeparator);
+
+export const formatReason = (code: string, detail?: EventDetail | null): string => {
   const message = reasonMessages[code];
   if (!message) {
     return code;

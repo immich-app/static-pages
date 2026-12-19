@@ -62,15 +62,19 @@ describe('ResultCard', () => {
   test('puts each confidence badge under its own part', async () => {
     await renderClockAndGpsExample();
 
-    await expect.element(page.getByRole('group', { name: 'Date and time' }).getByText('High confidence')).toBeVisible();
-    await expect.element(page.getByRole('group', { name: 'Time zone' }).getByText('Medium confidence')).toBeVisible();
+    await expect
+      .element(page.getByRole('group', { name: 'Date and time' }).getByText('High confidence · 97/100'))
+      .toBeVisible();
+    await expect
+      .element(page.getByRole('group', { name: 'Time zone' }).getByText('Medium confidence · 70/100'))
+      .toBeVisible();
   });
 
   test('leaves the confidence reasons out', async () => {
     await renderClockAndGpsExample();
 
-    await expect.element(page.getByText('Medium confidence')).toBeVisible();
-    expect(page.getByText(/The time zone comes only from/).elements()).toHaveLength(0);
+    await expect.element(page.getByText(/Medium confidence/)).toBeVisible();
+    expect(page.getByText(/The time zone comes from the gap/).elements()).toHaveLength(0);
   });
 
   test('says when there is no time zone', async () => {

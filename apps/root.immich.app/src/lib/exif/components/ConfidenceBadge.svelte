@@ -6,9 +6,10 @@
   type Props = {
     subject: 'date' | 'zone';
     level: Confidence;
+    score: number;
   };
 
-  const { subject, level }: Props = $props();
+  const { subject, level, score }: Props = $props();
 
   const colors: Record<Confidence, Color> = {
     [Confidence.High]: 'success',
@@ -21,5 +22,5 @@
 </script>
 
 <Badge size="small" color={colors[level]} title={texts[subject]}>
-  {texts.label} confidence
+  {texts.label} confidence · {score}/100
 </Badge>

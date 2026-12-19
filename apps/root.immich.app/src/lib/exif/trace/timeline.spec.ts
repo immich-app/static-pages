@@ -71,6 +71,55 @@ describe(fromEngineTrace.name, () => {
     });
   });
 
+  type ExplainCase = {
+    name: string;
+    rule: string;
+    reason?: string;
+    detail: Record<string, string | number>;
+    expected: string;
+  };
+
+  it.each<ExplainCase>([
+    {
+      name: 'leaves the score to the result card',
+      rule: 'confidence.date',
+      reason: 'date-from-create-tag',
+      detail: { score: 72 },
+      expected: 'The date comes from a creation date, not the capture time.',
+    },
+    {
+      name: 'names the evidence that confirms the result',
+      rule: 'confidence.time-zone',
+      detail: { score: 99, agree: 'utc-clock' },
+      expected: 'Confirmed by UTC time.',
+    },
+    {
+      name: 'names the evidence that contradicts the result',
+      rule: 'confidence.time-zone',
+      reason: 'zone-contradicted',
+      detail: { score: 41, reasons: 'zone-from-location,zone-contradicted', disagree: 'explicit,maker-note' },
+      expected:
+        'Other evidence in the file points to a different time zone. Contradicted by offset tag, camera setting.',
+    },
+    {
+      name: 'shows an unknown evidence kind by its code',
+      rule: 'confidence.date',
+      detail: { score: 95, agree: 'original,brand-new-kind' },
+      expected: 'Confirmed by capture date, brand-new-kind.',
+    },
+    {
+      name: 'leaves a reason without evidence as it is',
+      rule: 'date.first-valid-tag',
+      reason: 'lower-priority',
+      detail: { tag: 'DateTimeOriginal' },
+      expected: 'lower priority than DateTimeOriginal',
+    },
+  ])('$name', ({ rule, reason, detail, expected }) => {
+    const [event] = fromEngineTrace([{ rule, subject: 'date', outcome: 'selected', reason, detail }]);
+
+    expect(event.reason).toBe(expected);
+  });
+
   it('shows unknown rules and reasons by their codes', () => {
     const [event] = fromEngineTrace([
       { rule: 'zone.from-the-future', subject: 'Tag', outcome: 'rejected', reason: 'brand-new-reason' },

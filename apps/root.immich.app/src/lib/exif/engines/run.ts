@@ -53,8 +53,10 @@ const toSummary = (result: DateTimeResult): EngineSummary => ({
   precision: result.precision,
   confidence: {
     date: result.dateConfidence,
+    dateScore: result.dateConfidenceScore,
     dateReasons: result.dateConfidenceReasons,
     timeZone: result.timeZoneConfidence,
+    timeZoneScore: result.timeZoneConfidenceScore,
     timeZoneReasons: result.timeZoneConfidenceReasons,
   },
 });

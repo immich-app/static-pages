@@ -127,6 +127,49 @@ describe(describeTags.name, () => {
     ]);
   });
 
+  it('prefers the reason of a rule that read the tag over one that could not run', () => {
+    const { media } = describeTags(
+      {
+        tags: {
+          DateTimeOriginal: '2024:06:01 14:30:00',
+          OffsetTimeOriginal: '+02:00',
+          GPSDateTime: '2024:06:01 12:30:00Z',
+        },
+      },
+      [
+        newEvent({
+          rule: RuleId.ZoneOffsetTag,
+          source: TagSource.Media,
+          subject: 'OffsetTimeOriginal',
+          outcome: RuleOutcome.Selected,
+          result: 'UTC+2',
+        }),
+        newEvent({
+          rule: RuleId.ZoneUtcDeltaOverLocation,
+          source: TagSource.Media,
+          subject: 'GPSDateTime,DateTimeUTC,GPSDateTimeStamp,SonyDateTime2',
+          reason: TraceReason.NoLocationZone,
+        }),
+        newEvent({
+          rule: RuleId.ZoneUtcTimestampDeltaGated,
+          source: TagSource.Media,
+          subject: 'DateTimeOriginal - GPSDateTime',
+          reason: TraceReason.LowerPriority,
+          detail: { tag: 'OffsetTimeOriginal' },
+          result: 'UTC+2',
+        }),
+        selectedDate('DateTimeOriginal'),
+        usedZone('OffsetTimeOriginal'),
+      ],
+    );
+
+    expect(media.map(({ tag, usage }) => [tag, usage?.note])).toEqual([
+      ['DateTimeOriginal', 'Used for the date'],
+      ['OffsetTimeOriginal', 'Used for the time zone'],
+      ['GPSDateTime', 'Skipped: lower priority than OffsetTimeOriginal'],
+    ]);
+  });
+
   it('marks a date or zone tag no rule needed as skipped', () => {
     const { media } = describeTags({ tags: { OffsetTimeOriginal: '+07:00', OffsetTimeDigitized: '+07:00' } }, [
       usedZone('OffsetTimeOriginal'),

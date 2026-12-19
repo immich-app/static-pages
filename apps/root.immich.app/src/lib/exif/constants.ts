@@ -1,4 +1,4 @@
-import { Constants as ExifConstants, RuleId } from '@immich/exif';
+import { RuleId } from '@immich/exif';
 import { FileKind } from '#lib/exif/enums.js';
 
 const exifToolArgs = [
@@ -52,17 +52,6 @@ export const Constants = {
   Evidence: {
     DatePattern: /^\d{4}[:-]\d{2}[:-]\d{2}/,
     FileTimeTags: new Set(['FileModifyDate', 'FileCreateDate']),
-    DateTimeZoneTags: new Set<string>([
-      ...ExifConstants.Tags.DateTime,
-      ...ExifConstants.Tags.CapturedAt,
-      ...ExifConstants.Tags.TimeZoneOffset,
-      ...ExifConstants.Tags.UtcTimestamp,
-      ExifConstants.Tags.ImmichSidecarTimeZone,
-      ExifConstants.Tags.GeolocationTimeZone,
-      ExifConstants.Tags.TimeStamp,
-      'GPSDateStamp',
-      'GPSTimeStamp',
-    ]),
     SubjectSeparator: /,| - /,
     ZoneChoiceRules: new Set<string>([
       RuleId.ZoneUseInferred,
@@ -70,8 +59,15 @@ export const Constants = {
       RuleId.ZoneExplicitUtcSuffix,
     ]),
   },
+  SkipReasonRank: {
+    Finding: 2,
+    SingleTag: 1,
+  },
   Texts: {
     Placeholder: /\{(\w+)\}/g,
+    SentenceSeparator: ' ',
+    ListSeparator: ', ',
+    EvidenceKindSeparator: ',',
   },
   FileKinds: [
     { prefix: 'video/', kind: FileKind.Video },

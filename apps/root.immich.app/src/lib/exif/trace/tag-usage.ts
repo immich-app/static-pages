@@ -1,4 +1,12 @@
-import { isDateTimeEvidenceTag, RuleId, RuleOutcome, TagSource, type RawTags, type RuleEvent } from '@immich/exif';
+import {
+  isDateOrZoneTag,
+  isDateTimeEvidenceTag,
+  RuleId,
+  RuleOutcome,
+  TagSource,
+  type RawTags,
+  type RuleEvent,
+} from '@immich/exif';
 import { Constants } from '#lib/exif/constants.js';
 import { TagStatus } from '#lib/exif/enums.js';
 import { isIgnoredDateTag } from '../input/evidence';
@@ -53,7 +61,7 @@ const readUsage = (trace: RuleEvent[]) => {
         return { status: TagStatus.Used, note };
       }
 
-      if (!Constants.Evidence.DateTimeZoneTags.has(tag)) {
+      if (!isDateOrZoneTag(tag)) {
         return;
       }
 
@@ -81,7 +89,7 @@ const findZoneTags = (trace: RuleEvent[], dateSource?: TagSource) => {
 };
 
 const findSkipReasons = (trace: RuleEvent[]) => {
-  const reasons = new Map<string, { note: string; exact: boolean }>();
+  const reasons = new Map<string, { note: string; rank: number }>();
   for (const event of trace) {
     const source = toSkippedSource(event);
     if (!source) {
@@ -91,11 +99,12 @@ const findSkipReasons = (trace: RuleEvent[]) => {
     const tags = splitSubject(event.subject);
     const reason = {
       note: toSkippedNote(event.reason && formatReason(event.reason, event.detail)),
-      exact: tags.length === 1,
+      rank: rankSkipReason(event, tags),
     };
     for (const tag of tags) {
       const key = toKey(source, tag);
-      if (!reasons.get(key) || (reason.exact && !reasons.get(key)?.exact)) {
+      const current = reasons.get(key);
+      if (!current || reason.rank > current.rank) {
         reasons.set(key, reason);
       }
     }
@@ -103,6 +112,9 @@ const findSkipReasons = (trace: RuleEvent[]) => {
 
   return reasons;
 };
+
+const rankSkipReason = ({ result }: RuleEvent, tags: string[]) =>
+  (result ? Constants.SkipReasonRank.Finding : 0) + (tags.length === 1 ? Constants.SkipReasonRank.SingleTag : 0);
 
 const toSkippedSource = ({ rule, source, outcome }: RuleEvent) => {
   if (rule === RuleId.SidecarMasksMediaTags && outcome === RuleOutcome.Selected) {

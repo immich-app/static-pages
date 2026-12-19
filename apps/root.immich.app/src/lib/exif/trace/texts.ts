@@ -1,8 +1,9 @@
-import { Confidence, RuleId, TraceReason } from '@immich/exif';
+import { Confidence, DateEvidence, RuleId, TraceReason, ZoneEvidence } from '@immich/exif';
 
 export const ruleTitles: Record<string, string> = {
   [RuleId.ZoneImmichSidecar]: 'Time zone saved by Immich',
   [RuleId.ZoneOffsetTag]: 'Time zone offset tag',
+  [RuleId.ZoneMakerNote]: 'Time zone set on the camera',
   [RuleId.ZoneGeolocationTimeZone]: 'Time zone of the nearest city',
   [RuleId.ZoneCoordinates]: 'Time zone from GPS coordinates',
   [RuleId.ZoneDatestampOffset]: 'Time zone offset in the date',
@@ -31,23 +32,6 @@ export const ruleTitles: Record<string, string> = {
   [RuleId.ConfidenceTimeZone]: 'Time zone confidence',
 };
 
-export const zoneRuleLabels: Record<string, string> = {
-  [RuleId.ZoneImmichSidecar]: 'Set in Immich',
-  [RuleId.ZoneOffsetTag]: 'Offset tag',
-  [RuleId.ZoneGeolocationTimeZone]: 'Nearest city',
-  [RuleId.ZoneCoordinates]: 'GPS location',
-  [RuleId.ZoneDatestampOffset]: 'Offset in the date',
-  [RuleId.ZoneVideoCaptureDelta]: 'Video capture time',
-  [RuleId.ZoneVideoDefaultUtc]: 'Video default',
-  [RuleId.ZoneUtcTimestampDeltaGated]: 'Gap to a UTC time',
-  [RuleId.ZoneTimestampDeltaGated]: 'Gap to the camera time',
-  [RuleId.ZoneFilenameUtcDelta]: 'Gap to the file name time',
-  [RuleId.ZoneExplicitUtcSuffix]: 'UTC marker on the date',
-  [RuleId.ZoneFilenameFileTimeDelta]: 'File name time over the file time',
-  [RuleId.ZoneUtcDeltaOverLocation]: 'GPS time over the location',
-  [RuleId.SidecarZoneOverrides]: 'Sidecar time zone',
-};
-
 export const reasonMessages: Record<string, string> = {
   [TraceReason.NoDateSelected]: 'no date selected',
   [TraceReason.NoDateTag]: 'no date tag present',
@@ -65,7 +49,6 @@ export const reasonMessages: Record<string, string> = {
   [TraceReason.DateTagSelected]: 'a date tag was selected',
   [TraceReason.NoFilenameDate]: 'no plausible date in the filename',
   [TraceReason.FilenamePattern]: '{pattern} pattern, {clock} clock',
-  [TraceReason.ZoneAlreadyInferred]: 'zone already inferred by {rule}',
   [TraceReason.NotIanaZone]: 'not an IANA zone name',
   [TraceReason.SetInImmich]: 'set by a person in Immich',
   [TraceReason.NikonDaylightSavings]: 'adjusted for Nikon DaylightSavings',
@@ -107,7 +90,7 @@ export const reasonMessages: Record<string, string> = {
   [TraceReason.AndroidBugDate]: 'placeholder date written by some Android phones',
   [TraceReason.NikonDaylightSavingsContradicted]: 'the Nikon time zone contradicts other times in the file',
   [TraceReason.CaptureTimeIsLocal]: 'the capture time is local time in {zone}',
-  [TraceReason.CaptureTimeIsUtc]: 'the capture time matches the UTC container time',
+  [TraceReason.CaptureTimeIsUtc]: 'the capture time is already UTC',
   [TraceReason.LocalClockVideo]: 'this camera writes video times in local time',
   [TraceReason.LocalTimestampMake]: 'a {make} TimeStamp is local time',
   [TraceReason.NotRepeatedHour]: 'the time is not in a repeated hour',
@@ -122,14 +105,32 @@ export const reasonMessages: Record<string, string> = {
   [TraceReason.DateContradicted]: 'Another capture date in the file disagrees.',
   [TraceReason.NoZone]: 'No time zone was found.',
   [TraceReason.ZoneFromMakerNote]: 'The time zone is a camera setting.',
-  [TraceReason.ZoneFromLocation]: 'The time zone comes only from the GPS location.',
-  [TraceReason.ZoneFromUtcClock]:
-    'The time zone comes only from the gap between the local time and a UTC time in the file.',
+  [TraceReason.ZoneFromLocation]: 'The time zone comes from the GPS location.',
+  [TraceReason.ZoneFromUtcClock]: 'The time zone comes from the gap between the local time and a UTC time in the file.',
   [TraceReason.ZoneFromUtcSuffix]: 'The time zone comes from a UTC marker on the date.',
   [TraceReason.ZoneFromFileTime]: 'The time zone comes from the gap between the file name time and the file timestamp.',
   [TraceReason.ZoneVideoDefault]: 'The video has no time zone, so UTC is assumed.',
-  [TraceReason.ZoneContradicted]: 'An offset or a UTC time in the file contradicts the time zone.',
-  [TraceReason.ZoneHintDiffers]: 'The GPS location or a camera setting suggests another time zone.',
+  [TraceReason.ZoneContradicted]: 'Other evidence in the file points to a different time zone.',
+};
+
+export const voteTexts = {
+  agree: 'Confirmed by {kinds}.',
+  disagree: 'Contradicted by {kinds}.',
+};
+
+export const evidenceLabels: Record<string, string> = {
+  [ZoneEvidence.Immich]: 'Immich',
+  [ZoneEvidence.Explicit]: 'offset tag',
+  [ZoneEvidence.MakerNote]: 'camera setting',
+  [ZoneEvidence.UtcClock]: 'UTC time',
+  [ZoneEvidence.Location]: 'GPS location',
+  [ZoneEvidence.UtcSuffix]: 'UTC marker',
+  [ZoneEvidence.FileTime]: 'file timestamp',
+  [ZoneEvidence.VideoDefault]: 'video default',
+  [DateEvidence.Original]: 'capture date',
+  [DateEvidence.Create]: 'creation date',
+  [DateEvidence.FileName]: 'file name',
+  [DateEvidence.Other]: 'other date tag',
 };
 
 export const confidenceTexts = {
@@ -141,7 +142,7 @@ export const confidenceTexts = {
   [Confidence.Medium]: {
     label: 'Medium',
     date: 'The date is probably right, but it comes from a weaker source or another date in the file disagrees.',
-    zone: 'The time zone is probably right, but only one source supports it.',
+    zone: 'The time zone is probably right, but the evidence for it is thin or mixed.',
   },
   [Confidence.Low]: {
     label: 'Low',

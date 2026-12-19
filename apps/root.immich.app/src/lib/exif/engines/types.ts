@@ -5,8 +5,10 @@ import type { TimelineEvent } from '../trace/timeline';
 
 export type SummaryConfidence = {
   date: Confidence;
+  dateScore: number;
   dateReasons: string[];
   timeZone: Confidence;
+  timeZoneScore: number;
   timeZoneReasons: string[];
 };
 

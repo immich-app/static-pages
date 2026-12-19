@@ -16,7 +16,14 @@ const newSummary = ({
   dateSource: 'SubSecDateTimeOriginal',
   timeZoneSource: 'zone.utc-delta-over-location',
   precision: time ? { time, zone: ZonePrecision.Offset } : null,
-  confidence: { date: Confidence.High, dateReasons: [], timeZone: Confidence.High, timeZoneReasons: [] },
+  confidence: {
+    date: Confidence.High,
+    dateScore: 97,
+    dateReasons: [],
+    timeZone: Confidence.High,
+    timeZoneScore: 97,
+    timeZoneReasons: [],
+  },
 });
 
 beforeEach(() => {
