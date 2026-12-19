@@ -30,10 +30,22 @@ export enum Confidence {
 }
 
 export enum ZoneEvidence {
+  Immich = 'immich',
   Explicit = 'explicit',
   MakerNote = 'maker-note',
   UtcClock = 'utc-clock',
   Location = 'location',
+  UtcSuffix = 'utc-suffix',
+  FileTime = 'file-time',
+  VideoDefault = 'video-default',
+}
+
+export enum DateEvidence {
+  Original = 'original',
+  Create = 'create',
+  FileName = 'file-name',
+  Other = 'other',
+  FileTime = 'file-time',
 }
 
 export enum RuleOutcome {
@@ -44,6 +56,7 @@ export enum RuleOutcome {
 
 export enum RuleId {
   ZoneImmichSidecar = 'zone.immich-sidecar',
+  ZoneMakerNote = 'zone.maker-note',
   ZoneOffsetTag = 'zone.offset-tag',
   ZoneGeolocationTimeZone = 'zone.geolocation-time-zone',
   ZoneCoordinates = 'zone.coordinates',
@@ -90,7 +103,6 @@ export enum TraceReason {
   DateTagSelected = 'date-tag-selected',
   NoFilenameDate = 'no-filename-date',
   FilenamePattern = 'filename-pattern',
-  ZoneAlreadyInferred = 'zone-already-inferred',
   NotIanaZone = 'not-iana-zone',
   SetInImmich = 'set-in-immich',
   NikonDaylightSavings = 'nikon-daylight-savings',
@@ -152,7 +164,6 @@ export enum TraceReason {
   ZoneFromFileTime = 'zone-from-file-time',
   ZoneVideoDefault = 'zone-video-default',
   ZoneContradicted = 'zone-contradicted',
-  ZoneHintDiffers = 'zone-hint-differs',
 }
 
 export enum FilenamePattern {

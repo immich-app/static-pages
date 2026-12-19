@@ -99,12 +99,13 @@ export const androidVideoStart = defineSelectedDateRule(
   },
 );
 
-export const backfillZone = defineSelectedDateRule(RuleId.DateBackfillZone, ({ selected }, rule, { inferredZone }) => {
+export const backfillZone = defineSelectedDateRule(RuleId.DateBackfillZone, ({ selected }, rule, { zones }) => {
   const subject = selected.tag;
   if (selected.value.zone !== undefined) {
     return rule.notApplicable({ subject, reason: TraceReason.ValueHasZone });
   }
 
+  const inferredZone = zones.at(0);
   if (!inferredZone) {
     return rule.notApplicable({ subject, reason: TraceReason.NoZoneInferred });
   }
@@ -125,7 +126,7 @@ export const filenameDate = defineRule(RuleId.DateFilename, ({ selected, media, 
     return rule.notApplicable({ ...event, reason: TraceReason.NoFilenameDate });
   }
 
-  const zone = found.value.zone === undefined ? media.inferredZone?.zone : undefined;
+  const zone = found.value.zone === undefined ? media.zones.at(0)?.zone : undefined;
   const value = zone ? withInferredZone(found.value, zone) : found.value;
   return rule.selected(
     { ...event, reason: TraceReason.FilenamePattern, detail: { pattern: found.pattern, clock: found.clock } },

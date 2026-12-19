@@ -2,18 +2,28 @@ import { DateTime, Duration, type Zone } from 'luxon';
 import { Constants } from '../../constants.js';
 import { parseExifDateTime } from '../../parse/date-time.js';
 import { isUtcZone } from '../../parse/zone.js';
-import { DateFallback, FilenameClock, GpsStatus, RuleId, TagSource, TraceReason } from '../../enum.js';
+import { DateFallback, FilenameClock, GpsStatus, RuleId, TagSource, TraceReason, ZoneEvidence } from '../../enum.js';
 import { findUtcDelta, findZonelessCapture, getQuarterHourZone, type QuarterHourZone } from '../clocks.js';
+import { isLocalClockVideo } from '../prepared-tags.js';
+import type { SourceState } from '../state.js';
 import { getGeolocationZone, lookUpCoordinates } from '../zone-evidence.js';
-import { defineZoneRule } from '../zone-rule.js';
+import { defineZoneRule, type ZoneFinding } from '../zone-rule.js';
 
-export const utcTimestampDeltaZone = defineZoneRule(RuleId.ZoneUtcTimestampDeltaGated, ({ tags }) => {
-  const { utcSeconds: _, ...finding } = findUtcDelta(tags, Constants.Time.UtcClockMaxResidualSeconds);
-  return finding;
-});
+export const utcTimestampDeltaZone = defineZoneRule(
+  { id: RuleId.ZoneUtcTimestampDeltaGated, evidence: ZoneEvidence.UtcClock },
+  (source) => {
+    const { utcSeconds: _, ...finding } = findUtcDelta(source.tags, Constants.Time.UtcClockMaxResidualSeconds);
+    return ignoreUtcOnUtcClockVideo(source, finding);
+  },
+);
+
+const ignoreUtcOnUtcClockVideo = ({ isVideo, tags }: SourceState, finding: ZoneFinding): ZoneFinding =>
+  isVideo && !isLocalClockVideo(tags) && finding.zone && isUtcZone(finding.zone)
+    ? { subject: finding.subject, value: finding.value, reason: TraceReason.CaptureTimeIsUtc }
+    : finding;
 
 export const utcDeltaOverLocationZone = defineZoneRule(
-  RuleId.ZoneUtcDeltaOverLocation,
+  { id: RuleId.ZoneUtcDeltaOverLocation, evidence: ZoneEvidence.UtcClock },
   ({ tags, gps }, { media, input: { lookupTimeZone } }) => {
     if (gps.status !== GpsStatus.Valid) {
       return { subject: Constants.Tags.UtcTimestamp.join(','), reason: TraceReason.NoLocationZone };
@@ -55,42 +65,47 @@ export const utcDeltaOverLocationZone = defineZoneRule(
   },
 );
 
-export const timestampDeltaZone = defineZoneRule(RuleId.ZoneTimestampDeltaGated, ({ tags }) => {
-  const subject = Constants.Tags.TimeStamp;
-  const value = tags[subject]?.value;
-  const text = tags[subject]?.text;
-  if (text === undefined) {
-    return { subject, value, reason: TraceReason.NoTimestampText };
-  }
+export const timestampDeltaZone = defineZoneRule(
+  { id: RuleId.ZoneTimestampDeltaGated, evidence: ZoneEvidence.UtcClock },
+  (source) => {
+    const { tags } = source;
+    const subject = Constants.Tags.TimeStamp;
+    const value = tags[subject]?.value;
+    const text = tags[subject]?.text;
+    if (text === undefined) {
+      return { subject, value, reason: TraceReason.NoTimestampText };
+    }
 
-  const timestamp = parseExifDateTime(text);
-  if (!timestamp) {
-    return { subject, value, reason: TraceReason.TimestampNotDate };
-  }
+    const timestamp = parseExifDateTime(text);
+    if (!timestamp) {
+      return { subject, value, reason: TraceReason.TimestampNotDate };
+    }
 
-  const make = tags.Make?.split(' ', 1)[0].toLowerCase() ?? '';
-  if (timestamp.zone === undefined && !Constants.Tags.UtcTimestampMakes.has(make)) {
-    return { subject, value, reason: TraceReason.LocalTimestampMake, detail: { make } };
-  }
+    const make = tags.Make?.split(' ', 1)[0].toLowerCase() ?? '';
+    if (timestamp.zone === undefined && !Constants.Tags.UtcTimestampMakes.has(make)) {
+      return { subject, value, reason: TraceReason.LocalTimestampMake, detail: { make } };
+    }
 
-  const local = findZonelessCapture(tags);
-  if (!local) {
-    return { subject, value, reason: TraceReason.NoZonelessCapture };
-  }
+    const local = findZonelessCapture(tags);
+    if (!local) {
+      return { subject, value, reason: TraceReason.NoZonelessCapture };
+    }
 
-  return {
-    subject: `${local.tag} - ${subject}`,
-    value,
-    ...getQuarterHourZone(
-      local.seconds - timestamp.dateTime.toUnixInteger(),
-      Constants.Time.UtcClockMaxResidualSeconds,
-    ),
-  };
-});
+    return ignoreUtcOnUtcClockVideo(source, {
+      subject: `${local.tag} - ${subject}`,
+      value,
+      ...getQuarterHourZone(
+        local.seconds - timestamp.dateTime.toUnixInteger(),
+        Constants.Time.UtcClockMaxResidualSeconds,
+      ),
+    });
+  },
+);
 
 export const filenameUtcDeltaZone = defineZoneRule(
-  RuleId.ZoneFilenameUtcDelta,
-  ({ tags }, { filenameDate, input: { fileName } }) => {
+  { id: RuleId.ZoneFilenameUtcDelta, evidence: ZoneEvidence.UtcClock, sources: [TagSource.Media] },
+  (source, { filenameDate, input: { fileName } }) => {
+    const { tags } = source;
     const event = { subject: DateFallback.FileName, value: fileName };
     if (filenameDate?.clock !== FilenameClock.Utc) {
       return { ...event, reason: TraceReason.NotPixelFilename };
@@ -102,17 +117,16 @@ export const filenameUtcDeltaZone = defineZoneRule(
     }
 
     const deltaSeconds = local.seconds - filenameDate.value.dateTime.toUnixInteger();
-    return {
+    return ignoreUtcOnUtcClockVideo(source, {
       subject: `${local.tag} - ${DateFallback.FileName}`,
       value: fileName,
       ...getQuarterHourZone(deltaSeconds, Constants.Filename.ClockMaxResidualSeconds),
-    };
+    });
   },
-  [TagSource.Media],
 );
 
 export const filenameFileTimeDeltaZone = defineZoneRule(
-  RuleId.ZoneFilenameFileTimeDelta,
+  { id: RuleId.ZoneFilenameFileTimeDelta, evidence: ZoneEvidence.FileTime, sources: [TagSource.Media] },
   ({ tags, isVideo }, { selected, filenameDate, input: { fileName, file } }) => {
     const event = { subject: DateFallback.FileName, value: fileName };
     if (selected) {
@@ -136,7 +150,6 @@ export const filenameFileTimeDeltaZone = defineZoneRule(
     }));
     return findings.find(({ zone }) => zone) ?? findings[0];
   },
-  [TagSource.Media],
 );
 
 const getFileTimeZone = (deltaSeconds: number): QuarterHourZone => {

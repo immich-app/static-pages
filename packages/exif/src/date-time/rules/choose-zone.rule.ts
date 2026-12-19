@@ -1,28 +1,25 @@
 import { Constants } from '../../constants.js';
-import { RuleId, RuleSubject, TraceReason } from '../../enum.js';
+import { RuleId, RuleSubject, TagSource, TraceReason, ZoneEvidence } from '../../enum.js';
 import { defineRule, defineSelectedDateRule } from '../rule.js';
 
-export const useInferredZone = defineRule(RuleId.ZoneUseInferred, ({ media: { inferredZone } }, rule) => {
-  if (!inferredZone) {
+export const useInferredZone = defineRule(RuleId.ZoneUseInferred, ({ media, selected }, rule) => {
+  const inferred = media.zones.at(0);
+  if (!inferred || selected?.source === TagSource.Sidecar) {
     return rule.notApplicable({ subject: RuleSubject.Zone, reason: TraceReason.NoMediaZoneInferred });
   }
 
-  const { subject, zone, rule: inferredBy } = inferredZone;
-  return rule.selected(
-    { subject, result: zone.name },
-    { timeZone: { rule: inferredBy, subject, zone, name: zone.name } },
-  );
+  return rule.selected({ subject: inferred.subject, result: inferred.name }, { timeZone: inferred });
 });
 
 export const overrideZoneWithSidecarZone = defineRule(RuleId.SidecarZoneOverrides, ({ sidecar }, rule) => {
-  if (!sidecar?.inferredZone) {
+  const inferred = sidecar?.zones.at(0);
+  if (!inferred) {
     return rule.notApplicable({ subject: RuleSubject.Sidecar, reason: TraceReason.NoSidecarZoneInferred });
   }
 
-  const { subject, zone, rule: inferredBy } = sidecar.inferredZone;
   return rule.selected(
-    { source: sidecar.source, subject, result: zone.name },
-    { timeZone: { rule: inferredBy, subject, zone, name: zone.name } },
+    { source: inferred.source, subject: inferred.subject, result: inferred.name },
+    { timeZone: inferred },
   );
 });
 
@@ -41,7 +38,16 @@ export const useExplicitUtcSuffix = defineSelectedDateRule(
 
     return rule.selected(
       { subject, value, result: Constants.Zone.ExplicitUtc },
-      { timeZone: { rule: rule.id, subject, zone: Constants.Zone.Utc, name: Constants.Zone.ExplicitUtc } },
+      {
+        timeZone: {
+          rule: rule.id,
+          source: selected.source,
+          subject,
+          zone: Constants.Zone.Utc,
+          name: Constants.Zone.ExplicitUtc,
+          evidence: ZoneEvidence.UtcSuffix,
+        },
+      },
     );
   },
 );

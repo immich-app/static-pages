@@ -14,6 +14,7 @@ import {
   datestampOffsetZone,
   geolocationTimeZone,
   immichSidecarZone,
+  makerNoteZone,
   offsetTagZone,
   videoCaptureDeltaZone,
   videoDefaultUtcZone,
@@ -35,6 +36,7 @@ import {
 const phases = {
   InferZone: [
     immichSidecarZone,
+    makerNoteZone,
     offsetTagZone,
     utcDeltaOverLocationZone,
     geolocationTimeZone,

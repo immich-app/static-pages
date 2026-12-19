@@ -27,7 +27,7 @@ const nefInIndiaWithLondonZone = {
   GeolocationTimeZone: 'Asia/Kolkata',
 };
 
-describe('zone.offset-tag nikon daylight savings', () => {
+describe('zone.maker-note nikon daylight savings', () => {
   it('adds an hour to the standard time zone', () => {
     expect(resolve({ TimeZone: '-05:00', DateTimeOriginal: '2024:06:29 15:38:53' })).toMatchObject({
       localDateTime: '2024-06-29T15:38:53.000Z',

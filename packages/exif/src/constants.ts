@@ -1,10 +1,9 @@
 import { Duration, FixedOffsetZone } from 'luxon';
 import {
-  Confidence,
+  DateEvidence,
   ExifOrientation,
   FilenameClock,
   FilenamePattern,
-  RuleId,
   TimePrecision,
   TraceReason,
   ZoneEvidence,
@@ -40,8 +39,6 @@ const filenamePattern = (
 ) => ({ name, pattern, formats, clock });
 
 const gpsDateStampTag = 'GPSDateTimeStamp';
-const nikonTimeZoneTag = 'TimeZone';
-const explicitOffsetTags = ['OffsetTimeOriginal', 'OffsetTimeDigitized', 'TimeZoneOffset'] as const;
 
 const tags = {
   DateTime: [
@@ -69,9 +66,8 @@ const tags = {
     'TimeCreated',
     'CreationTime',
   ],
-  ExplicitOffset: explicitOffsetTags,
-  TimeZoneOffset: [nikonTimeZoneTag, ...explicitOffsetTags],
-  NikonTimeZone: nikonTimeZoneTag,
+  ExplicitOffset: ['OffsetTimeOriginal', 'OffsetTimeDigitized', 'TimeZoneOffset'],
+  NikonTimeZone: 'TimeZone',
   GpsDateStamp: gpsDateStampTag,
   UtcTimestamp: ['GPSDateTime', 'DateTimeUTC', gpsDateStampTag, 'SonyDateTime2'],
   ImmichSidecarTimeZone: 'TimeZone',
@@ -87,7 +83,8 @@ const tags = {
 const dateOrZoneValueTags = [
   ...tags.DateTime,
   ...tags.CapturedAt,
-  ...tags.TimeZoneOffset,
+  tags.NikonTimeZone,
+  ...tags.ExplicitOffset,
   ...tags.UtcTimestamp,
   tags.ImmichSidecarTimeZone,
   tags.GeolocationTimeZone,
@@ -287,54 +284,34 @@ export const Constants = {
     FileTimeMaxResidualSeconds: 5,
   },
   Confidence: {
-    Order: [Confidence.None, Confidence.Low, Confidence.Medium, Confidence.High],
     CreateTags: new Set(['SubSecCreateDate', 'CreateDate', 'MediaCreateDate', 'CreationDate']),
     ReEncoders: new Set(['HandBrake', 'mkvmerge']),
-    ZoneHints: new Set([ZoneEvidence.Location, ZoneEvidence.MakerNote]),
     Sentinel: { Month: 1, Day: 1, Hour: 0, MaxMinute: 10 },
-    ZoneRuleEvidence: {
-      [RuleId.ZoneOffsetTag]: ZoneEvidence.Explicit,
-      [RuleId.ZoneDatestampOffset]: ZoneEvidence.Explicit,
-      [RuleId.ZoneExplicitUtcSuffix]: ZoneEvidence.Explicit,
-      [RuleId.ZoneGeolocationTimeZone]: ZoneEvidence.Location,
-      [RuleId.ZoneCoordinates]: ZoneEvidence.Location,
-      [RuleId.ZoneUtcTimestampDeltaGated]: ZoneEvidence.UtcClock,
-      [RuleId.ZoneTimestampDeltaGated]: ZoneEvidence.UtcClock,
-      [RuleId.ZoneUtcDeltaOverLocation]: ZoneEvidence.UtcClock,
-      [RuleId.ZoneVideoCaptureDelta]: ZoneEvidence.UtcClock,
-      [RuleId.ZoneFilenameUtcDelta]: ZoneEvidence.UtcClock,
-    } as Partial<Record<RuleId, ZoneEvidence>>,
-    ZoneRuleReason: {
-      [RuleId.ZoneExplicitUtcSuffix]: TraceReason.ZoneFromUtcSuffix,
-      [RuleId.ZoneGeolocationTimeZone]: TraceReason.ZoneFromLocation,
-      [RuleId.ZoneCoordinates]: TraceReason.ZoneFromLocation,
-      [RuleId.ZoneUtcTimestampDeltaGated]: TraceReason.ZoneFromUtcClock,
-      [RuleId.ZoneTimestampDeltaGated]: TraceReason.ZoneFromUtcClock,
-      [RuleId.ZoneUtcDeltaOverLocation]: TraceReason.ZoneFromUtcClock,
-      [RuleId.ZoneVideoCaptureDelta]: TraceReason.ZoneFromUtcClock,
-      [RuleId.ZoneFilenameUtcDelta]: TraceReason.ZoneFromUtcClock,
-      [RuleId.ZoneFilenameFileTimeDelta]: TraceReason.ZoneFromFileTime,
-      [RuleId.ZoneVideoDefaultUtc]: TraceReason.ZoneVideoDefault,
-    } as Partial<Record<RuleId, TraceReason>>,
-    ReasonLevel: {
-      [TraceReason.DateFromCreateTag]: Confidence.Medium,
-      [TraceReason.DateFromWeakTag]: Confidence.Low,
-      [TraceReason.DateFromFileName]: Confidence.Medium,
-      [TraceReason.DateFromFileTime]: Confidence.Low,
-      [TraceReason.DateOnly]: Confidence.Medium,
-      [TraceReason.SentinelDate]: Confidence.Low,
-      [TraceReason.ReEncodedDate]: Confidence.Low,
-      [TraceReason.DateContradicted]: Confidence.Medium,
-      [TraceReason.NoZone]: Confidence.None,
-      [TraceReason.ZoneFromMakerNote]: Confidence.Medium,
-      [TraceReason.ZoneFromLocation]: Confidence.Medium,
-      [TraceReason.ZoneFromUtcClock]: Confidence.Medium,
-      [TraceReason.ZoneFromUtcSuffix]: Confidence.Medium,
-      [TraceReason.ZoneFromFileTime]: Confidence.Medium,
-      [TraceReason.ZoneVideoDefault]: Confidence.Low,
-      [TraceReason.ZoneContradicted]: Confidence.Low,
-      [TraceReason.ZoneHintDiffers]: Confidence.Medium,
-    } as Partial<Record<TraceReason, Confidence>>,
+    NeutralReliability: 50,
+    MaxScore: 100,
+    LevelMinimums: { High: 90, Medium: 60 },
+    ZoneKinds: {
+      [ZoneEvidence.Immich]: { Reliability: 100 },
+      [ZoneEvidence.Explicit]: { Reliability: 91 },
+      [ZoneEvidence.UtcClock]: { Reliability: 89, Reason: TraceReason.ZoneFromUtcClock },
+      [ZoneEvidence.MakerNote]: { Reliability: 86, Reason: TraceReason.ZoneFromMakerNote },
+      [ZoneEvidence.Location]: { Reliability: 78, Reason: TraceReason.ZoneFromLocation },
+      [ZoneEvidence.UtcSuffix]: { Reliability: 70, Reason: TraceReason.ZoneFromUtcSuffix },
+      [ZoneEvidence.FileTime]: { Reliability: 65, Reason: TraceReason.ZoneFromFileTime },
+      [ZoneEvidence.VideoDefault]: { Reliability: 50, Reason: TraceReason.ZoneVideoDefault },
+    },
+    DateKinds: {
+      [DateEvidence.Original]: { Reliability: 92 },
+      [DateEvidence.Create]: { Reliability: 75, Reason: TraceReason.DateFromCreateTag },
+      [DateEvidence.FileName]: { Reliability: 75, Reason: TraceReason.DateFromFileName },
+      [DateEvidence.Other]: { Reliability: 58, Reason: TraceReason.DateFromWeakTag },
+      [DateEvidence.FileTime]: { Reliability: 40, Reason: TraceReason.DateFromFileTime },
+    },
+    DoubtCeilings: {
+      [TraceReason.DateOnly]: 85,
+      [TraceReason.SentinelDate]: 40,
+      [TraceReason.ReEncodedDate]: 40,
+    },
   },
   Orientation: {
     Sidewards: new Set<number>([

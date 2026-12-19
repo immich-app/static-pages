@@ -57,7 +57,7 @@ describe('video capture time in local time', () => {
       dateTimeOriginal: '2017-05-29T21:23:20.000Z',
       localDateTime: '2017-05-29T16:23:20.000Z',
       timeZone: 'UTC-5',
-      timeZoneSource: 'zone.offset-tag',
+      timeZoneSource: 'zone.maker-note',
     });
   });
 

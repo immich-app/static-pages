@@ -1,15 +1,20 @@
 import type { Zone } from 'luxon';
-import { RuleId, RuleSubject, TagSource, TraceReason } from '../enum.js';
+import { TagSource, TraceReason, type RuleId, type ZoneEvidence } from '../enum.js';
 import type { RuleEvent } from '../types.js';
 import { combineSteps, defineRule } from './rule.js';
 import type { DateTimeState, SourceState } from './state.js';
 
-type ZoneFinding = Pick<RuleEvent, 'subject' | 'value' | 'reason' | 'detail'> & { zone?: Zone };
+export type ZoneFinding = Pick<RuleEvent, 'subject' | 'value' | 'reason' | 'detail'> & { zone?: Zone };
+
+interface ZoneRuleOptions {
+  id: RuleId;
+  evidence: ZoneEvidence;
+  sources?: TagSource[];
+}
 
 export const defineZoneRule = (
-  id: RuleId,
+  { id, evidence, sources = [TagSource.Media, TagSource.Sidecar] }: ZoneRuleOptions,
   evaluate: (source: SourceState, state: DateTimeState) => ZoneFinding,
-  sources: TagSource[] = [TagSource.Media, TagSource.Sidecar],
 ) =>
   defineRule(id, (state, rule) => {
     const sourceStates = [state.media, state.sidecar].filter(
@@ -17,22 +22,29 @@ export const defineZoneRule = (
     );
     return combineSteps(
       sourceStates.map((sourceState) => {
-        const { source, inferredZone } = sourceState;
-        if (inferredZone) {
-          return rule.notApplicable({
-            source,
-            subject: RuleSubject.Zone,
-            reason: TraceReason.ZoneAlreadyInferred,
-            detail: { rule: inferredZone.rule },
-          });
-        }
-
+        const { source, zones } = sourceState;
         const { subject, value, zone, reason, detail } = evaluate(sourceState, state);
         if (zone === undefined) {
           return rule.notApplicable({ source, subject, value, reason, detail });
         }
 
-        const changes = { [source]: { ...sourceState, inferredZone: { rule: rule.id, subject, zone } } };
+        const candidate = { rule: rule.id, source, subject, zone, name: zone.name, evidence };
+        const changes = { [source]: { ...sourceState, zones: [...zones, candidate] } };
+        const first = zones.at(0);
+        if (first) {
+          return rule.notApplicable(
+            {
+              source,
+              subject,
+              value,
+              reason: TraceReason.LowerPriority,
+              detail: { ...detail, tag: first.subject },
+              result: zone.name,
+            },
+            changes,
+          );
+        }
+
         return rule.selected({ source, subject, value, reason, detail, result: zone.name }, changes);
       }),
     );

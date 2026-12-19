@@ -45,8 +45,10 @@ export interface DateTimeResult {
   tag: string | null;
   precision: DateTimePrecision | null;
   dateConfidence: Confidence;
+  dateConfidenceScore: number;
   dateConfidenceReasons: TraceReason[];
   timeZoneConfidence: Confidence;
+  timeZoneConfidenceScore: number;
   timeZoneConfidenceReasons: TraceReason[];
   trace: RuleEvent[];
 }

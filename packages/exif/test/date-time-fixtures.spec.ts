@@ -33,8 +33,10 @@ type DateTimeFixture = {
     tag: string | null;
     precision: DateTimePrecision | null;
     dateConfidence: Confidence;
+    dateConfidenceScore: number;
     dateConfidenceReasons: TraceReason[];
     timeZoneConfidence: Confidence;
+    timeZoneConfidenceScore: number;
     timeZoneConfidenceReasons: TraceReason[];
     events: RuleEvent[];
   };
@@ -72,8 +74,10 @@ const toActual = ({ expected }: DateTimeFixture, result: DateTimeResult) => {
     tag: result.tag,
     precision: result.precision,
     dateConfidence: result.dateConfidence,
+    dateConfidenceScore: result.dateConfidenceScore,
     dateConfidenceReasons: result.dateConfidenceReasons,
     timeZoneConfidence: result.timeZoneConfidence,
+    timeZoneConfidenceScore: result.timeZoneConfidenceScore,
     timeZoneConfidenceReasons: result.timeZoneConfidenceReasons,
     events: expected.events.filter((event) => trace.has(JSON.stringify(event))),
   };

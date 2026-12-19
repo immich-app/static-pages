@@ -5,6 +5,7 @@ describe('public api', () => {
   it('exports only the public names', () => {
     expect(Object.keys(api).toSorted()).toEqual([
       'Confidence',
+      'DateEvidence',
       'DateFallback',
       'ExifOrientation',
       'FilenameClock',

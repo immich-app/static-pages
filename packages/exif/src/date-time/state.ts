@@ -1,5 +1,5 @@
 import type { DateTime, Zone } from 'luxon';
-import type { Confidence, RuleId, TagSource, TraceReason } from '../enum.js';
+import type { Confidence, RuleId, TagSource, TraceReason, ZoneEvidence } from '../enum.js';
 import type { ExifDateTime } from '../parse/date-time.js';
 import type { FilenameDate } from '../parse/filename-date.js';
 import type { GpsLocation } from '../parse/gps.js';
@@ -7,8 +7,11 @@ import type { DateTimeInput, RuleEvent } from '../types.js';
 import type { PreparedTags } from './prepared-tags.js';
 
 export interface ConfidenceAssessment {
+  score: number;
   level: Confidence;
   reasons: TraceReason[];
+  agree: string[];
+  disagree: string[];
 }
 
 export interface DateCandidate {
@@ -25,17 +28,13 @@ export interface SelectedDate {
   value: ExifDateTime;
 }
 
-interface InferredZone {
+export interface ZoneCandidate {
   rule: RuleId;
-  subject: string;
-  zone: Zone;
-}
-
-export interface ChosenZone {
-  rule: RuleId;
+  source: TagSource;
   subject: string;
   zone: Zone;
   name: string;
+  evidence: ZoneEvidence;
 }
 
 export interface SourceState {
@@ -44,7 +43,7 @@ export interface SourceState {
   gps: GpsLocation;
   isVideo: boolean;
   candidates: DateCandidate[];
-  inferredZone?: InferredZone;
+  zones: ZoneCandidate[];
 }
 
 export interface DateTimeState {
@@ -53,7 +52,7 @@ export interface DateTimeState {
   sidecar?: SourceState;
   filenameDate?: FilenameDate;
   selected?: SelectedDate;
-  timeZone?: ChosenZone;
+  timeZone?: ZoneCandidate;
   resolved?: { dateTimeOriginal: DateTime; localDateTime: DateTime };
   confidence?: { date?: ConfidenceAssessment; timeZone?: ConfidenceAssessment };
 }

@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon';
 import { Constants } from '../../constants.js';
 import { getOwnZone, getSecondOccurrence, toWallClock } from '../../parse/date-time.js';
-import { RuleId, RuleSubject, TraceReason } from '../../enum.js';
+import { RuleId, RuleSubject, TraceReason, ZoneEvidence } from '../../enum.js';
 import { findUtcTimestamp } from '../clocks.js';
 import { defineRule, defineSelectedDateRule } from '../rule.js';
 
@@ -44,7 +44,7 @@ export const alignToZone = defineSelectedDateRule(RuleId.DateAlignToZone, ({ sel
 export const immichSidecarMismatch = defineRule(
   RuleId.ZoneImmichSidecarMismatch,
   ({ sidecar, selected, resolved }, rule) => {
-    const zone = sidecar?.inferredZone?.rule === RuleId.ZoneImmichSidecar ? sidecar.inferredZone.zone : undefined;
+    const zone = sidecar?.zones.find(({ evidence }) => evidence === ZoneEvidence.Immich)?.zone;
     const ownZone = selected && getOwnZone(selected.value);
     if (!zone || !ownZone || !resolved) {
       return rule.notApplicable({ subject: RuleSubject.Zone, reason: TraceReason.NoImmichZoneOrOffset });

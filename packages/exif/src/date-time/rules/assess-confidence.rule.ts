@@ -1,16 +1,16 @@
 import { DateTime } from 'luxon';
 import { Constants } from '../../constants.js';
-import { Confidence, DateFallback, RuleId, RuleSubject, TimePrecision, TraceReason } from '../../enum.js';
+import { Confidence, DateEvidence, DateFallback, RuleId, RuleSubject, TimePrecision, TraceReason } from '../../enum.js';
 import { toWallClock, type ExifDateTime } from '../../parse/date-time.js';
 import type { FileTimes } from '../../types.js';
 import { getQuarterHourZone } from '../clocks.js';
+import { scoreConfidence } from '../confidence.js';
 import type { PreparedTags } from '../prepared-tags.js';
 import { defineRule, getSelectedSource } from '../rule.js';
-import type { ConfidenceAssessment, DateCandidate, DateTimeState, SelectedDate } from '../state.js';
-import { compareZoneEvidence, isMakerNoteZone } from '../zone-evidence.js';
+import type { ConfidenceAssessment, DateTimeState } from '../state.js';
 
 export const assessDateConfidence = defineRule(RuleId.ConfidenceDate, (state, rule) => {
-  const date = toAssessment(getDateReasons(state));
+  const date = getDateConfidence(state);
   return rule.selected(
     { subject: RuleSubject.Date, value: state.selected?.tag ?? DateFallback.FileTime, ...toEventFields(date) },
     { confidence: { ...state.confidence, date } },
@@ -18,63 +18,58 @@ export const assessDateConfidence = defineRule(RuleId.ConfidenceDate, (state, ru
 });
 
 export const assessTimeZoneConfidence = defineRule(RuleId.ConfidenceTimeZone, (state, rule) => {
-  const { reasons, agree = [], disagree = [] } = getTimeZoneReasons(state);
-  const timeZone = toAssessment(reasons);
-  const evidence = {
-    ...(agree.length > 0 && { agree: agree.join(',') }),
-    ...(disagree.length > 0 && { disagree: disagree.join(',') }),
-  };
-  const fields = toEventFields(timeZone);
+  const timeZone = getTimeZoneConfidence(state);
   return rule.selected(
-    {
-      subject: RuleSubject.Zone,
-      value: state.timeZone?.rule,
-      ...fields,
-      detail: Object.keys(evidence).length > 0 ? { ...fields.detail, ...evidence } : fields.detail,
-    },
+    { subject: RuleSubject.Zone, value: state.timeZone?.rule, ...toEventFields(timeZone) },
     { confidence: { ...state.confidence, timeZone } },
   );
 });
 
-const toAssessment = (reasons: TraceReason[]): ConfidenceAssessment => {
-  const levels = new Set(reasons.map((reason) => Constants.Confidence.ReasonLevel[reason] ?? Confidence.High));
-  const level = Constants.Confidence.Order.find((level) => levels.has(level)) ?? Confidence.High;
-  return { level, reasons };
-};
-
-const toEventFields = ({ level, reasons }: ConfidenceAssessment) => ({
+const toEventFields = ({ score, level, reasons, agree, disagree }: ConfidenceAssessment) => ({
   reason: reasons[0],
-  detail: reasons.length > 1 ? { reasons: reasons.join(',') } : undefined,
+  detail: {
+    score,
+    ...(reasons.length > 1 && { reasons: reasons.join(',') }),
+    ...(agree.length > 0 && { agree: agree.join(',') }),
+    ...(disagree.length > 0 && { disagree: disagree.join(',') }),
+  },
   result: level,
 });
 
-const getDateReasons = (state: DateTimeState): TraceReason[] => {
+const getDateConfidence = (state: DateTimeState) => {
   const { selected, resolved, input } = state;
+  const kinds = Constants.Confidence.DateKinds;
+  const contradicted = TraceReason.DateContradicted;
   if (!selected || !resolved) {
-    return [TraceReason.DateFromFileTime];
+    return scoreConfidence({ own: DateEvidence.FileTime, kinds, votes: [], contradicted });
   }
 
   const { tags, candidates } = getSelectedSource(state, selected);
-  const reasons = [
-    getDateSourceReason(selected.tag),
-    selected.value.precision === TimePrecision.Date ? TraceReason.DateOnly : undefined,
-    isSentinel(selected.value.dateTime) ? TraceReason.SentinelDate : undefined,
-    isReEncoded(tags, resolved.dateTimeOriginal, input.file) ? TraceReason.ReEncodedDate : undefined,
-    isContradicted(selected, candidates) ? TraceReason.DateContradicted : undefined,
-  ];
-  return reasons.filter((reason) => reason !== undefined);
+  const votes = candidates.flatMap(({ tag, parsed }) =>
+    parsed && tag !== selected.tag && Constants.Tags.CapturedAt.some((capturedAt) => capturedAt === tag)
+      ? { kind: getDateEvidence(tag), agrees: !isDisagreeing(selected.value, parsed) }
+      : [],
+  );
+  const doubts = (
+    [
+      [TraceReason.DateOnly, selected.value.precision === TimePrecision.Date],
+      [TraceReason.SentinelDate, isSentinel(selected.value.dateTime)],
+      [TraceReason.ReEncodedDate, isReEncoded(tags, resolved.dateTimeOriginal, input.file)],
+    ] as const
+  ).flatMap(([doubt, applies]) => (applies ? doubt : []));
+  return scoreConfidence({ own: getDateEvidence(selected.tag), kinds, votes, contradicted, doubts });
 };
 
-const getDateSourceReason = (tag: string) => {
+const getDateEvidence = (tag: string) => {
   if (tag === DateFallback.FileName) {
-    return TraceReason.DateFromFileName;
+    return DateEvidence.FileName;
   }
 
   if (Constants.Tags.DateTimeOriginal.some((original) => original === tag)) {
-    return;
+    return DateEvidence.Original;
   }
 
-  return Constants.Confidence.CreateTags.has(tag) ? TraceReason.DateFromCreateTag : TraceReason.DateFromWeakTag;
+  return Constants.Confidence.CreateTags.has(tag) ? DateEvidence.Create : DateEvidence.Other;
 };
 
 const isSentinel = (dateTime: DateTime) => {
@@ -92,19 +87,7 @@ const isReEncoded = ({ Encoder, WritingApp }: PreparedTags, dateTimeOriginal: Da
   );
 };
 
-const isContradicted = ({ tag, value }: SelectedDate, candidates: DateCandidate[]) =>
-  candidates.some(
-    (candidate) =>
-      candidate.tag !== tag &&
-      Constants.Tags.CapturedAt.some((capturedAt) => capturedAt === candidate.tag) &&
-      isDisagreeing(value, candidate),
-  );
-
-const isDisagreeing = (value: ExifDateTime, { parsed }: DateCandidate) => {
-  if (!parsed) {
-    return false;
-  }
-
+const isDisagreeing = (value: ExifDateTime, parsed: ExifDateTime) => {
   const isBothZoned = value.zone !== undefined && !value.isZoneInferred && parsed.zone !== undefined;
   const deltaSeconds = isBothZoned
     ? value.dateTime.diff(parsed.dateTime).as('seconds')
@@ -117,25 +100,21 @@ const isDisagreeing = (value: ExifDateTime, { parsed }: DateCandidate) => {
   return isBothZoned || getQuarterHourZone(deltaSeconds, gate).zone === undefined;
 };
 
-const getTimeZoneReasons = (state: DateTimeState) => {
-  const { timeZone, resolved } = state;
+const getTimeZoneConfidence = ({ timeZone, resolved, media, sidecar }: DateTimeState): ConfidenceAssessment => {
   if (!timeZone || !resolved) {
-    return { reasons: [TraceReason.NoZone] };
+    return { score: 0, level: Confidence.None, reasons: [TraceReason.NoZone], agree: [], disagree: [] };
   }
 
-  if (timeZone.rule === RuleId.ZoneImmichSidecar) {
-    return { reasons: [] };
-  }
-
-  const source = isMakerNoteZone(timeZone)
-    ? TraceReason.ZoneFromMakerNote
-    : Constants.Confidence.ZoneRuleReason[timeZone.rule];
-  const { agree, disagree } = compareZoneEvidence(state, timeZone, resolved.dateTimeOriginal);
-  if (disagree.length === 0) {
-    return { reasons: agree.length > 0 || source === undefined ? [] : [source], agree, disagree };
-  }
-
-  const isHintOnly = disagree.every((evidence) => Constants.Confidence.ZoneHints.has(evidence));
-  const reasons = [source, isHintOnly ? TraceReason.ZoneHintDiffers : TraceReason.ZoneContradicted];
-  return { reasons: reasons.filter((reason) => reason !== undefined), agree, disagree };
+  const instant = resolved.dateTimeOriginal.toMillis();
+  const offset = timeZone.zone.offset(instant);
+  const votes = [...media.zones, ...(sidecar?.zones ?? [])].map(({ evidence, zone }) => ({
+    kind: evidence,
+    agrees: zone.offset(instant) === offset,
+  }));
+  return scoreConfidence({
+    own: timeZone.evidence,
+    kinds: Constants.Confidence.ZoneKinds,
+    votes,
+    contradicted: TraceReason.ZoneContradicted,
+  });
 };

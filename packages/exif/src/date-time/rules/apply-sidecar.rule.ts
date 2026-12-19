@@ -18,7 +18,7 @@ export const replaceMediaDatesWithSidecarDate = defineRule(
         value: sidecarDate.value,
         reason: TraceReason.MediaDatesDropped,
       },
-      { media: { ...media, candidates: sidecar.candidates, inferredZone: undefined } },
+      { media: { ...media, candidates: sidecar.candidates } },
     );
   },
 );

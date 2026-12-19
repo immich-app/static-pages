@@ -40,6 +40,7 @@ const collectSourceState = (source: TagSource, rawTags: RawTags): SourceState =>
     gps,
     isVideo: tags.MIMEType?.startsWith(Constants.Values.VideoMimeTypePrefix) ?? false,
     candidates: collectDateCandidates(tags, gps, source),
+    zones: [],
   };
 };
 
@@ -63,8 +64,10 @@ const buildResult = (
     tag: selected?.tag ?? null,
     precision: selected ? getPrecision(selected) : null,
     dateConfidence: confidence.date.level,
+    dateConfidenceScore: confidence.date.score,
     dateConfidenceReasons: confidence.date.reasons,
     timeZoneConfidence: confidence.timeZone.level,
+    timeZoneConfidenceScore: confidence.timeZone.score,
     timeZoneConfidenceReasons: confidence.timeZone.reasons,
     trace,
   };
