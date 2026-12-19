@@ -88,6 +88,7 @@ export { default as PinInput } from '#lib/components/PinInput/PinInput.svelte';
 export { default as ProgressBar } from '#lib/components/ProgressBar/ProgressBar.svelte';
 export { default as ScreencastOverlay } from '#lib/components/ScreencastOverlay/ScreencastOverlay.svelte';
 export { default as Scrollable } from '#lib/components/Scrollable/Scrollable.svelte';
+export { default as SearchInput } from '#lib/components/SearchInput/SearchInput.svelte';
 export { default as Select } from '#lib/components/Select/Select.svelte';
 export { default as SiteMetadata } from '#lib/components/SiteMetadata/SiteMetadata.svelte';
 export { default as HStack } from '#lib/components/Stack/HStack.svelte';
