@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Constants } from '#lib/exif/constants.js';
-  import { siteMetadata } from '#lib';
   import PageContent from '#lib/components/PageContent.svelte';
   import { Routes } from '#lib/route.js';
   import { Card, CardBody, Heading, Icon, SiteMetadata, Stack, Text } from '@immich/ui';
@@ -27,7 +26,7 @@
   ];
 </script>
 
-<SiteMetadata site={siteMetadata} page={pageMetadata} />
+<SiteMetadata page={pageMetadata} />
 
 <PageContent>
   <Stack class="text-center" gap={4}>
