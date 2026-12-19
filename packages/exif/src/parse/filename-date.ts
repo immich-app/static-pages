@@ -1,7 +1,15 @@
 import { DateTime } from 'luxon';
 import { Constants } from '../constants.js';
-import { findFirst } from '../date-time/rules/find-first.rule.js';
-import { FilenameClock, TimePrecision, type FilenameDate, type PreparedTags } from '../types.js';
+import type { PreparedTags } from '../date-time/prepared-tags.js';
+import { FilenameClock, TimePrecision, type FilenamePattern } from '../enum.js';
+import { findFirst } from '../find-first.js';
+import type { ExifDateTime } from './date-time.js';
+
+export interface FilenameDate {
+  pattern: FilenamePattern;
+  clock: FilenameClock;
+  value: ExifDateTime;
+}
 
 export const parseFilenameDate = (
   fileName: string | undefined,
@@ -53,7 +61,7 @@ const isPixel = ({ Make, Model }: PreparedTags) =>
   (Model === undefined || Constants.Patterns.PixelModel.test(Model));
 
 const isPlausible = (dateTime: DateTime, now?: Date) =>
-  dateTime.year >= Constants.Filename.MinYear &&
+  dateTime.year >= Constants.Time.MinYear &&
   (now === undefined || dateTime <= DateTime.fromJSDate(now).plus({ hours: Constants.Filename.MaxFutureHours }));
 
 const getPrecision = (format: string) => {

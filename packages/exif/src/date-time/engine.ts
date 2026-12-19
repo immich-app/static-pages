@@ -3,23 +3,13 @@ import { Constants } from '../constants.js';
 import { getOwnZone } from '../parse/date-time.js';
 import { parseFilenameDate } from '../parse/filename-date.js';
 import { parseGpsLocation } from '../parse/gps.js';
-import {
-  TagSource,
-  ZonePrecision,
-  type DateTimeInput,
-  type DateTimePrecision,
-  type DateTimeResult,
-  type DateTimeState,
-  type RawTags,
-  type RuleEvent,
-  type SelectedDate,
-  type SourceState,
-} from '../types.js';
+import { TagSource, ZonePrecision } from '../enum.js';
+import type { DateTimeInput, DateTimePrecision, DateTimeResult, RawTags, RuleEvent } from '../types.js';
 import { collectDateCandidates } from './candidates.js';
 import { prepareTags } from './prepared-tags.js';
-import { rules as defaultRules } from './rules.js';
+import type { DateTimeRule, DateTimeState, SelectedDate, SourceState } from './state.js';
 
-export const resolveDateTime = (input: DateTimeInput, { rules = defaultRules } = {}): DateTimeResult => {
+export const runRules = (input: DateTimeInput, rules: DateTimeRule[]): DateTimeResult => {
   let state = collectState(input);
   const trace: RuleEvent[] = [];
   for (const rule of rules) {

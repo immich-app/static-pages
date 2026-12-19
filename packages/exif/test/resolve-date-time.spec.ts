@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   resolveDateTime,
-  RuleId,
   RuleOutcome,
-  rules,
   TraceReason,
   type CoordinateTimeZoneLookup,
   type DateTimeInput,
@@ -168,13 +166,5 @@ describe(resolveDateTime.name, () => {
       localDateTime: new Date('2024-04-23T13:27:55.000Z'),
       timeZone: 'UTC+4',
     });
-  });
-
-  it('runs a custom rule list', () => {
-    const customRules = rules.filter(({ id }) => id !== RuleId.ZoneExplicitUtcSuffix);
-
-    const result = resolveDateTime(newInput({ DateTimeOriginal: '2020:01:02 03:04:05Z' }), { rules: customRules });
-
-    expect(result).toMatchObject({ dateTimeOriginal: new Date('2020-01-02T03:04:05.000Z'), timeZone: null });
   });
 });

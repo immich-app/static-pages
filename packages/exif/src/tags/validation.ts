@@ -22,7 +22,7 @@ export const validate = <T>(value: T): NonNullable<T> | null => {
   return value ?? null;
 };
 
-export const validateRange = (value: number | undefined, min: number, max: number): NonNullable<number> | null => {
+export const validateRange = (value: number | undefined, min: number, max: number): number | null => {
   const val = validate(value);
 
   if (val === null || val < min || val > max) {

@@ -39,7 +39,7 @@ const result = resolveDateTime({
 | `lookupTimeZone` | Coordinates to an IANA zone name, or `undefined`. Called only when a rule needs the zone at the GPS position. |
 | `now`            | Optional. A date in the file name later than this is ignored.                                                 |
 
-`pickDateTimeEvidence(tags)` keeps only the tags the engine reads. Immich stores that subset per asset so it can re-run the engine later without the file; `isDateTimeEvidenceTag(tag)` answers the same question for one tag.
+`pickDateTimeEvidence(tags)` keeps only the tags the engine reads. Immich stores that subset per asset so it can re-run the engine later without the file; `isDateTimeEvidenceTag(tag)` answers the same question for one tag. `isDateOrZoneTag(tag)` narrows that to the tags whose own value is a date, a time or a zone, as opposed to supporting evidence such as `Make`, `MIMEType` or `GPSLatitude`.
 
 ### Output (`DateTimeResult`)
 
@@ -72,7 +72,7 @@ The engine is an ordered list of rules (`src/date-time/rules.ts`), grouped into 
 
 To add a rule:
 
-1. Add its id to `RuleId` in `src/types.ts`, and any new reason to `TraceReason`.
+1. Add its id to `RuleId` in `src/enum.ts`, and any new reason to `TraceReason`.
 2. Write it in the matching `*.rule.ts` file under `src/date-time/rules/` with `defineRule` (or `defineSelectedDateRule` when it needs a selected date), returning `rule.selected(...)`, `rule.rejected(...)` or `rule.notApplicable(...)`.
 3. Put it in the right phase in `src/date-time/rules.ts`.
 4. If it reads a tag the engine did not read before, add the tag's preparer in `src/date-time/prepared-tags.ts`; that list also decides what `pickDateTimeEvidence` keeps.

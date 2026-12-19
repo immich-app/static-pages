@@ -1,13 +1,14 @@
 import { Duration, FixedOffsetZone } from 'luxon';
 import {
   Confidence,
+  ExifOrientation,
   FilenameClock,
   FilenamePattern,
   RuleId,
   TimePrecision,
   TraceReason,
   ZoneEvidence,
-} from './types.js';
+} from './enum.js';
 
 const datePrefixes = ['y:MM:dd ', 'y:M:d ', "y-MM-dd'T'", 'y-MM-dd ', 'y-M-d '] as const;
 
@@ -42,46 +43,62 @@ const gpsDateStampTag = 'GPSDateTimeStamp';
 const nikonTimeZoneTag = 'TimeZone';
 const explicitOffsetTags = ['OffsetTimeOriginal', 'OffsetTimeDigitized', 'TimeZoneOffset'] as const;
 
+const tags = {
+  DateTime: [
+    'SubSecDateTimeOriginal',
+    'DateTimeOriginal',
+    'SubSecCreateDate',
+    'CreationDate',
+    'CreateDate',
+    'MediaCreateDate',
+    'DateTimeCreated',
+    'GPSDateTime',
+    'DateTimeUTC',
+    'SonyDateTime2',
+    'SourceImageCreateTime',
+    'CreationTime',
+  ],
+  CapturedAt: [
+    'SubSecDateTimeOriginal',
+    'SubSecCreateDate',
+    'DateTimeOriginal',
+    'CreateDate',
+    'MediaCreateDate',
+    'CreationDate',
+    'DateTimeCreated',
+    'TimeCreated',
+    'CreationTime',
+  ],
+  ExplicitOffset: explicitOffsetTags,
+  TimeZoneOffset: [nikonTimeZoneTag, ...explicitOffsetTags],
+  NikonTimeZone: nikonTimeZoneTag,
+  GpsDateStamp: gpsDateStampTag,
+  UtcTimestamp: ['GPSDateTime', 'DateTimeUTC', gpsDateStampTag, 'SonyDateTime2'],
+  ImmichSidecarTimeZone: 'TimeZone',
+  GeolocationTimeZone: 'GeolocationTimeZone',
+  TimeStamp: 'TimeStamp',
+  UtcTimestampMakes: new Set(['samsung', 'panasonic']),
+  VideoContainerDate: ['MediaCreateDate', 'CreateDate'],
+  DateTimeOriginal: ['SubSecDateTimeOriginal', 'DateTimeOriginal'],
+  AndroidVideo: ['AndroidVersion', 'AndroidMake', 'AndroidModel', 'AndroidCaptureFPS'],
+  GpsPrefix: 'GPS',
+} as const;
+
+const dateOrZoneValueTags = [
+  ...tags.DateTime,
+  ...tags.CapturedAt,
+  ...tags.TimeZoneOffset,
+  ...tags.UtcTimestamp,
+  tags.ImmichSidecarTimeZone,
+  tags.GeolocationTimeZone,
+  tags.TimeStamp,
+] as const;
+
 export const Constants = {
   Tags: {
-    DateTime: [
-      'SubSecDateTimeOriginal',
-      'DateTimeOriginal',
-      'SubSecCreateDate',
-      'CreationDate',
-      'CreateDate',
-      'MediaCreateDate',
-      'DateTimeCreated',
-      'GPSDateTime',
-      'DateTimeUTC',
-      'SonyDateTime2',
-      'SourceImageCreateTime',
-      'CreationTime',
-    ],
-    CapturedAt: [
-      'SubSecDateTimeOriginal',
-      'SubSecCreateDate',
-      'DateTimeOriginal',
-      'CreateDate',
-      'MediaCreateDate',
-      'CreationDate',
-      'DateTimeCreated',
-      'TimeCreated',
-      'CreationTime',
-    ],
-    ExplicitOffset: explicitOffsetTags,
-    TimeZoneOffset: [nikonTimeZoneTag, ...explicitOffsetTags],
-    NikonTimeZone: nikonTimeZoneTag,
-    GpsDateStamp: gpsDateStampTag,
-    UtcTimestamp: ['GPSDateTime', 'DateTimeUTC', gpsDateStampTag, 'SonyDateTime2'],
-    ImmichSidecarTimeZone: 'TimeZone',
-    GeolocationTimeZone: 'GeolocationTimeZone',
-    TimeStamp: 'TimeStamp',
-    UtcTimestampMakes: new Set(['samsung', 'panasonic']),
-    VideoContainerDate: ['MediaCreateDate', 'CreateDate'],
-    DateTimeOriginal: ['SubSecDateTimeOriginal', 'DateTimeOriginal'],
-    AndroidVideo: ['AndroidVersion', 'AndroidMake', 'AndroidModel', 'AndroidCaptureFPS'],
-    GpsPrefix: 'GPS',
+    ...tags,
+    DateOrZoneValue: dateOrZoneValueTags,
+    DateOrZone: new Set<string>([...dateOrZoneValueTags, 'GPSDateStamp', 'GPSTimeStamp']),
   },
   Zone: {
     Utc: FixedOffsetZone.utcInstance,
@@ -160,6 +177,7 @@ export const Constants = {
     UtcClockMaxResidualSeconds: 300,
     UtcClockOverLocationMaxResidualSeconds: 30,
     InvalidYears: new Set([0, 1]),
+    MinYear: 1990,
   },
   Formats: {
     DateTime: [
@@ -264,7 +282,6 @@ export const Constants = {
     ],
     UnicodeSpaces: /[\u{A0}\u{202F}]/gu,
     Locale: 'en-US',
-    MinYear: 1990,
     MaxFutureHours: 24,
     ClockMaxResidualSeconds: 60,
     FileTimeMaxResidualSeconds: 5,
@@ -274,7 +291,7 @@ export const Constants = {
     CreateTags: new Set(['SubSecCreateDate', 'CreateDate', 'MediaCreateDate', 'CreationDate']),
     ReEncoders: new Set(['HandBrake', 'mkvmerge']),
     ZoneHints: new Set([ZoneEvidence.Location, ZoneEvidence.MakerNote]),
-    Sentinel: { MinYear: 1990, Month: 1, Day: 1, Hour: 0, MaxMinute: 10 },
+    Sentinel: { Month: 1, Day: 1, Hour: 0, MaxMinute: 10 },
     ZoneRuleEvidence: {
       [RuleId.ZoneOffsetTag]: ZoneEvidence.Explicit,
       [RuleId.ZoneDatestampOffset]: ZoneEvidence.Explicit,
@@ -318,6 +335,14 @@ export const Constants = {
       [TraceReason.ZoneContradicted]: Confidence.Low,
       [TraceReason.ZoneHintDiffers]: Confidence.Medium,
     } as Partial<Record<TraceReason, Confidence>>,
+  },
+  Orientation: {
+    Sidewards: new Set<number>([
+      ExifOrientation.MirrorHorizontalRotate270CW,
+      ExifOrientation.Rotate90CW,
+      ExifOrientation.MirrorHorizontalRotate90CW,
+      ExifOrientation.Rotate270CW,
+    ]),
   },
   Postgres: {
     IntMax: 2_147_483_647,

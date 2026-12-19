@@ -1,32 +1,35 @@
 import { DateTime } from 'luxon';
 import { Constants } from '../../constants.js';
 import { getOwnZone, getSecondOccurrence, toWallClock } from '../../parse/date-time.js';
-import { RuleId, RuleSubject, TraceReason } from '../../types.js';
+import { RuleId, RuleSubject, TraceReason } from '../../enum.js';
 import { findUtcTimestamp } from '../clocks.js';
 import { defineRule, defineSelectedDateRule } from '../rule.js';
 
-export const secondOccurrenceByUtcClock = defineSelectedDateRule(RuleId.DateSecondOccurrence, ({ selected }, rule) => {
-  const { value, tag: subject, source } = selected;
-  const second = value.isZoneInferred && value.zone ? getSecondOccurrence(value.dateTime, value.zone) : undefined;
-  if (!second) {
-    return rule.notApplicable({ subject, reason: TraceReason.NotRepeatedHour });
-  }
+export const secondOccurrenceByUtcClock = defineSelectedDateRule(
+  RuleId.DateSecondOccurrence,
+  ({ selected }, rule, source) => {
+    const { value, tag: subject } = selected;
+    const second = value.isZoneInferred && value.zone ? getSecondOccurrence(value.dateTime, value.zone) : undefined;
+    if (!second) {
+      return rule.notApplicable({ subject, reason: TraceReason.NotRepeatedHour });
+    }
 
-  const utc = findUtcTimestamp(source.tags);
-  if (!utc) {
-    return rule.notApplicable({ subject, reason: TraceReason.NoUtcTimestamp });
-  }
+    const utc = findUtcTimestamp(source.tags);
+    if (!utc) {
+      return rule.notApplicable({ subject, reason: TraceReason.NoUtcTimestamp });
+    }
 
-  const residualSeconds = Math.abs(second.toUnixInteger() - utc.seconds);
-  if (residualSeconds > Constants.Time.UtcClockMaxResidualSeconds) {
-    return rule.notApplicable({ subject: `${subject} - ${utc.tag}`, reason: TraceReason.UtcClockDisagrees });
-  }
+    const residualSeconds = Math.abs(second.toUnixInteger() - utc.seconds);
+    if (residualSeconds > Constants.Time.UtcClockMaxResidualSeconds) {
+      return rule.notApplicable({ subject: `${subject} - ${utc.tag}`, reason: TraceReason.UtcClockDisagrees });
+    }
 
-  return rule.selected(
-    { subject: `${subject} - ${utc.tag}`, value: value.rawValue, result: second.toISO() ?? undefined },
-    { selected: { ...selected, value: { ...value, dateTime: second } } },
-  );
-});
+    return rule.selected(
+      { subject: `${subject} - ${utc.tag}`, value: value.rawValue, result: second.toISO() ?? undefined },
+      { selected: { ...selected, value: { ...value, dateTime: second } } },
+    );
+  },
+);
 
 export const alignToZone = defineSelectedDateRule(RuleId.DateAlignToZone, ({ selected, timeZone }, rule) => {
   const { value, tag } = selected;

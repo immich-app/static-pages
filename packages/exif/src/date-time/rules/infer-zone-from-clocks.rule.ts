@@ -2,11 +2,11 @@ import { DateTime, Duration, type Zone } from 'luxon';
 import { Constants } from '../../constants.js';
 import { parseExifDateTime } from '../../parse/date-time.js';
 import { isUtcZone } from '../../parse/zone.js';
-import { DateFallback, FilenameClock, GpsStatus, RuleId, TagSource, TraceReason } from '../../types.js';
+import { DateFallback, FilenameClock, GpsStatus, RuleId, TagSource, TraceReason } from '../../enum.js';
+import { findFirst } from '../../find-first.js';
 import { findUtcDelta, findZonelessCapture, getQuarterHourZone, type QuarterHourZone } from '../clocks.js';
-import { defineZoneRule } from '../zone-rule.js';
-import { findFirst } from './find-first.rule.js';
 import { getGeolocationZone, lookUpCoordinates } from '../zone-evidence.js';
+import { defineZoneRule } from '../zone-rule.js';
 
 export const utcTimestampDeltaZone = defineZoneRule(RuleId.ZoneUtcTimestampDeltaGated, ({ tags }) => {
   const { utcSeconds: _, ...finding } = findUtcDelta(tags, Constants.Time.UtcClockMaxResidualSeconds);

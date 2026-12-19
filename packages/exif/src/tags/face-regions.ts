@@ -1,4 +1,5 @@
-import { ExifOrientation, type FaceRegionTags, type RegionInfo } from '../types.js';
+import { ExifOrientation } from '../enum.js';
+import type { FaceRegionTags, RegionInfo } from './types.js';
 import { isOrientationSidewards } from './orientation.js';
 
 export const hasTaggedFaces = <T extends FaceRegionTags>(tags: T): tags is T & { RegionInfo: RegionInfo } => {

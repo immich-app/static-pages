@@ -1,23 +1,12 @@
 import { DateTime } from 'luxon';
 import { Constants } from '../../constants.js';
-import {
-  Confidence,
-  DateFallback,
-  RuleId,
-  RuleSubject,
-  TimePrecision,
-  TraceReason,
-  type ConfidenceAssessment,
-  type DateCandidate,
-  type DateTimeState,
-  type ExifDateTime,
-  type FileTimes,
-  type PreparedTags,
-  type SelectedDate,
-} from '../../types.js';
-import { toWallClock } from '../../parse/date-time.js';
+import { Confidence, DateFallback, RuleId, RuleSubject, TimePrecision, TraceReason } from '../../enum.js';
+import { toWallClock, type ExifDateTime } from '../../parse/date-time.js';
+import type { FileTimes } from '../../types.js';
 import { getQuarterHourZone } from '../clocks.js';
-import { defineRule } from '../rule.js';
+import type { PreparedTags } from '../prepared-tags.js';
+import { defineRule, getSelectedSource } from '../rule.js';
+import type { ConfidenceAssessment, DateCandidate, DateTimeState, SelectedDate } from '../state.js';
 import { compareZoneEvidence, isMakerNoteZone } from '../zone-evidence.js';
 
 export const assessDateConfidence = defineRule(RuleId.ConfidenceDate, (state, rule) => {
@@ -59,17 +48,19 @@ const toEventFields = ({ level, reasons }: ConfidenceAssessment) => ({
   result: level,
 });
 
-const getDateReasons = ({ selected, resolved, input }: DateTimeState): TraceReason[] => {
+const getDateReasons = (state: DateTimeState): TraceReason[] => {
+  const { selected, resolved, input } = state;
   if (!selected || !resolved) {
     return [TraceReason.DateFromFileTime];
   }
 
+  const { tags, candidates } = getSelectedSource(state, selected);
   const reasons = [
     getDateSourceReason(selected.tag),
     selected.value.precision === TimePrecision.Date ? TraceReason.DateOnly : undefined,
     isSentinel(selected.value.dateTime) ? TraceReason.SentinelDate : undefined,
-    isReEncoded(selected.source.tags, resolved.dateTimeOriginal, input.file) ? TraceReason.ReEncodedDate : undefined,
-    isContradicted(selected) ? TraceReason.DateContradicted : undefined,
+    isReEncoded(tags, resolved.dateTimeOriginal, input.file) ? TraceReason.ReEncodedDate : undefined,
+    isContradicted(selected, candidates) ? TraceReason.DateContradicted : undefined,
   ];
   return reasons.filter((reason) => reason !== undefined);
 };
@@ -87,9 +78,9 @@ const getDateSourceReason = (tag: string) => {
 };
 
 const isSentinel = (dateTime: DateTime) => {
-  const { MinYear, Month, Day, Hour, MaxMinute } = Constants.Confidence.Sentinel;
+  const { Month, Day, Hour, MaxMinute } = Constants.Confidence.Sentinel;
   const { year, month, day, hour, minute } = toWallClock(dateTime);
-  return year < MinYear || (month === Month && day === Day && hour === Hour && minute < MaxMinute);
+  return year < Constants.Time.MinYear || (month === Month && day === Day && hour === Hour && minute < MaxMinute);
 };
 
 const isReEncoded = ({ Encoder, WritingApp }: PreparedTags, dateTimeOriginal: DateTime, file: FileTimes) => {
@@ -101,8 +92,8 @@ const isReEncoded = ({ Encoder, WritingApp }: PreparedTags, dateTimeOriginal: Da
   );
 };
 
-const isContradicted = ({ tag, value, source }: SelectedDate) =>
-  source.candidates.some(
+const isContradicted = ({ tag, value }: SelectedDate, candidates: DateCandidate[]) =>
+  candidates.some(
     (candidate) =>
       candidate.tag !== tag &&
       Constants.Tags.CapturedAt.some((capturedAt) => capturedAt === candidate.tag) &&

@@ -1,4 +1,4 @@
-import type { KeywordTags } from '../types.js';
+import type { KeywordTags } from './types.js';
 
 export const getTagList = (exifTags: KeywordTags): string[] => {
   let tags: string[];
@@ -10,7 +10,7 @@ export const getTagList = (exifTags: KeywordTags): string[] => {
         ? String(tag)
         : tag
             .split('|')
-            .map((tag) => tag.replaceAll('/', '|'))
+            .map((part) => part.replaceAll('/', '|'))
             .join('/'),
     );
   } else if (exifTags.Keywords) {

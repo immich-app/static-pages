@@ -1,6 +1,12 @@
 import { Constants } from '../constants.js';
-import { GpsStatus, type CoordinateTags, type GpsLocation, type PreparedTags } from '../types.js';
+import type { PreparedTags } from '../date-time/prepared-tags.js';
+import { GpsStatus } from '../enum.js';
 import { isBlank, isString, roundToDecimalPlaces, toFloat } from './tag-values.js';
+
+export type GpsLocation =
+  | { status: GpsStatus.Missing }
+  | { status: GpsStatus.Invalid }
+  | { status: GpsStatus.Valid; latitude: number; longitude: number };
 
 interface Coordinate {
   degrees: number;
@@ -203,10 +209,4 @@ const getSignsAtGeolocationDistance = (
       ({ position }) => getDistanceKm(position, first.position) <= Constants.Gps.GeolocationDistanceToleranceKm,
     );
   return isSamePlace ? first.signs : undefined;
-};
-
-export const hasGeo = (tags: CoordinateTags) => {
-  const lat = Number(tags.GPSLatitude);
-  const lng = Number(tags.GPSLongitude);
-  return !Number.isNaN(lat) && !Number.isNaN(lng) && (lat !== 0 || lng !== 0);
 };

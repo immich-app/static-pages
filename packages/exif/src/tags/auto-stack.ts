@@ -1,4 +1,4 @@
-import type { BurstTags } from '../types.js';
+import type { BurstTags } from './types.js';
 
 export const getAutoStackId = (tags: BurstTags | null): string | null => {
   if (!tags) {

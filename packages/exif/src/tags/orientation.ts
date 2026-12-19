@@ -1,12 +1,9 @@
-import { ExifOrientation, type DimensionTags } from '../types.js';
+import { Constants } from '../constants.js';
+import { ExifOrientation } from '../enum.js';
+import type { DimensionTags, RotationTags } from './types.js';
 
 export const isOrientationSidewards = (orientation: ExifOrientation | number): boolean =>
-  [
-    ExifOrientation.MirrorHorizontalRotate270CW,
-    ExifOrientation.Rotate90CW,
-    ExifOrientation.MirrorHorizontalRotate90CW,
-    ExifOrientation.Rotate270CW,
-  ].includes(orientation);
+  Constants.Orientation.Sidewards.has(orientation);
 
 export const getImageDimensions = (exifTags: DimensionTags): { width?: number; height?: number } => {
   let [width, height] =
@@ -19,7 +16,7 @@ export const getImageDimensions = (exifTags: DimensionTags): { width?: number; h
   return { width, height };
 };
 
-export const getHeifOrientation = (exifTags: { Rotation?: number }): ExifOrientation | null => {
+export const getHeifOrientation = (exifTags: RotationTags): ExifOrientation | null => {
   const rotation = typeof exifTags.Rotation === 'number' ? exifTags.Rotation : undefined;
   switch (rotation) {
     case 0: {

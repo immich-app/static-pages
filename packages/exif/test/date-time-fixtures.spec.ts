@@ -2,11 +2,13 @@ import geotz from 'geo-tz';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { runRules } from '../src/date-time/engine.js';
+import { rules } from '../src/date-time/rules.js';
 import {
   Confidence,
   resolveDateTime,
   RuleId,
-  rules,
+  type DateTimeInput,
   type DateTimePrecision,
   type DateTimeResult,
   type RawTags,
@@ -52,17 +54,13 @@ const RULES_WITHOUT_REAL_FIXTURE = new Set([
 
 const lookupTimeZone = (latitude: number, longitude: number) => geotz.find(latitude, longitude)[0];
 
-const resolve = ({ evidence }: DateTimeFixture, ruleList = rules) =>
-  resolveDateTime(
-    {
-      tags: evidence.tags,
-      sidecarTags: evidence.sidecarTags ?? undefined,
-      fileName: evidence.fileName,
-      file: { createdAt: new Date(evidence.file.createdAt), modifiedAt: new Date(evidence.file.modifiedAt) },
-      lookupTimeZone,
-    },
-    { rules: ruleList },
-  );
+const toInput = ({ evidence }: DateTimeFixture): DateTimeInput => ({
+  tags: evidence.tags,
+  sidecarTags: evidence.sidecarTags ?? undefined,
+  fileName: evidence.fileName,
+  file: { createdAt: new Date(evidence.file.createdAt), modifiedAt: new Date(evidence.file.modifiedAt) },
+  lookupTimeZone,
+});
 
 const toActual = ({ expected }: DateTimeFixture, result: DateTimeResult) => {
   const trace = new Set(result.trace.map((event) => JSON.stringify(event)));
@@ -83,7 +81,8 @@ const toActual = ({ expected }: DateTimeFixture, result: DateTimeResult) => {
 
 const isUnchanged = (fixture: DateTimeFixture, ruleList: typeof rules) => {
   try {
-    return JSON.stringify(toActual(fixture, resolve(fixture, ruleList))) === JSON.stringify(fixture.expected);
+    const result = runRules(toInput(fixture), ruleList);
+    return JSON.stringify(toActual(fixture, result)) === JSON.stringify(fixture.expected);
   } catch {
     return false;
   }
@@ -93,7 +92,9 @@ describe('date time real file fixtures (characterisation)', () => {
   it.each(fixtures.map((fixture) => ({ name: `${fixture.id} ${fixture.scenarios[0]}`, fixture })))(
     'keeps $name',
     ({ fixture }) => {
-      expect(toActual(fixture, resolve(fixture))).toEqual(fixture.expected);
+      const result = resolveDateTime(toInput(fixture));
+
+      expect(toActual(fixture, result)).toEqual(fixture.expected);
     },
   );
 

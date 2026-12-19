@@ -30,11 +30,6 @@ export const parseZone = (input: unknown): Zone | undefined => {
   return zone.isValid && (!zone.isUniversal || isValidOffsetMinutes(zone.offset(0))) ? zone : undefined;
 };
 
-export const getNamedZone = (input: unknown) => {
-  const zone = parseZone(input);
-  return zone?.isUniversal === false ? zone.name : undefined;
-};
-
 export const isUtcZone = (zone: Zone) => zone.isUniversal && zone.offset(0) === 0;
 
 export const toOffsetZone = (offsetMinutes: number | undefined) =>
@@ -91,7 +86,7 @@ const getValidOffsetMinutes = (() => {
 
 const collectValidOffsetMinutes = () => {
   const zones = Intl.supportedValuesOf('timeZone').map((name) => IANAZone.create(name));
-  const samples = Interval.fromDateTimes(DateTime.utc(Constants.Filename.MinYear), DateTime.utc())
+  const samples = Interval.fromDateTimes(DateTime.utc(Constants.Time.MinYear), DateTime.utc())
     .splitBy(Constants.Zone.OffsetSampleInterval)
     .flatMap(({ start }) => start?.toMillis() ?? []);
   return new Set(samples.flatMap((timestamp) => zones.map((zone) => zone.offset(timestamp))));

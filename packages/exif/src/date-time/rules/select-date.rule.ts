@@ -1,12 +1,12 @@
 import { Duration } from 'luxon';
 import { Constants } from '../../constants.js';
 import { withInferredZone } from '../../parse/date-time.js';
+import { DateFallback, RuleId, RuleSubject, TagSource, TraceReason } from '../../enum.js';
 import { findVideoLocalCapture } from '../clocks.js';
 import { isLocalClockVideo } from '../prepared-tags.js';
-import { DateFallback, RuleId, RuleSubject, TagSource, TraceReason } from '../../types.js';
 import { combineSteps, defineRule, defineSelectedDateRule } from '../rule.js';
 
-export const selectFirstValidTag = defineRule(RuleId.DateFirstValidTag, ({ media, sidecar }, rule) => {
+export const selectFirstValidTag = defineRule(RuleId.DateFirstValidTag, ({ media }, rule) => {
   const { candidates } = media;
   if (candidates.length === 0) {
     return rule.notApplicable({ subject: RuleSubject.Tags, reason: TraceReason.NoDateTag });
@@ -28,27 +28,28 @@ export const selectFirstValidTag = defineRule(RuleId.DateFirstValidTag, ({ media
         return rule.rejected({ ...event, reason: candidate.rejection });
       }
 
-      const source = candidate.source === TagSource.Sidecar && sidecar ? sidecar : media;
-      return rule.selected(event, { selected: { tag: candidate.tag, source, value: candidate.parsed } });
+      return rule.selected(event, {
+        selected: { tag: candidate.tag, source: candidate.source, value: candidate.parsed },
+      });
     }),
   );
 });
 
-export const treatVideoAsUtc = defineSelectedDateRule(RuleId.DateVideoAsUtc, ({ selected }, rule) => {
+export const treatVideoAsUtc = defineSelectedDateRule(RuleId.DateVideoAsUtc, ({ selected }, rule, source) => {
   const subject = selected.tag;
   if (selected.value.zone !== undefined) {
     return rule.notApplicable({ subject, reason: TraceReason.ValueHasZone });
   }
 
-  if (!selected.source.isVideo) {
+  if (!source.isVideo) {
     return rule.notApplicable({ subject, reason: TraceReason.NotVideo });
   }
 
-  if (isLocalClockVideo(selected.source.tags)) {
+  if (isLocalClockVideo(source.tags)) {
     return rule.notApplicable({ subject, reason: TraceReason.LocalClockVideo });
   }
 
-  const capture = findVideoLocalCapture(selected.source.tags);
+  const capture = findVideoLocalCapture(source.tags);
   if (capture?.tag === subject && capture.zone) {
     return rule.notApplicable({ subject, reason: TraceReason.CaptureTimeIsLocal, detail: { zone: capture.zone.name } });
   }
@@ -59,50 +60,51 @@ export const treatVideoAsUtc = defineSelectedDateRule(RuleId.DateVideoAsUtc, ({ 
   );
 });
 
-export const androidVideoStart = defineSelectedDateRule(RuleId.DateAndroidVideoStart, ({ selected }, rule) => {
-  const subject = selected.tag;
-  const { isVideo, tags } = selected.source;
-  if (!isVideo) {
-    return rule.notApplicable({ subject, reason: TraceReason.NotVideo });
-  }
+export const androidVideoStart = defineSelectedDateRule(
+  RuleId.DateAndroidVideoStart,
+  ({ selected }, rule, { isVideo, tags }) => {
+    const subject = selected.tag;
+    if (!isVideo) {
+      return rule.notApplicable({ subject, reason: TraceReason.NotVideo });
+    }
 
-  if (
-    Constants.Tags.VideoContainerDate.every((tag) => tag !== subject) ||
-    Constants.Tags.AndroidVideo.every((tag) => tags[tag] === undefined)
-  ) {
-    return rule.notApplicable({ subject, reason: TraceReason.NotAndroidVideo });
-  }
+    if (
+      Constants.Tags.VideoContainerDate.every((tag) => tag !== subject) ||
+      Constants.Tags.AndroidVideo.every((tag) => tags[tag] === undefined)
+    ) {
+      return rule.notApplicable({ subject, reason: TraceReason.NotAndroidVideo });
+    }
 
-  const { Duration: duration, AndroidCaptureFPS: captureRate, VideoFrameRate: frameRate } = tags;
-  if (!duration) {
-    return rule.notApplicable({ subject, reason: TraceReason.NoDuration });
-  }
+    const { Duration: duration, AndroidCaptureFPS: captureRate, VideoFrameRate: frameRate } = tags;
+    if (!duration) {
+      return rule.notApplicable({ subject, reason: TraceReason.NoDuration });
+    }
 
-  if (captureRate && frameRate && captureRate > frameRate * Constants.Video.SlowMotionMinRateRatio) {
-    return rule.notApplicable({ subject, reason: TraceReason.SlowMotion, detail: { captureRate, frameRate } });
-  }
+    if (captureRate && frameRate && captureRate > frameRate * Constants.Video.SlowMotionMinRateRatio) {
+      return rule.notApplicable({ subject, reason: TraceReason.SlowMotion, detail: { captureRate, frameRate } });
+    }
 
-  const dateTime = selected.value.dateTime.minus({
-    milliseconds: Math.round(Duration.fromObject({ seconds: duration }).as('milliseconds')),
-  });
-  return rule.selected(
-    {
-      subject,
-      value: selected.value.rawValue,
-      detail: { durationSeconds: duration },
-      result: dateTime.toISO() ?? undefined,
-    },
-    { selected: { ...selected, value: { ...selected.value, dateTime } } },
-  );
-});
+    const dateTime = selected.value.dateTime.minus({
+      milliseconds: Math.round(Duration.fromObject({ seconds: duration }).as('milliseconds')),
+    });
+    return rule.selected(
+      {
+        subject,
+        value: selected.value.rawValue,
+        detail: { durationSeconds: duration },
+        result: dateTime.toISO() ?? undefined,
+      },
+      { selected: { ...selected, value: { ...selected.value, dateTime } } },
+    );
+  },
+);
 
-export const backfillZone = defineSelectedDateRule(RuleId.DateBackfillZone, ({ selected }, rule) => {
+export const backfillZone = defineSelectedDateRule(RuleId.DateBackfillZone, ({ selected }, rule, { inferredZone }) => {
   const subject = selected.tag;
   if (selected.value.zone !== undefined) {
     return rule.notApplicable({ subject, reason: TraceReason.ValueHasZone });
   }
 
-  const { inferredZone } = selected.source;
   if (!inferredZone) {
     return rule.notApplicable({ subject, reason: TraceReason.NoZoneInferred });
   }
@@ -127,6 +129,6 @@ export const filenameDate = defineRule(RuleId.DateFilename, ({ selected, media, 
   const value = zone ? withInferredZone(found.value, zone) : found.value;
   return rule.selected(
     { ...event, reason: TraceReason.FilenamePattern, detail: { pattern: found.pattern, clock: found.clock } },
-    { selected: { tag: DateFallback.FileName, source: media, value } },
+    { selected: { tag: DateFallback.FileName, source: TagSource.Media, value } },
   );
 });

@@ -1,4 +1,4 @@
-import type { ContainerDirectoryItem, MotionPhotoTags } from '../types.js';
+import type { ContainerDirectoryItem, MotionPhotoTags } from './types.js';
 
 export const isMotionPhoto = (tags: MotionPhotoTags) => !!(tags.MotionPhoto || tags.MicroVideo);
 

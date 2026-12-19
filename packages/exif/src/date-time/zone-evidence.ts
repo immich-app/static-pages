@@ -1,16 +1,11 @@
 import type { DateTime, Zone } from 'luxon';
 import { Constants } from '../constants.js';
 import { extractZone, isUtcZone, parseZone, shiftOffsetZone } from '../parse/zone.js';
-import {
-  GpsStatus,
-  RuleId,
-  ZoneEvidence,
-  type ChosenZone,
-  type CoordinateTimeZoneLookup,
-  type DateTimeState,
-  type PreparedTags,
-} from '../types.js';
+import { GpsStatus, RuleId, ZoneEvidence } from '../enum.js';
+import type { CoordinateTimeZoneLookup } from '../types.js';
 import { findUtcDelta, findVideoLocalCapture } from './clocks.js';
+import type { PreparedTags } from './prepared-tags.js';
+import type { ChosenZone, DateTimeState } from './state.js';
 
 export const compareZoneEvidence = (state: DateTimeState, chosen: ChosenZone, instant: DateTime) => {
   const own = getOwnEvidence(chosen);

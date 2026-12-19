@@ -1,6 +1,7 @@
 import { Constants } from '../../constants.js';
 import { extractZone, parseZone } from '../../parse/zone.js';
-import { GpsStatus, RuleId, TagSource, TraceReason } from '../../types.js';
+import { GpsStatus, RuleId, TagSource, TraceReason } from '../../enum.js';
+import { findFirst } from '../../find-first.js';
 import { findVideoLocalCapture } from '../clocks.js';
 import { isLocalClockVideo } from '../prepared-tags.js';
 import {
@@ -11,7 +12,6 @@ import {
   lookUpCoordinates,
 } from '../zone-evidence.js';
 import { defineZoneRule } from '../zone-rule.js';
-import { findFirst } from './find-first.rule.js';
 
 export const immichSidecarZone = defineZoneRule(
   RuleId.ZoneImmichSidecar,

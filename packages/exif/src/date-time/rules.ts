@@ -1,4 +1,4 @@
-import type { DateTimeRule } from '../types.js';
+import type { DateTimeRule } from './state.js';
 import { assessDateConfidence, assessTimeZoneConfidence } from './rules/assess-confidence.rule.js';
 import { maskMediaTagsWithSidecarValues, replaceMediaDatesWithSidecarDate } from './rules/apply-sidecar.rule.js';
 import { overrideZoneWithSidecarZone, useExplicitUtcSuffix, useInferredZone } from './rules/choose-zone.rule.js';

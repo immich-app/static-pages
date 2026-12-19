@@ -1,14 +1,6 @@
-import {
-  RuleOutcome,
-  RuleSubject,
-  TraceReason,
-  type DateTimeRule,
-  type DateTimeState,
-  type RuleEvent,
-  type RuleId,
-  type RuleStep,
-  type SelectedDate,
-} from '../types.js';
+import { RuleOutcome, RuleSubject, TagSource, TraceReason, type RuleId } from '../enum.js';
+import type { RuleEvent } from '../types.js';
+import type { DateTimeRule, DateTimeState, RuleStep, SelectedDate, SourceState } from './state.js';
 
 type EventFields = Omit<RuleEvent, 'rule' | 'outcome'>;
 
@@ -39,7 +31,7 @@ export const defineRule = (id: RuleId, apply: (state: DateTimeState, rule: RuleC
 
 export const defineSelectedDateRule = (
   id: RuleId,
-  apply: (state: DateTimeState & { selected: SelectedDate }, rule: RuleContext) => RuleStep,
+  apply: (state: DateTimeState & { selected: SelectedDate }, rule: RuleContext, source: SourceState) => RuleStep,
 ) =>
   defineRule(id, (state, rule) => {
     const { selected } = state;
@@ -47,8 +39,11 @@ export const defineSelectedDateRule = (
       return rule.notApplicable({ subject: RuleSubject.Date, reason: TraceReason.NoDateSelected });
     }
 
-    return apply({ ...state, selected }, rule);
+    return apply({ ...state, selected }, rule, getSelectedSource(state, selected));
   });
+
+export const getSelectedSource = ({ media, sidecar }: DateTimeState, { source }: SelectedDate) =>
+  source === TagSource.Sidecar && sidecar ? sidecar : media;
 
 export const combineSteps = (steps: RuleStep[]): RuleStep => ({
   events: steps.flatMap(({ events }) => events),

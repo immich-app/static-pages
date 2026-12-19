@@ -10,18 +10,21 @@ import {
   toText,
   unwrapInvalidUtf8,
 } from '../parse/tag-values.js';
-import type { PreparedTags, RawTags, TagValue } from '../types.js';
+import type { RawTags } from '../types.js';
+
+export interface TagValue {
+  value: unknown;
+  text?: string;
+  zone?: string | number;
+}
+
+export type PreparedTags = z.infer<typeof preparedTagsSchema>;
 
 export const prepareTags = (tags: RawTags): PreparedTags => preparedTagsSchema.parse(tags);
 
 export const isLocalClockVideo = ({ HandlerVendorID, CompressorID }: PreparedTags) =>
   HandlerVendorID === Constants.Video.LocalClock.HandlerVendorID &&
   CompressorID === Constants.Video.LocalClock.CompressorID;
-
-export const isDateTimeEvidenceTag = (tag: string) => Object.hasOwn(preparedTagsSchema.shape, tag);
-
-export const pickDateTimeEvidence = (tags: RawTags): RawTags =>
-  Object.fromEntries(Object.entries(tags).filter(([tag]) => isDateTimeEvidenceTag(tag)));
 
 const toTagValue = (value: unknown): TagValue => ({
   value,
@@ -52,15 +55,7 @@ const tagValueSchemas = <Tag extends string>(tags: readonly Tag[]) =>
   >;
 
 export const preparedTagsSchema = z.object({
-  ...tagValueSchemas([
-    ...Constants.Tags.DateTime,
-    ...Constants.Tags.CapturedAt,
-    ...Constants.Tags.TimeZoneOffset,
-    ...Constants.Tags.UtcTimestamp,
-    Constants.Tags.ImmichSidecarTimeZone,
-    Constants.Tags.GeolocationTimeZone,
-    Constants.Tags.TimeStamp,
-  ]),
+  ...tagValueSchemas(Constants.Tags.DateOrZoneValue),
   AndroidCaptureFPS: tagSchema(toFloat),
   AndroidMake: tagSchema(toText),
   AndroidModel: tagSchema(toText),

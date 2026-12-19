@@ -1,14 +1,8 @@
 import type { Zone } from 'luxon';
-import {
-  RuleId,
-  RuleSubject,
-  TagSource,
-  TraceReason,
-  type DateTimeState,
-  type RuleEvent,
-  type SourceState,
-} from '../types.js';
+import { RuleId, RuleSubject, TagSource, TraceReason } from '../enum.js';
+import type { RuleEvent } from '../types.js';
 import { combineSteps, defineRule } from './rule.js';
+import type { DateTimeState, SourceState } from './state.js';
 
 type ZoneFinding = Pick<RuleEvent, 'subject' | 'value' | 'reason' | 'detail'> & { zone?: Zone };
 

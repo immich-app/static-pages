@@ -2,10 +2,12 @@ import { Duration, type Zone } from 'luxon';
 import { Constants } from '../constants.js';
 import { parseStrictExifDateTime } from '../parse/date-time.js';
 import { getMaxOffsetMinutes, isUtcZone, toOffsetZone } from '../parse/zone.js';
-import { TraceReason, type PreparedTags, type TraceDetail } from '../types.js';
-import { findFirst } from './rules/find-first.rule.js';
+import { TraceReason } from '../enum.js';
+import { findFirst } from '../find-first.js';
+import type { TraceDetail } from '../types.js';
+import type { PreparedTags } from './prepared-tags.js';
 
-export interface UtcDelta {
+interface UtcDelta {
   subject: string;
   utcSeconds?: number;
   zone?: Zone;

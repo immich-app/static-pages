@@ -1,8 +1,16 @@
 import { DateTime, FixedOffsetZone, type Zone } from 'luxon';
 import { Constants } from '../constants.js';
-import { TimePrecision, type ExifDateTime } from '../types.js';
+import type { TimePrecision } from '../enum.js';
 import { isBlank } from './tag-values.js';
 import { extractZone } from './zone.js';
+
+export interface ExifDateTime {
+  dateTime: DateTime;
+  zone?: Zone;
+  isZoneInferred: boolean;
+  rawValue: string;
+  precision: TimePrecision;
+}
 
 export const parseExifDateTime = (value: string | undefined) => parseWithFormats(value, Constants.Formats.DateTime);
 

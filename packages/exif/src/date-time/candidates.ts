@@ -1,15 +1,10 @@
 import { Constants } from '../constants.js';
 import { parseExifDateTime } from '../parse/date-time.js';
 import { isNilOrPlaceholder } from '../parse/tag-values.js';
-import {
-  GpsStatus,
-  TagSource,
-  TraceReason,
-  type DateCandidate,
-  type GpsLocation,
-  type PreparedTags,
-  type TagValue,
-} from '../types.js';
+import { GpsStatus, TagSource, TraceReason } from '../enum.js';
+import type { GpsLocation } from '../parse/gps.js';
+import type { PreparedTags, TagValue } from './prepared-tags.js';
+import type { DateCandidate } from './state.js';
 
 export const collectDateCandidates = (tags: PreparedTags, gps: GpsLocation, source: TagSource): DateCandidate[] =>
   Constants.Tags.DateTime.flatMap((tag) => {

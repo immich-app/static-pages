@@ -1,5 +1,5 @@
 import { Constants } from '../../constants.js';
-import { RuleId, RuleSubject, TraceReason } from '../../types.js';
+import { RuleId, RuleSubject, TraceReason } from '../../enum.js';
 import { defineRule, defineSelectedDateRule } from '../rule.js';
 
 export const useInferredZone = defineRule(RuleId.ZoneUseInferred, ({ media: { inferredZone } }, rule) => {

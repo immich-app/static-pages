@@ -1,6 +1,7 @@
 import { Constants } from '../../constants.js';
-import { RuleId, RuleSubject, TraceReason, type DateCandidate, type SourceState } from '../../types.js';
+import { RuleId, RuleSubject, TraceReason } from '../../enum.js';
 import { combineSteps, defineRule } from '../rule.js';
+import type { DateCandidate, SourceState } from '../state.js';
 
 export const replaceMediaDatesWithSidecarDate = defineRule(
   RuleId.SidecarDateReplacesMedia,

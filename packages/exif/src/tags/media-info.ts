@@ -1,5 +1,5 @@
 import { Duration } from 'luxon';
-import type { BitDepthTags, DurationTags, LensTags } from '../types.js';
+import type { BitDepthTags, DurationTags, LensTags } from './types.js';
 
 export const getLensModel = (exifTags: LensTags): string | null => {
   const lensModel = String(
