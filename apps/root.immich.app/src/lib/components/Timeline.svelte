@@ -1,7 +1,8 @@
 <script lang="ts">
   import { browser } from '$app/env';
   import type { TimelineItem } from '#lib';
-  import { Checkbox, Icon, Link, Logo, Text } from '@immich/ui';
+  import { Icon, Link, Logo, Text } from '@immich/ui';
+  import { mdiCheck } from '@mdi/js';
 
   type Props = {
     items: TimelineItem[];
@@ -24,7 +25,17 @@
       </div>
 
       <div class="flex items-center">
-        <Checkbox checked={done} readonly shape="round" class="bg-subtle" />
+        <div
+          role="img"
+          aria-label={done ? 'Done' : 'Planned'}
+          class="box-content size-5 overflow-hidden rounded-full border-2 border-primary {done
+            ? 'bg-primary text-light'
+            : 'bg-subtle'}"
+        >
+          {#if done}
+            <Icon icon={mdiCheck} size="100%" />
+          {/if}
+        </div>
       </div>
 
       <div
@@ -54,9 +65,7 @@
             <div class="hidden md:flex">
               <Text color="primary">
                 {#if item.link}
-                  <Link href={item.link.href}>
-                    [{item.link.text}]
-                  </Link>
+                  <Link href={item.link.href}>{item.link.text}</Link>
                 {/if}
               </Text>
             </div>
@@ -72,9 +81,7 @@
             </Text>
             <Text color="primary">
               {#if item.link}
-                <Link href={item.link.href}>
-                  [{item.link.text}]
-                </Link>
+                <Link href={item.link.href}>{item.link.text}</Link>
               {/if}
             </Text>
           </div>
