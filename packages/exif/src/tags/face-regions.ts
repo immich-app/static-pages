@@ -3,7 +3,7 @@ import type { FaceRegionTags, RegionInfo } from './types.js';
 import { isOrientationSidewards } from './orientation.js';
 
 export const hasTaggedFaces = <T extends FaceRegionTags>(tags: T): tags is T & { RegionInfo: RegionInfo } => {
-  return tags.RegionInfo !== undefined && tags.RegionInfo.AppliedToDimensions && tags.RegionInfo.RegionList.length > 0;
+  return !!tags.RegionInfo?.AppliedToDimensions && tags.RegionInfo.RegionList.length > 0;
 };
 
 export const orientRegionInfo = (regionInfo: RegionInfo, orientation: ExifOrientation | undefined): RegionInfo => {

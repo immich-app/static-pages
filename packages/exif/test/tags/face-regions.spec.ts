@@ -21,7 +21,7 @@ describe(hasTaggedFaces.name, () => {
           AppliedToDimensions: undefined as unknown as RegionInfo['AppliedToDimensions'],
         },
       },
-      expected: undefined,
+      expected: false,
     },
   ])('returns $expected for $name', ({ tags, expected }) => {
     expect(hasTaggedFaces(tags)).toBe(expected);
