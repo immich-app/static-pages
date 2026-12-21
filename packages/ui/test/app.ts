@@ -9,6 +9,7 @@ export const createApp = () => ({
   switch: (name: string) => page.getByRole('switch', { name, exact: true }),
   combobox,
   option,
+  spinner: () => page.getByTestId('loading-spinner'),
   selectOption: async (label: string, name: string) => {
     await combobox(label).click();
     await option(name).click();

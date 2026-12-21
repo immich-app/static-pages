@@ -87,6 +87,7 @@ export { default as PasswordInput } from '#lib/components/PasswordInput/Password
 export { default as PinInput } from '#lib/components/PinInput/PinInput.svelte';
 export { default as ProgressBar } from '#lib/components/ProgressBar/ProgressBar.svelte';
 export { default as ScreencastOverlay } from '#lib/components/ScreencastOverlay/ScreencastOverlay.svelte';
+export { default as RemoteCombobox } from '#lib/components/RemoteCombobox/RemoteCombobox.svelte';
 export { default as Scrollable } from '#lib/components/Scrollable/Scrollable.svelte';
 export { default as Select } from '#lib/components/Select/Select.svelte';
 export { default as SiteMetadata } from '#lib/components/SiteMetadata/SiteMetadata.svelte';

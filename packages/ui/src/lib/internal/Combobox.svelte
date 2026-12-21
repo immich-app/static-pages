@@ -10,6 +10,7 @@
   import { cleanClass } from '#lib/utilities/internal.js';
   import { mdiChevronDown } from '@mdi/js';
   import { Combobox } from 'bits-ui';
+  import type { Snippet } from 'svelte';
 
   type Props = ComboboxCommonProps & {
     options: ComboboxOption<T>[];
@@ -18,6 +19,8 @@
     onChange?: (value: T) => void;
     onSearch: (query: string) => void;
     onOpenChange?: (open: boolean) => void;
+    status?: 'loading' | 'error';
+    item?: Snippet<[ComboboxOption<T>]>;
   };
 
   let {
@@ -27,6 +30,8 @@
     onChange,
     onSearch,
     onOpenChange,
+    status,
+    item,
     placeholder,
     size: initialSize,
     shape = 'semi-round',
@@ -123,6 +128,15 @@
         <Icon icon={mdiChevronDown} aria-hidden />
       </Combobox.Trigger>
     </div>
-    <OptionList {options} {size} {shape} anchor={containerRef} emptyText={t('search_no_results', translations)} />
+    <OptionList
+      {options}
+      {size}
+      {shape}
+      {item}
+      anchor={containerRef}
+      loading={status === 'loading'}
+      failed={status === 'error'}
+      emptyText={t(status === 'error' ? 'search_failed' : 'search_no_results', translations)}
+    />
   </Combobox.Root>
 </div>

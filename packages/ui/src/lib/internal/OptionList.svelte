@@ -1,5 +1,6 @@
 <script lang="ts" generics="T extends string">
   import Icon from '#lib/components/Icon/Icon.svelte';
+  import LoadingSpinner from '#lib/components/LoadingSpinner/LoadingSpinner.svelte';
   import Text from '#lib/components/Text/Text.svelte';
   import { zIndex } from '#lib/constants.js';
   import { styleVariants } from '#lib/styles.js';
@@ -7,17 +8,23 @@
   import { cleanClass } from '#lib/utilities/internal.js';
   import { mdiArrowDown, mdiArrowUp, mdiCheck } from '@mdi/js';
   import { Select } from 'bits-ui';
+  import type { Snippet } from 'svelte';
   import { tv } from 'tailwind-variants';
 
+  type Option = { value: T; label: string; disabled?: boolean };
+
   type Props = {
-    options: { value: T; label: string; disabled?: boolean }[];
+    options: Option[];
     size: Size;
     shape: Shape;
     anchor?: HTMLElement | null;
     emptyText?: string;
+    loading?: boolean;
+    failed?: boolean;
+    item?: Snippet<[Option]>;
   };
 
-  const { options, size, shape, anchor, emptyText }: Props = $props();
+  const { options, size, shape, anchor, emptyText, loading = false, failed = false, item }: Props = $props();
 
   const roundedSize = $derived(shape === 'semi-round' ? size : undefined);
 
@@ -60,18 +67,27 @@
       <Icon icon={mdiArrowUp} />
     </Select.ScrollUpButton>
     <Select.Viewport>
-      {#each options as { value, label, disabled = false }, i (`${i}:${value}`)}
+      {#each options as option, i (`${i}:${option.value}`)}
+        {@const { value, label, disabled = false } = option}
         <Select.Item class={itemStyles({ size, disabled })} {value} {label} {disabled}>
           {#snippet children({ selected })}
-            <span class="truncate">{label}</span>
+            {#if item}
+              {@render item(option)}
+            {:else}
+              <span class="truncate">{label}</span>
+            {/if}
             {#if selected}
               <Icon icon={mdiCheck} class="ms-auto shrink-0" />
             {/if}
           {/snippet}
         </Select.Item>
       {:else}
-        {#if emptyText}
-          <Text color="muted" size="small" class="px-5">{emptyText}</Text>
+        {#if loading}
+          <div class="flex justify-center py-1">
+            <LoadingSpinner size="small" />
+          </div>
+        {:else if emptyText}
+          <Text color={failed ? 'danger' : 'muted'} size="small" class="px-5">{emptyText}</Text>
         {/if}
       {/each}
     </Select.Viewport>
