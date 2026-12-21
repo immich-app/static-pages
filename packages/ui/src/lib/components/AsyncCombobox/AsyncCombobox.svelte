@@ -60,7 +60,8 @@
   };
 
   const load = async (query: string) => {
-    const { signal } = (controller = new AbortController());
+    controller = new AbortController();
+    const { signal } = controller;
 
     try {
       const results = await search(query, { signal });

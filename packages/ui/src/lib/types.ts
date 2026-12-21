@@ -355,7 +355,7 @@ export type ComboboxProps<T extends string> = ComboboxCommonProps & {
 };
 
 export type AsyncComboboxProps<T> = ComboboxCommonProps & {
-  search: (query: string, options: { signal: AbortSignal }) => Promise<T[]>;
+  search: (query: string, options: { signal: AbortSignal }) => MaybePromise<T[]>;
   toOption: (item: T) => ComboboxOption;
   selected?: T;
   onChange?: (item: T | undefined) => void;
