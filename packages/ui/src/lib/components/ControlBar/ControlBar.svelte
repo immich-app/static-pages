@@ -40,19 +40,15 @@
     },
   });
 
-  const onEscape = () => {
-    if (closeOnEsc) {
-      onClose?.();
-    }
-  };
-
   const { getByKey } = setChildContext(ChildKey.ControlBar);
   const headerChild = $derived(getByKey(ChildKey.ControlBarHeader));
   const contentChild = $derived(getByKey(ChildKey.ControlBarContent));
   const overflowChild = $derived(getByKey(ChildKey.ControlBarOverflow));
 </script>
 
-<svelte:window {@attach shortcuts([{ shortcut: { key: 'Escape' }, onShortcut: onEscape }])} />
+<svelte:window
+  {@attach closeOnEsc && onClose && shortcuts([{ shortcut: { key: 'Escape' }, onShortcut: () => onClose() }])}
+/>
 
 <nav
   bind:this={ref}
