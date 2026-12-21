@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '#lib/components/Field/Field.svelte';
-  import RemoteCombobox from '#lib/components/RemoteCombobox/RemoteCombobox.svelte';
+  import AsyncCombobox from '#lib/components/AsyncCombobox/AsyncCombobox.svelte';
 
   type Person = { id: string; name: string };
 
@@ -15,6 +15,6 @@
 </script>
 
 <Field {label}>
-  <RemoteCombobox bind:selected {search} {delay} toOption={(person) => ({ label: person.name, value: person.id })} />
+  <AsyncCombobox bind:selected {search} {delay} toOption={(person) => ({ label: person.name, value: person.id })} />
 </Field>
 <output>Selected: {selected?.name ?? 'none'}</output>

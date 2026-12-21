@@ -1,4 +1,4 @@
-import RemoteComboboxField from '#test/components/RemoteComboboxField.svelte';
+import AsyncComboboxField from '#test/components/AsyncComboboxField.svelte';
 import { test } from '#test/fixtures.js';
 import { page } from 'vitest/browser';
 import { describe, expect, vi } from 'vitest';
@@ -30,10 +30,10 @@ const optionNames = () =>
     .elements()
     .map((element) => element.textContent?.trim());
 
-describe('RemoteCombobox', () => {
+describe('AsyncCombobox', () => {
   test('searches once for a burst of typing', async ({ app, render }) => {
     const search = vi.fn(searchByName);
-    await render(RemoteComboboxField, { label: 'Person', search, delay: 1500 });
+    await render(AsyncComboboxField, { label: 'Person', search, delay: 1500 });
 
     await app.typeInField('Person', 'a');
     await app.press('l');
@@ -43,7 +43,7 @@ describe('RemoteCombobox', () => {
   });
 
   test('loads results for an empty search when opened', async ({ app, render }) => {
-    await render(RemoteComboboxField, { label: 'Person', search: searchByName });
+    await render(AsyncComboboxField, { label: 'Person', search: searchByName });
 
     await app.combobox('Person').click();
 
@@ -52,7 +52,7 @@ describe('RemoteCombobox', () => {
 
   test('shows a spinner until the search answers', async ({ app, render }) => {
     const { requests, search } = newPendingSearch();
-    await render(RemoteComboboxField, { label: 'Person', search });
+    await render(AsyncComboboxField, { label: 'Person', search });
 
     await app.typeInField('Person', 'zz');
 
@@ -68,7 +68,7 @@ describe('RemoteCombobox', () => {
 
   test('ignores the answer of an older search', async ({ app, render }) => {
     const { requests, search } = newPendingSearch();
-    await render(RemoteComboboxField, { label: 'Person', search });
+    await render(AsyncComboboxField, { label: 'Person', search });
     await app.typeInField('Person', 'a');
     await expect.poll(() => requests.length).toBe(1);
     await app.press('l');
@@ -86,7 +86,7 @@ describe('RemoteCombobox', () => {
 
   test('shows a message when the search fails', async ({ app, render }) => {
     const search: Search = () => Promise.reject(new Error('offline'));
-    await render(RemoteComboboxField, { label: 'Person', search });
+    await render(AsyncComboboxField, { label: 'Person', search });
 
     await app.typeInField('Person', 'al');
 
@@ -94,7 +94,7 @@ describe('RemoteCombobox', () => {
   });
 
   test('binds the picked item', async ({ app, render }) => {
-    await render(RemoteComboboxField, { label: 'Person', search: searchByName });
+    await render(AsyncComboboxField, { label: 'Person', search: searchByName });
     await app.combobox('Person').click();
 
     await app.option('Bob').click();
@@ -104,7 +104,7 @@ describe('RemoteCombobox', () => {
   });
 
   test('keeps the selected label when a new search leaves it out', async ({ app, render }) => {
-    await render(RemoteComboboxField, { label: 'Person', search: searchByName, selected: alice });
+    await render(AsyncComboboxField, { label: 'Person', search: searchByName, selected: alice });
     await app.combobox('Person').click();
     await app.press('bo');
     await expect.poll(optionNames).toEqual(['Bob']);

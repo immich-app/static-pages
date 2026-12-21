@@ -354,7 +354,7 @@ export type ComboboxProps<T extends string> = ComboboxCommonProps & {
   filter?: (option: ComboboxOption<T>, query: string) => boolean;
 };
 
-export type RemoteComboboxProps<T> = ComboboxCommonProps & {
+export type AsyncComboboxProps<T> = ComboboxCommonProps & {
   search: (query: string, options: { signal: AbortSignal }) => Promise<T[]>;
   toOption: (item: T) => ComboboxOption;
   selected?: T;

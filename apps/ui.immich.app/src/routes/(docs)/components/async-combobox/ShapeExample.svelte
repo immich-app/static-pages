@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Field, RemoteCombobox, Stack, type Shape } from '@immich/ui';
+  import { Field, AsyncCombobox, Stack, type Shape } from '@immich/ui';
   import { searchPeople } from './people.js';
 
   const shapes: { label: string; shape: Shape }[] = [
@@ -12,7 +12,7 @@
 <Stack class="max-w-80">
   {#each shapes as { label, shape } (shape)}
     <Field {label}>
-      <RemoteCombobox
+      <AsyncCombobox
         search={searchPeople}
         toOption={(person) => ({ label: person.name, value: person.id })}
         {shape}

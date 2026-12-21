@@ -1,6 +1,6 @@
 <script lang="ts">
   import ComponentSizes from '#lib/components/ComponentSizes.svelte';
-  import { Field, RemoteCombobox, Stack } from '@immich/ui';
+  import { Field, AsyncCombobox, Stack } from '@immich/ui';
   import { searchPeople } from './people.js';
 </script>
 
@@ -8,7 +8,7 @@
   <ComponentSizes>
     {#snippet child({ size, label })}
       <Field {label} {size}>
-        <RemoteCombobox
+        <AsyncCombobox
           search={searchPeople}
           toOption={(person) => ({ label: person.name, value: person.id })}
           placeholder={label}

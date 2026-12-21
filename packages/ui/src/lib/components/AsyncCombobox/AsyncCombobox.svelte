@@ -1,6 +1,6 @@
 <script lang="ts" generics="T">
   import InternalCombobox from '#lib/internal/Combobox.svelte';
-  import type { ComboboxOption, RemoteComboboxProps } from '#lib/types.js';
+  import type { ComboboxOption, AsyncComboboxProps } from '#lib/types.js';
   import { onDestroy } from 'svelte';
 
   let {
@@ -11,7 +11,7 @@
     delay = 250,
     item,
     ...restProps
-  }: RemoteComboboxProps<T> = $props();
+  }: AsyncComboboxProps<T> = $props();
 
   let items = $state.raw<T[]>([]);
   let status = $state<'loading' | 'error'>();

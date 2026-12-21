@@ -16,13 +16,13 @@
   import sizeExample from './SizeExample.svelte?raw';
 </script>
 
-<ComponentPage name="RemoteCombobox" description="A combobox that loads its options from a search function">
+<ComponentPage name="AsyncCombobox" description="A combobox that loads its options from a search function">
   <div class="flex flex-col gap-2">
     <ComponentFieldCard />
     <Markdown.Alert variant="tip">
       <Text>
-        Use <ComponentLink name="RemoteCombobox" /> instead of <ComponentLink name="Combobox" /> when the options are too
-        many to load at once. It waits for typing to stop, cancels the previous search and shows only the latest answer.
+        Use <ComponentLink name="AsyncCombobox" /> instead of <ComponentLink name="Combobox" /> when the options are too many
+        to load at once. It waits for typing to stop, cancels the previous search and shows only the latest answer.
       </Text>
     </Markdown.Alert>
   </div>

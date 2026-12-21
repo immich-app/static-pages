@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Field, RemoteCombobox, Stack, Text } from '@immich/ui';
+  import { Field, AsyncCombobox, Stack, Text } from '@immich/ui';
   import { searchPeople, type Person } from './people.js';
 
   let person = $state<Person>();
@@ -7,7 +7,7 @@
 
 <Stack class="max-w-80" gap={8}>
   <Field label="Person" description="Shows the first five matches">
-    <RemoteCombobox
+    <AsyncCombobox
       search={searchPeople}
       toOption={(person) => ({ label: person.name, value: person.id })}
       bind:selected={person}
