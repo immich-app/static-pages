@@ -287,7 +287,7 @@ export type SearchInputProps = BaseInputProps<string> & {
   translations?: TranslationProps<'clear'>;
   loading?: boolean;
   debounce?: number;
-  onSearch?: (options: { force: boolean }) => void;
+  onSearch?: (value: string) => void;
   onReset?: () => void;
 };
 

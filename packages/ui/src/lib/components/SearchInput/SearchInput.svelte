@@ -25,26 +25,26 @@
 
   $effect(() => () => clearTimeout(timer));
 
-  const search = (force: boolean) => {
+  const search = () => {
     clearTimeout(timer);
-    onSearch?.({ force });
+    onSearch?.(value);
   };
 
   const handleInput: SearchInputProps['oninput'] = (event) => {
     oninput?.(event);
     if (!debounce) {
-      search(false);
+      search();
       return;
     }
 
     clearTimeout(timer);
-    timer = setTimeout(() => search(false), debounce);
+    timer = setTimeout(search, debounce);
   };
 
   const handleKeydown: SearchInputProps['onkeydown'] = (event) => {
     onkeydown?.(event);
     if (event.key === 'Enter') {
-      search(true);
+      search();
     }
   };
 

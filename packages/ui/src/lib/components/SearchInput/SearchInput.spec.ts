@@ -34,7 +34,7 @@ describe('SearchInput', () => {
     await expect.element(app.button('Clear')).not.toBeInTheDocument();
   });
 
-  test('searches with force on Enter', async ({ app, render }) => {
+  test('searches with the value on Enter', async ({ app, render }) => {
     const onSearch = vi.fn();
     await render(SearchField, { onSearch });
     await app.typeInField('Search albums', 'beach');
@@ -42,17 +42,26 @@ describe('SearchInput', () => {
 
     await app.pressKey('{Enter}');
 
-    expect(onSearch).toHaveBeenCalledExactlyOnceWith({ force: true });
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith('beach');
   });
 
-  test('searches without force on every input', async ({ app, render }) => {
+  test('searches with the value on every input', async ({ app, render }) => {
     const onSearch = vi.fn();
     await render(SearchField, { onSearch });
 
     await app.typeInField('Search albums', 'ab');
 
     expect(onSearch).toHaveBeenCalledTimes(2);
-    expect(onSearch).toHaveBeenLastCalledWith({ force: false });
+    expect(onSearch).toHaveBeenLastCalledWith('ab');
+  });
+
+  test('searches with the value without bind:value', async ({ app, render }) => {
+    const onSearch = vi.fn();
+    await render(SearchInput, { 'aria-label': 'Search', onSearch });
+
+    await app.typeInField('Search', 'ab');
+
+    expect(onSearch).toHaveBeenLastCalledWith('ab');
   });
 
   test('searches once after typing stops for the debounce time', async ({ app, render }) => {
@@ -65,7 +74,7 @@ describe('SearchInput', () => {
     expect(onSearch).not.toHaveBeenCalled();
     vi.advanceTimersByTime(1);
 
-    expect(onSearch).toHaveBeenCalledExactlyOnceWith({ force: false });
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith('beach');
   });
 
   test('cancels a pending debounced search on Enter', async ({ app, render }) => {
@@ -77,7 +86,7 @@ describe('SearchInput', () => {
     await app.pressKey('{Enter}');
     vi.advanceTimersByTime(300);
 
-    expect(onSearch).toHaveBeenCalledExactlyOnceWith({ force: true });
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith('beach');
   });
 
   test('shows a loading spinner while loading', async ({ render }) => {

@@ -1,14 +1,12 @@
 <script lang="ts">
   import { Field, SearchInput, Stack, Text } from '@immich/ui';
 
-  let value = $state('');
-  let submitted = $state('');
+  let query = $state('');
 </script>
 
 <Stack gap={4}>
   <Field label="Search albums">
-    <SearchInput bind:value placeholder="Album name" onSearch={({ force }) => force && (submitted = value)} />
+    <SearchInput placeholder="Album name" onSearch={(value) => (query = value)} onReset={() => (query = '')} />
   </Field>
-  <Text>Value: {value}</Text>
-  <Text>Submitted on Enter: {submitted}</Text>
+  <Text>Searched: {query}</Text>
 </Stack>
