@@ -60,7 +60,9 @@
   <Input bind:ref bind:value {size} oninput={handleInput} onkeydown={handleKeydown} {...props}>
     {#snippet leadingIcon()}
       {#if loading}
-        <LoadingSpinner {size} />
+        <div class="w-[60%]">
+          <LoadingSpinner class="h-auto w-full" />
+        </div>
       {:else}
         <Icon size="60%" icon={mdiMagnify} />
       {/if}

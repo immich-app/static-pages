@@ -85,4 +85,10 @@ describe('SearchInput', () => {
 
     await expect.element(page.getByRole('status')).toBeInTheDocument();
   });
+
+  test('sizes the loading spinner like the search icon', async ({ render }) => {
+    await render(SearchField, { loading: true, fieldSize: 'large' });
+
+    await expect.poll(() => page.getByRole('status').element().getBoundingClientRect().width).toBeCloseTo(28.8);
+  });
 });
