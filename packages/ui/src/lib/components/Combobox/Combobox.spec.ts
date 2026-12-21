@@ -34,6 +34,15 @@ describe('Combobox', () => {
     await expect.poll(optionNames).toEqual(['Vue']);
   });
 
+  test('shows a message when no option matches', async ({ app, render }) => {
+    await render(ComboboxField, { label: 'Framework', options });
+
+    await app.typeInField('Framework', 'zz');
+
+    await expect.element(app.text('No results')).toBeVisible();
+    await expect.poll(optionNames).toEqual([]);
+  });
+
   test('selects the highlighted option with the keyboard', async ({ app, render }) => {
     await render(ComboboxField, { label: 'Framework', options });
     await app.typeInField('Framework', 'a');

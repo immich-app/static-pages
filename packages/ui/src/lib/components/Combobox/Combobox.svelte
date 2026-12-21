@@ -153,6 +153,8 @@
               {/if}
             {/snippet}
           </Combobox.Item>
+        {:else}
+          <Text color="muted" size="small" class="px-5">{t('search_no_results', translations)}</Text>
         {/each}
       </Combobox.Content>
     </Combobox.Portal>

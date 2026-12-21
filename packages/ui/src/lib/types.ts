@@ -348,7 +348,7 @@ export type ComboboxProps<T extends string> = {
   size?: Size;
   shape?: Shape;
   class?: string;
-  translations?: TranslationProps<'show_options'>;
+  translations?: TranslationProps<'show_options' | 'search_no_results'>;
 };
 
 export type ToastWithId = ToastItem & { id: string };
