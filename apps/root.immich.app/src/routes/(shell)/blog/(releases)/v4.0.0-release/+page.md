@@ -177,6 +177,7 @@ As many of you probably already heard at this point, PostgreSQL 14 has reached i
 - feat(server)!: remove albums and facets from search response by @timonrieger in <https://github.com/immich-app/immich/pull/33936>
 - feat(server): return a documented view of validation errors by @timonrieger in <https://github.com/immich-app/immich/pull/34036>
 - chore: mount cache dir by @danieldietzler in <https://github.com/immich-app/immich/pull/34194>
+- chore(server)!: raise vchord minimum by @mertalev in <https://github.com/immich-app/immich/pull/34271>
 
 ### 🔒 Security
 
