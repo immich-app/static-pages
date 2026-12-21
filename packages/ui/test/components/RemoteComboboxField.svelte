@@ -8,12 +8,13 @@
     label: string;
     search: (query: string, options: { signal: AbortSignal }) => Promise<Person[]>;
     selected?: Person;
+    delay?: number;
   };
 
-  let { label, search, selected = $bindable() }: Props = $props();
+  let { label, search, selected = $bindable(), delay }: Props = $props();
 </script>
 
 <Field {label}>
-  <RemoteCombobox bind:selected {search} toOption={(person) => ({ label: person.name, value: person.id })} />
+  <RemoteCombobox bind:selected {search} {delay} toOption={(person) => ({ label: person.name, value: person.id })} />
 </Field>
 <output>Selected: {selected?.name ?? 'none'}</output>

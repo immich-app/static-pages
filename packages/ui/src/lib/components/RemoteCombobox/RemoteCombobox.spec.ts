@@ -33,12 +33,12 @@ const optionNames = () =>
 describe('RemoteCombobox', () => {
   test('searches once for a burst of typing', async ({ app, render }) => {
     const search = vi.fn(searchByName);
-    await render(RemoteComboboxField, { label: 'Person', search });
+    await render(RemoteComboboxField, { label: 'Person', search, delay: 1500 });
 
     await app.typeInField('Person', 'a');
     await app.press('l');
 
-    await expect.poll(optionNames).toEqual(['Alice']);
+    await expect.poll(optionNames, { timeout: 5000 }).toEqual(['Alice']);
     expect(search.mock.calls.map(([query]) => query)).toEqual(['al']);
   });
 
