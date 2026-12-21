@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.96.2](https://github.com/immich-app/static-pages/compare/ui-v0.96.1...ui-v0.96.2) (2026-12-17)
+
+
+### Performance Improvements
+
+* **ui:** load markdown highlight languages on demand ([#1080](https://github.com/immich-app/static-pages/issues/1080)) ([0e4d051](https://github.com/immich-app/static-pages/commit/0e4d051e599a11821cdee58fa19b38bcf9ed3439))
+
 ## [0.96.1](https://github.com/immich-app/static-pages/compare/ui-v0.96.0...ui-v0.96.1) (2026-12-15)
 
 

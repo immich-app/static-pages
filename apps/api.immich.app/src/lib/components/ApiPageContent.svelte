@@ -1,6 +1,6 @@
 <script lang="ts">
   import ApiNextSteps from '#lib/components/ApiNextSteps.svelte';
-  import { Heading, Stack, Text } from '@immich/ui';
+  import { Heading, SiteMetadata, Stack, Text } from '@immich/ui';
   import type { Snippet } from 'svelte';
 
   type Props = {
@@ -12,6 +12,8 @@
 
   const { title, description, nextSteps = [], children }: Props = $props();
 </script>
+
+<SiteMetadata page={{ title, description }} />
 
 <Stack gap={8}>
   <div class="flex place-items-end justify-between">

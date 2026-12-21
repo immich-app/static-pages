@@ -30,19 +30,19 @@ As always, this release also contains the latest [translations](https://hosted.w
 
 This release improves on the algorithm used to implement the `Shuffle` order for the slideshow feature on the web. You should now see a better distribution of photos (fewer repeats).
 
-![](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/3b76b1199b65aceb6b8a35a246667fd9.webp)
+![Web slideshow settings with the Shuffle direction option selected](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/3b76b1199b65aceb6b8a35a246667fd9.webp)
 
 ### Edit seconds and milliseconds (web)
 
 The change date modal on the web now supports the option to specify seconds and milliseconds.
 
-![](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/08c941ced114a6d95ad99c5b0c4ddaf6.webp)
+![Web edit date and time dialog with seconds and milliseconds](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/08c941ced114a6d95ad99c5b0c4ddaf6.webp)
 
 ### Upload to stack (web)
 
 For stacks, a new menu option has been added: `Add upload to stack`. This action will open a file picker, allowing you to upload directly to the stack.
 
-![](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/664eee99680677ff935772e319ce02ef.webp)
+![Web asset viewer menu with the Add upload to stack option highlighted](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/664eee99680677ff935772e319ce02ef.webp)
 
 ### Local album event notifications (web)
 
@@ -50,7 +50,7 @@ This release adds a new in-app notification type: `Shared Album Update`. When a 
 
 The foundation for in-app (web) notifications was introduced in #17701, and we're still working on expanding it to include more event types, with the hope of eventually incorporating it into the mobile app as a push notification.
 
-![](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/4c543143aaff9e9fce6b806f5aafa2e1.webp)
+![Web notifications panel with a shared album update](https://static.immich.cloud/blog/cf71f495-d6d9-4658-95cc-7623d2045ebf/4c543143aaff9e9fce6b806f5aafa2e1.webp)
 
 ### Notable fix: mobile search page scrolls back to the top
 

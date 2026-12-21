@@ -2,15 +2,16 @@
   import { goto } from '$app/navigation';
   import LinkableHeading from '$common/components/LinkableHeading.svelte';
   import ApiAdminRouteBadge from '#lib/components/ApiAdminRouteBadge.svelte';
+  import ApiAuthBadge from '#lib/components/ApiAuthBadge.svelte';
   import ApiHistory from '#lib/components/ApiHistory.svelte';
   import ApiParams from '#lib/components/ApiParams.svelte';
   import ApiPermission from '#lib/components/ApiPermission.svelte';
   import ApiPlayground from '#lib/components/ApiPlayground.svelte';
   import ApiPublicRouteBadge from '#lib/components/ApiPublicRouteBadge.svelte';
   import ApiSchema from '#lib/components/ApiSchema.svelte';
-  import ApiSharedLinkRouteBadge from '#lib/components/ApiSharedLinkRouteBadge.svelte';
   import ApiState from '#lib/components/ApiState.svelte';
-  import { getEndpointColor, getOpenApi, isRef } from '#lib/services/open-api.js';
+  import { getEndpointMetadata } from '#lib/services/metadata.js';
+  import { getAuthMethods, getEndpointColor, getOpenApi, isRef } from '#lib/services/open-api.js';
   import {
     Alert,
     Button,
@@ -18,6 +19,7 @@
     Heading,
     Icon,
     Link,
+    SiteMetadata,
     Stack,
     Text,
     type ActionItem,
@@ -37,8 +39,11 @@
   const { fromRef, getById } = getOpenApi();
 
   const replacementId = $derived(endpoint?.history?.find((item) => item.state === 'Deprecated')?.replacementId);
+  const authMethods = $derived(getAuthMethods(endpoint));
   const replacementEndpoint = $derived(replacementId ? getById(replacementId) : undefined);
 </script>
+
+<SiteMetadata page={getEndpointMetadata(endpoint)} />
 
 {#key endpoint.operationId}
   <CommandPaletteDefaultProvider
@@ -80,7 +85,7 @@
         </div>
       </div>
 
-      <div class="flex gap-1">
+      <div class="flex flex-wrap gap-x-1">
         {#if endpoint.state}
           <div class="my-1">
             <ApiState state={endpoint.state} />
@@ -93,9 +98,9 @@
           </div>
         {/if}
 
-        {#if endpoint.sharedLinkRoute}
+        {#if authMethods.length > 0}
           <div class="my-1">
-            <ApiSharedLinkRouteBadge />
+            <ApiAuthBadge methods={authMethods} />
           </div>
         {/if}
 

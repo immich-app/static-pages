@@ -136,6 +136,12 @@
         "sourceCodeUrl": "https://github.com/xchimx/ImmichScreensaver"
       },
       {
+        "title": "Immich Screen Saver for macOS",
+        "description": "Native macOS screen saver (macOS 26+) that shows photos from your Immich server, like Apple's Photos screen saver: Ken Burns motion, a different photo on each display taking turns, albums or favorites only, an optional info line with date, place and distance plus a mini map, and an offline cache for laptops. Works with Immich v3 and v4.",
+        "sourceCodeUrl": "https://github.com/mdoering/immich-screen-saver",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Imora",
         "description": "Unofficial native Immich client for iOS, written in Swift.",
         "websiteUrl": "https://imora.vexcited.com",
@@ -279,6 +285,12 @@
         "title": "Immich Custom Memories",
         "description": "Create customized Memories in Immich.",
         "sourceCodeUrl": "https://github.com/SinTan1729/immich-custom-memories"
+      },
+      {
+        "title": "immich-album-kml",
+        "description": "Export the GPS-tagged photos of an Immich album to KML 2.2 or KMZ, with timestamps, camera metadata, optional per-day folders and a chronological route track. Read-only album API with your own API key, or offline from exported album JSON.",
+        "sourceCodeUrl": "https://github.com/TaroSchenker/immich-album-kml",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
@@ -466,6 +478,12 @@
         "tags": ["Vibe-Coded"]
       },
       {
+        "title": "iCloud to Immich",
+        "description": "Guided web wizard that moves an iCloud Photos library into Immich. Every file is checksum-verified in Immich, Live Photos, edits, albums and favorites are kept, and it can optionally free up iCloud space by deleting only what's verified. Docker, Windows and Mac.",
+        "sourceCodeUrl": "https://github.com/xkenricx/icloud-to-immich",
+        "tags": ["Vibe-Coded"]
+      },
+      {
         "title": "Skimmer",
         "description": "Skim through your pictures in a Tinder-like format to keep or remove them.",
         "websiteUrl": "https://blog.marcelloavila.com/tools/skimmer/",
@@ -473,9 +491,9 @@
         "tags": ["Vibe-Coded"]
       },
       {
-        "title": "iCloud to Immich",
-        "description": "Guided web wizard that moves an iCloud Photos library into Immich. Every file is checksum-verified in Immich, Live Photos, edits, albums and favorites are kept, and it can optionally free up iCloud space by deleting only what's verified. Docker, Windows and Mac.",
-        "sourceCodeUrl": "https://github.com/xkenricx/icloud-to-immich",
+        "title": "Immich GeoPic",
+        "description": "Georeferencing web app for photos without GPS data. Estimates positions from capture time between geotagged photos and GPX tracks, shows them on a map, and lets you review and save locations to Immich individually or in batches. Also supports reusable places, timestamp correction and time-zone handling. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
         "tags": ["Vibe-Coded"]
       }
     ]

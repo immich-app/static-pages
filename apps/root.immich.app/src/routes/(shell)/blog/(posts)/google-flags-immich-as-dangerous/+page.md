@@ -83,7 +83,7 @@ https://pr-<num>.preview.internal.immich.cloud/
 
 As soon as we created a new preview environment, the `immich.cloud` domain was _once again_ flagged as a dangerous site. The best we can tell, Google crawls GitHub, sees the new URL, crawls the site, marks it as deceptive, and the whole process begins anew.
 
-Our current plan is to attempt to minimize the impact of this issue by moving the preview environments to their own, dedicated domain &mdash; `immich.build`.
+Our current plan is to attempt to minimize the impact of this issue by moving the preview environments to their own, dedicated domain — `immich.build`.
 
 ## A wider issue
 

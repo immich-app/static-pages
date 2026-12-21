@@ -1,15 +1,33 @@
 <script lang="ts">
-  import { resolveMetadata, resolveUrl, type ArticleMetadata, type Metadata } from '#lib/utilities/common.js';
+  import { getSiteMetadata } from '#lib/services/site-metadata.js';
+  import {
+    resolveMetadata,
+    resolveUrl,
+    type ArticleMetadata,
+    type Metadata,
+    type SiteMetadataOptions,
+  } from '#lib/utilities/common.js';
 
   type Props = {
-    site: Metadata;
+    site?: SiteMetadataOptions;
     page?: Metadata;
     article?: ArticleMetadata;
   };
 
   const { site, page, article }: Props = $props();
 
-  let resolved = $derived(resolveMetadata(site, page, article));
+  const layoutSite = getSiteMetadata();
+
+  const requireSite = () => {
+    const resolvedSite = site ?? layoutSite;
+    if (!resolvedSite) {
+      throw new Error('SiteMetadata requires a site: call setSiteMetadata in a layout or pass the site prop');
+    }
+
+    return resolvedSite;
+  };
+
+  let resolved = $derived(resolveMetadata(requireSite(), page, article));
 </script>
 
 <svelte:head>

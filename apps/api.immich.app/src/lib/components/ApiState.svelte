@@ -47,6 +47,5 @@
 </script>
 
 <span class={styles({ state })} title={getTitle(state)}>
-  {#if !short}Status:
-  {/if}{state}
+  {short ? state : `Status: ${state}`}
 </span>

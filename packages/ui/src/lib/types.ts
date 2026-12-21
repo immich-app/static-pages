@@ -102,6 +102,36 @@ export type ButtonProps = ButtonBase & {
   trailingIcon?: IconLike;
 } & ButtonOrAnchor;
 
+export type AccordionProps = {
+  type?: 'single' | 'multiple';
+  disabled?: boolean;
+  class?: string;
+  ref?: HTMLElement | null;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'color' | 'dir' | 'id'>;
+
+export type AccordionItemProps = {
+  title: string;
+  description?: string;
+  icon?: IconLike;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  disabled?: boolean;
+  class?: string;
+  ref?: HTMLElement | null;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'title' | 'color' | 'dir' | 'id'>;
+
+export type AccordionEntry = {
+  readonly value: string;
+  isOpen: () => boolean;
+  setOpen: (open: boolean) => void;
+};
+
+export type AccordionContext = {
+  register: (entry: AccordionEntry) => () => void;
+};
+
 export type ButtonGroupItem<T extends string = string> = {
   value: T;
   label?: string;
@@ -140,6 +170,18 @@ export type ContextMenuButtonProps = ButtonBase & {
   bottomItems?: Array<ActionItem | undefined>;
   translations?: TranslationProps<'open_menu'>;
 } & Omit<HTMLButtonAttributes, 'color' | 'size'>;
+
+export type EmptyStateProps = {
+  title?: string;
+  description?: string;
+  src?: string;
+  image?: Snippet;
+  icon?: IconLike;
+  action?: ActionItem;
+  size?: Size;
+  fullWidth?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'title'>;
 
 export type IconButtonProps = ButtonBase & {
   icon: IconLike;
@@ -241,6 +283,14 @@ export type PasswordInputProps = BaseInputProps<string> & {
   isVisible?: boolean;
 };
 
+export type SearchInputProps = BaseInputProps<string> & {
+  translations?: TranslationProps<'clear'>;
+  loading?: boolean;
+  debounce?: number;
+  onSearch?: (value: string) => void;
+  onReset?: () => void;
+};
+
 export type PinInputProps = {
   ref?: HTMLInputElement | null;
   class?: string;
@@ -290,6 +340,35 @@ export type MultiSelectProps<T extends string> = SelectCommonProps<T> & {
   values?: T[];
   onChange?: (values: T[]) => void;
   onSelect?: (options: SelectOption<T>[]) => void;
+};
+
+export type ComboboxOption<T extends string = string> = {
+  label: string;
+  value: T;
+};
+
+export type ComboboxCommonProps = {
+  placeholder?: string;
+  size?: Size;
+  shape?: Shape;
+  class?: string;
+  translations?: TranslationProps<'show_options' | 'search_no_results' | 'search_failed'>;
+};
+
+export type ComboboxProps<T extends string> = ComboboxCommonProps & {
+  options: ComboboxOption<T>[];
+  value?: T;
+  onChange?: (value: T | undefined) => void;
+  filter?: (option: ComboboxOption<T>, query: string) => boolean;
+};
+
+export type AsyncComboboxProps<T> = ComboboxCommonProps & {
+  search: (query: string, options: { signal: AbortSignal }) => MaybePromise<T[]>;
+  toOption: (item: T) => ComboboxOption;
+  selected?: T;
+  onChange?: (item: T | undefined) => void;
+  debounce?: number;
+  item?: Snippet<[T]>;
 };
 
 export type ToastWithId = ToastItem & { id: string };

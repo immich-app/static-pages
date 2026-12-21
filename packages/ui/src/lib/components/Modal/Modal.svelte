@@ -60,7 +60,7 @@
   });
 
   const modalContentStyles = tv({
-    base: `${zIndex.ModalContent} fixed inset-0 m-auto flex max-h-dvh grow sm:p-4`,
+    base: `${zIndex.ModalContent} fixed inset-0 m-auto flex max-h-dvh grow outline-none sm:p-4`,
     variants: {
       size: {
         tiny: 'sm:h-min md:max-w-sm',
@@ -79,6 +79,7 @@
   const footerChildren = $derived(getByKey(ChildKey.ModalFooter));
 
   let cardRef = $state<HTMLElement | null>(null);
+  let contentRef = $state<HTMLElement | null>(null);
 
   const interactOutsideBehavior = $derived(closeOnBackdropClick ? 'close' : 'ignore');
   const escapeKeydownBehavior = $derived(closeOnEsc ? 'close' : 'ignore');
@@ -109,6 +110,7 @@
       onOpenAutoFocus(event);
     } else if (!focusOnOpen) {
       event.preventDefault();
+      contentRef?.focus();
     }
   };
 
@@ -131,6 +133,7 @@
       )}
     />
     <Dialog.Content
+      bind:ref={contentRef}
       onOpenAutoFocus={handleOpenAutoFocus}
       onEscapeKeydown={handleEscapeKeydown}
       {escapeKeydownBehavior}
@@ -150,7 +153,9 @@
                   {:else if icon}
                     <Logo variant="icon" size="tiny" />
                   {/if}
-                  <CardTitle tag="p" class="text-dark/90 grow text-lg font-semibold">{title}</CardTitle>
+                  <Dialog.Title class="grow">
+                    <CardTitle tag="p" class="text-dark/90 text-lg font-semibold">{title}</CardTitle>
+                  </Dialog.Title>
                   <CloseButton class="-me-2" onclick={() => onClose?.()} />
                 </div>
               {/if}

@@ -1,7 +1,8 @@
 <script lang="ts">
   import ApiSchema from '#lib/components/ApiSchema.svelte';
+  import { getModelMetadata } from '#lib/services/metadata.js';
   import type { ApiModel } from '#lib/services/open-api.js';
-  import { Code, Heading } from '@immich/ui';
+  import { Code, Heading, SiteMetadata } from '@immich/ui';
   import type { PageData } from './$types';
 
   type Props = {
@@ -22,6 +23,8 @@
 
   const type = $derived(getType(model));
 </script>
+
+<SiteMetadata page={getModelMetadata(model)} />
 
 <Heading size="large" class="mb-2" tag="h1">
   <a href="#{model.name}" id={model.name} class="flex scroll-m-8 gap-2">

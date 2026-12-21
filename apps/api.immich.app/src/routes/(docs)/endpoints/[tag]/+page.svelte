@@ -1,7 +1,17 @@
 <script lang="ts">
   import { ApiPage } from '#lib';
   import ApiTagSummary from '#lib/components/ApiTagSummary.svelte';
-  import { Button, CommandPaletteDefaultProvider, Heading, Icon, Stack, Text, type ActionItem } from '@immich/ui';
+  import { getTagMetadata } from '#lib/services/metadata.js';
+  import {
+    Button,
+    CommandPaletteDefaultProvider,
+    Heading,
+    Icon,
+    SiteMetadata,
+    Stack,
+    Text,
+    type ActionItem,
+  } from '@immich/ui';
   import { mdiArrowLeft, mdiArrowRight } from '@mdi/js';
   import { type PageData } from './$types';
   import { goto } from '$app/navigation';
@@ -14,6 +24,8 @@
 
   const tag = $derived(data.tag);
 </script>
+
+<SiteMetadata page={getTagMetadata(tag)} />
 
 {#key tag.name}
   <CommandPaletteDefaultProvider

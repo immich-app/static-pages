@@ -161,6 +161,18 @@ describe('validate', () => {
     }
   });
 
+  it('refuses an external library that lands inside the container cache directory', () => {
+    const config = structuredClone(DEFAULT_CONFIG);
+
+    for (const path of ['/cache', '/cache/', '/cache/anything']) {
+      config.storage.externalLibraries = [{ path, readOnly: true }];
+      expect(validate(config)['storage.externalLibraries.0.path'], path).toContain('/cache');
+    }
+
+    config.storage.externalLibraries = [{ path: '/cached/photos', readOnly: true }];
+    expect(validate(config)['storage.externalLibraries.0.path']).toBeUndefined();
+  });
+
   it('refuses the filesystem root as an external library', () => {
     const config = structuredClone(DEFAULT_CONFIG);
 

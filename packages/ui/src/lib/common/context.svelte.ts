@@ -1,9 +1,21 @@
 import type { ChildKey } from '#lib/constants.js';
 import type { ModalEntry } from '#lib/state/modal-state.svelte.js';
-import type { ChildContext, ChildData, FieldContext, TableContext } from '#lib/types.js';
+import type { AccordionContext, ChildContext, ChildData, FieldContext, TableContext } from '#lib/types.js';
 import { withPrefix } from '#lib/utilities/internal.js';
 import { getContext, setContext } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
+
+const accordionKey = Symbol(withPrefix('accordion'));
+
+export const setAccordionContext = (context: AccordionContext) => setContext(accordionKey, context);
+export const getAccordionContext = () => {
+  const context = getContext<AccordionContext | undefined>(accordionKey);
+  if (!context) {
+    throw new Error('AccordionItem must be used inside an Accordion');
+  }
+
+  return context;
+};
 
 const fieldKey = Symbol(withPrefix('field'));
 

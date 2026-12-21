@@ -9,6 +9,7 @@ export const createApp = () => ({
   switch: (name: string) => page.getByRole('switch', { name, exact: true }),
   combobox,
   option,
+  spinner: () => page.getByTestId('loading-spinner'),
   selectOption: async (label: string, name: string) => {
     await combobox(label).click();
     await option(name).click();
@@ -16,6 +17,7 @@ export const createApp = () => ({
   radio: (name: string) => page.getByRole('radio', { name, exact: true }),
   image: (name: string) => page.getByRole('img', { name, exact: true }),
   link,
+  main: () => page.getByRole('main'),
   textarea: (label: string) => page.getByRole('textbox', { name: label, exact: true }),
   commandPalette: () => page.getByPlaceholder('Search...', { exact: true }),
   press: (keys: string) => userEvent.keyboard(keys),

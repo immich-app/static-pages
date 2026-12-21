@@ -3,6 +3,7 @@ import type { TranslationProps } from '#lib/types.js';
 const defaultTranslations = {
   // common
   cancel: 'Cancel',
+  clear: 'Clear',
   close: 'Close',
   confirm: 'Confirm',
   expand: 'Expand',
@@ -15,6 +16,7 @@ const defaultTranslations = {
   // search
   search_placeholder: 'Search...',
   search_no_results: 'No results',
+  search_failed: 'Search failed',
 
   // modal
   prompt_default: 'Are you sure you want to do this?',
@@ -25,6 +27,9 @@ const defaultTranslations = {
 
   // theme switcher
   dark_theme: 'Toggle dark theme',
+
+  // combobox
+  show_options: 'Show options',
 
   // context menu
   open_menu: 'Open menu',

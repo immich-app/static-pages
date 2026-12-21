@@ -10,11 +10,13 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "uuid": "npx -y uuid v7",
     "sync": "svelte-kit sync",
-    "test": "vitest"
+    "test": "vitest",
+    "lighthouse": "lhci autorun"
   },
   "devDependencies": {
     "@immich/svelte-markdown-preprocess": "workspace:*",
     "@json-types/compose": "^0.13.0",
+    "@lhci/cli": "^0.17.0",
     "@sveltejs/adapter-static": "^4.0.0",
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.0.0",

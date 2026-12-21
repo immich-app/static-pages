@@ -17,9 +17,9 @@ For some time now it has been painfully obvious to the team (and its users 😂)
 
 To give a little bit of background on how the old implementation came to be, it's worth noting that the mobile app has changed a lot since it was originally built in 2022. Over time, a lot has changed, and, prior to recent discussions around `v2`, the team had never formally discussed a solution to the problem. Thus the current state, as you would expect, was problematic in a few crucial ways:
 
-- **Compatibility** &mdash; since client applications can update independently of the server, it becomes too easy to introduce breaking changes, even when _adding_ a new property.
-- **Performance** &mdash; the _volume_ of data often results in additional problems with memory usage, both on the server and the mobile device. Combined with the JSON message format, which requires the entire message to be in memory for serialization and deserialization, this leads to high memory usage during each synchronization attempt.
-- **Efficiency** &mdash; a single change on the server could result in needing to re-send _a lot_ of duplicate data to the mobile app again. Albums are especially problematic. The old implementation relies on re-sending all albums and their assets to the mobile app whenever the album page was "refreshed", which it did by default on navigation.
+- **Compatibility** — since client applications can update independently of the server, it becomes too easy to introduce breaking changes, even when _adding_ a new property.
+- **Performance** — the _volume_ of data often results in additional problems with memory usage, both on the server and the mobile device. Combined with the JSON message format, which requires the entire message to be in memory for serialization and deserialization, this leads to high memory usage during each synchronization attempt.
+- **Efficiency** — a single change on the server could result in needing to re-send _a lot_ of duplicate data to the mobile app again. Albums are especially problematic. The old implementation relies on re-sending all albums and their assets to the mobile app whenever the album page was "refreshed", which it did by default on navigation.
 
 In short, the previous implementation has a lot of limitations which continue to plague users, especially those with
 large libraries (100,000+ assets). From the user's perspective, the app takes a long time to open, a long time to
@@ -30,22 +30,22 @@ battery drain, and all while potentially not even being able to complete the syn
 
 The high level goal was simple: fix all the issues with the previous implementation 😂. In all seriousness, we wanted the new implementation to have the following characteristics:
 
-- **End-to-end streaming** &mdash; stream data from the server's database to the client's database in chunks
-- **Resumable** &mdash; easily resume a sync from where you left off
-- **Incremental** &mdash; only send data that has changed since the last sync
-- **Fast** &mdash; the queries that determine what has changed should not require full table scans
-- **Efficient** &mdash; reduce memory usage by avoiding serializing or deserializing huge chunks of JSON in memory, especially on the main thread
+- **End-to-end streaming** — stream data from the server's database to the client's database in chunks
+- **Resumable** — easily resume a sync from where you left off
+- **Incremental** — only send data that has changed since the last sync
+- **Fast** — the queries that determine what has changed should not require full table scans
+- **Efficient** — reduce memory usage by avoiding serializing or deserializing huge chunks of JSON in memory, especially on the main thread
 
 ### End-to-end streaming
 
 Off the bat we realized that having end-to-end streaming would be a huge win in terms of memory, stability, and throughput. To support end-to-end streaming to the mobile app, we would need to:
 
-- Read from PostgreSQL in chunks &mdash; Server
-- Serialize in chunks &mdash; Server
-- Write data to the HTTP body in chunks &mdash; Server
-- Read data from the HTTP body in chunks &mdash; Mobile
-- Deserialize in chunks &mdash; Mobile
-- Write to SQLite in chunks &mdash; Mobile
+- Read from PostgreSQL in chunks — Server
+- Serialize in chunks — Server
+- Write data to the HTTP body in chunks — Server
+- Read data from the HTTP body in chunks — Mobile
+- Deserialize in chunks — Mobile
+- Write to SQLite in chunks — Mobile
 
 #### Database streaming
 
@@ -114,9 +114,9 @@ Now that we had figured out how to end-to-end stream data to the mobile app, the
 
 There were some details that were important to get right as we were implementing this, such as:
 
-- **Determinism** &mdash; the query needed to be resumable in a predictable manner
-- **Speed** &mdash; the query needed to have an index that would allow us to index into the result set right where we left off
-- **Bulk updates** &mdash; the query needed to be able to handle batches of records getting updated in the same transaction
+- **Determinism** — the query needed to be resumable in a predictable manner
+- **Speed** — the query needed to have an index that would allow us to index into the result set right where we left off
+- **Bulk updates** — the query needed to be able to handle batches of records getting updated in the same transaction
 
 Initially we started using a simple `updatedAt` timestamp column, but that ended up being problematic if you had multiple records updated in the same millisecond. Eventually, we transitioned to `UUIDv7` IDs, which are inherently unique while also being time-based.
 
