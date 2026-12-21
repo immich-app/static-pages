@@ -23,6 +23,7 @@ export { default as AppShell } from '#lib/components/AppShell/AppShell.svelte';
 export { default as AppShellBar } from '#lib/components/AppShell/AppShellBar.svelte';
 export { default as AppShellHeader } from '#lib/components/AppShell/AppShellHeader.svelte';
 export { default as AppShellSidebar } from '#lib/components/AppShell/AppShellSidebar.svelte';
+export { default as AsyncCombobox } from '#lib/components/AsyncCombobox/AsyncCombobox.svelte';
 export { default as Avatar } from '#lib/components/Avatar/Avatar.svelte';
 export { default as Badge } from '#lib/components/Badge/Badge.svelte';
 export { default as BasicModal } from '#lib/components/BasicModal/BasicModal.svelte';

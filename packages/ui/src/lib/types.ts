@@ -352,7 +352,7 @@ export type ComboboxCommonProps = {
   size?: Size;
   shape?: Shape;
   class?: string;
-  translations?: TranslationProps<'show_options' | 'search_no_results'>;
+  translations?: TranslationProps<'show_options' | 'search_no_results' | 'search_failed'>;
 };
 
 export type ComboboxProps<T extends string> = ComboboxCommonProps & {
@@ -360,6 +360,15 @@ export type ComboboxProps<T extends string> = ComboboxCommonProps & {
   value?: T;
   onChange?: (value: T | undefined) => void;
   filter?: (option: ComboboxOption<T>, query: string) => boolean;
+};
+
+export type AsyncComboboxProps<T> = ComboboxCommonProps & {
+  search: (query: string, options: { signal: AbortSignal }) => MaybePromise<T[]>;
+  toOption: (item: T) => ComboboxOption;
+  selected?: T;
+  onChange?: (item: T | undefined) => void;
+  debounce?: number;
+  item?: Snippet<[T]>;
 };
 
 export type ToastWithId = ToastItem & { id: string };

@@ -16,6 +16,7 @@ const defaultTranslations = {
   // search
   search_placeholder: 'Search...',
   search_no_results: 'No results',
+  search_failed: 'Search failed',
 
   // modal
   prompt_default: 'Are you sure you want to do this?',
