@@ -67,7 +67,7 @@ We cannot thank you enough for the support over the past three years. Community 
 
 ~~We'll also be hosting a Q&A livestream tomorrow, **October 2nd, 2025 at 6 PM UTC**. You can submit your questions [here](https://www.live-ask.com/event/01K6GFKQGJSB1GQC086ZJW6F6R) and subscribe for notifications when the livestream starts [here](https://www.youtube.com/live/qgQ4ci2hRMQ).~~
 
-**Update** &mdash; the live stream is over, but you can re-watch it [here](https://www.youtube.com/watch?v=qgQ4ci2hRMQ).
+**Update** — the live stream is over, but you can re-watch it [here](https://www.youtube.com/watch?v=qgQ4ci2hRMQ).
 
 {#snippet postScript()}
 
@@ -75,7 +75,7 @@ We cannot thank you enough for the support over the past three years. Community 
 
 ~~Yes. We'll be hosting a Q&A livestream tomorrow, **October 2nd, 2025 at 6 PM UTC**. You can submit your questions [here](https://www.live-ask.com/event/01K6GFKQGJSB1GQC086ZJW6F6R) and subscribe for notifications when the livestream starts [here](https://www.youtube.com/live/qgQ4ci2hRMQ).~~
 
-**Update** &mdash; the live stream is over, but you can re-watch it [here](https://www.youtube.com/watch?v=qgQ4ci2hRMQ).
+**Update** — the live stream is over, but you can re-watch it [here](https://www.youtube.com/watch?v=qgQ4ci2hRMQ).
 
 ### Do I still need backups?
 
@@ -85,7 +85,7 @@ Yes! A 3-2-1 backup strategy is still crucial. The team has the responsibility t
 
 ~~The docker images for `v2.0.0` will be pushed out a few hours after this post is released.~~
 
-**Update** &mdash; the docker images are available now!
+**Update** — the docker images are available now!
 
 ### How can I update to `v2.0.0`?
 

@@ -6,7 +6,8 @@
   import type { TranslationProps } from '#lib/types.js';
   import { mdiCheckCircle, mdiContentCopy } from '@mdi/js';
   import { Highlight, LineNumbers } from 'svelte-highlight';
-  import { typescript, type LanguageType } from 'svelte-highlight/languages';
+  import type { LanguageType } from 'svelte-highlight/languages';
+  import typescript from 'svelte-highlight/languages/typescript';
 
   type Props = {
     code: string;
@@ -62,6 +63,15 @@
 
   .code-block :global {
     @include meta.load-css('svelte-highlight/styles/vs.css');
+
+    pre:has(> code.hljs) {
+      overflow-x: auto;
+    }
+
+    pre > code.hljs {
+      overflow-x: visible;
+      min-width: max-content;
+    }
   }
 
   :global(.dark) .code-block :global {

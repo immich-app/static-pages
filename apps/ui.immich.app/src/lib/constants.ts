@@ -7,7 +7,6 @@ import {
   toastManager,
   type ActionItem,
   type ActionItemHandler,
-  type ActionLink,
   type CarouselImageItem,
   type IconLike,
   type MenuItems,
@@ -31,6 +30,8 @@ import {
   mdiCheckboxMultipleMarked,
   mdiCheckboxMultipleMarkedOutline,
   mdiCheckboxOutline,
+  mdiChevronDownBox,
+  mdiChevronDownBoxOutline,
   mdiCircle,
   mdiCircleOutline,
   mdiClock,
@@ -87,6 +88,7 @@ import {
   mdiToggleSwitch,
   mdiToggleSwitchOutline,
   mdiTrashCanOutline,
+  mdiTrayRemove,
   mdiVectorSquare,
   mdiViewCarousel,
   mdiViewCarouselOutline,
@@ -132,6 +134,7 @@ export type ComponentGroup = {
 };
 
 export const components: ComponentItem[] = [
+  { name: 'Accordion', icon: mdiChevronDownBoxOutline, activeIcon: mdiChevronDownBox },
   { name: 'ActionBar', icon: mdiCardOutline, activeIcon: mdiCard },
   { name: 'ActionButton', icon: mdiButtonPointer },
   { name: 'Alert', icon: mdiAlertOutline, activeIcon: mdiAlert },
@@ -155,6 +158,7 @@ export const components: ComponentItem[] = [
   { name: 'ContextMenu', icon: mdiDotsVertical },
   { name: 'ControlBar', icon: mdiApplicationOutline, activeIcon: mdiApplication },
   { name: 'DatePicker', icon: mdiCalendar },
+  { name: 'EmptyState', icon: mdiTrayRemove },
   { name: 'Field', icon: mdiListBoxOutline, activeIcon: mdiListBox },
   { name: 'FormatBytes', icon: mdiNumeric },
   { name: 'FormModal', icon: mdiWindowMaximize },
@@ -211,7 +215,7 @@ export const ExampleActions = {
   Download: { title: 'Download', icon: mdiDownload, onAction },
   Delete: { title: 'Delete', icon: mdiTrashCanOutline, color: 'danger', onAction },
   Link: { title: 'Link', icon: mdiOpenInNew, href: 'https://immich.app/' },
-} satisfies Record<string, ActionItem | ActionLink>;
+} satisfies Record<string, ActionItem>;
 
 export const exampleActions: ActionItem[] = [
   ExampleActions.Share,
@@ -219,6 +223,7 @@ export const exampleActions: ActionItem[] = [
   ExampleActions.Download,
   ExampleActions.Edit,
   ExampleActions.Delete,
+  ExampleActions.Link,
 ];
 
 export const exampleMenuItems: MenuItems = [

@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageDescription from '#lib/components/PageDescription.svelte';
-  import { locales, siteMetadata } from '#lib/constants.js';
+  import { locales } from '#lib/constants.js';
   import { Container, getLocale, Heading, Select, setLocale, SiteMetadata, type ContainerSize } from '@immich/ui';
   import type { Snippet } from 'svelte';
 
@@ -22,7 +22,7 @@
   ];
 </script>
 
-<SiteMetadata site={siteMetadata} {page} />
+<SiteMetadata {page} />
 
 <Container {size} center class="my-4 p-4 lg:my-8">
   <section class="mb-8">

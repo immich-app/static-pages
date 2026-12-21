@@ -10,6 +10,7 @@
   import ApiSchema from '#lib/components/ApiSchema.svelte';
   import ApiSharedLinkRouteBadge from '#lib/components/ApiSharedLinkRouteBadge.svelte';
   import ApiState from '#lib/components/ApiState.svelte';
+  import { getEndpointMetadata } from '#lib/services/metadata.js';
   import { getEndpointColor, getOpenApi, isRef } from '#lib/services/open-api.js';
   import {
     Alert,
@@ -18,6 +19,7 @@
     Heading,
     Icon,
     Link,
+    SiteMetadata,
     Stack,
     Text,
     type ActionItem,
@@ -39,6 +41,8 @@
   const replacementId = $derived(endpoint?.history?.find((item) => item.state === 'Deprecated')?.replacementId);
   const replacementEndpoint = $derived(replacementId ? getById(replacementId) : undefined);
 </script>
+
+<SiteMetadata page={getEndpointMetadata(endpoint)} />
 
 {#key endpoint.operationId}
   <CommandPaletteDefaultProvider

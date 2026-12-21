@@ -36,7 +36,7 @@ After archiving assets, the success notification now has an “undo” button to
 
 The asset file filter has a new option “Use path”. When set to true, it will filter based on the actual path on the server rather than the original file name.
 
-![](https://static.immich.cloud/blog/48ff8c50-260a-4114-a8a0-117d8989f622/f75b6701af0ad0acd16f281106e5d571.webp)
+![Workflow filter toggle for using the server path instead of the original filename](https://static.immich.cloud/blog/48ff8c50-260a-4114-a8a0-117d8989f622/f75b6701af0ad0acd16f281106e5d571.webp)
 
 ### Filter assets by EXIF metadata (workflows)
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { siteMetadata } from '#lib';
   import FeatureCard from '#lib/components/FeatureCard.svelte';
   import PageContent from '#lib/components/PageContent.svelte';
   import type { Feature } from '#lib/types.js';
@@ -267,7 +266,7 @@
   };
 </script>
 
-<SiteMetadata site={siteMetadata} page={pageMetadata} />
+<SiteMetadata page={pageMetadata} />
 
 <PageContent>
   <Container size="giant" center>

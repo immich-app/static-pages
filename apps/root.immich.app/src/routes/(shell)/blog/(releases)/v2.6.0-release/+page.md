@@ -32,7 +32,7 @@ Welcome to Immich `v2.6.0`! This release is a collection of more than 350 commit
 
 The map view on the web now opens a mini-timeline component as a side panel when you click on a cluster of assets. This makes it easier to view the cluster at a glance and enables bulk actions, such as favorite and add to album.
 
-![](https://static.immich.cloud/blog/37a7ae8a-eb60-4c24-b063-3362b47a0e09/a624f8ea59c33ad3d91c222f624ba586.webp)
+![Web map view with a side panel timeline of the selected cluster](https://static.immich.cloud/blog/37a7ae8a-eb60-4c24-b063-3362b47a0e09/a624f8ea59c33ad3d91c222f624ba586.webp)
 
 ## Pick album cover (mobile)
 
@@ -50,7 +50,7 @@ The mobile app now also supports setting a shared link slug, a feature that's be
 
 The expiration form input on the web was always a bit confusing, but it's been updated to make it easier to see and understand when a shared link will expire.
 
-![](https://static.immich.cloud/blog/37a7ae8a-eb60-4c24-b063-3362b47a0e09/ab4f92803cebb7c7a6dbbd52bf15d607.webp)
+![Web shared link expiration field with quick preset buttons](https://static.immich.cloud/blog/37a7ae8a-eb60-4c24-b063-3362b47a0e09/ab4f92803cebb7c7a6dbbd52bf15d607.webp)
 
 ## Native HTTP clients (mobile)
 
@@ -62,7 +62,7 @@ The asset viewer has undergone many improvements under the hood to make it simpl
 
 ### The asset viewer now uses a gradient for actions, and video controls have been restyled
 
-![](https://static.immich.cloud/blog/37a7ae8a-eb60-4c24-b063-3362b47a0e09/58647c0055da31ceccee4d3833f29463.webp)
+![Mobile video viewer with restyled playback controls and a gradient action bar](https://static.immich.cloud/blog/37a7ae8a-eb60-4c24-b063-3362b47a0e09/58647c0055da31ceccee4d3833f29463.webp)
 
 ### Inline asset details
 

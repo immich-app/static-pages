@@ -19,7 +19,7 @@ April has been all about preparing for Immich `v3.0.0`, which will be our first
 
 We've added a few more items to our roadmap this month:
 
-![](https://static.immich.cloud/blog/9c740a9a-d239-4213-8bf6-08670f572f07/a8102958ad18082a796785b4c059d1ea.webp)
+![Roadmap cards for real-time transcoding, HLS streaming and reverse geocoding v2](https://static.immich.cloud/blog/9c740a9a-d239-4213-8bf6-08670f572f07/a8102958ad18082a796785b4c059d1ea.webp)
 
 The video streaming improvements are currently being worked on and will enable users to experience the best possible video quality based on their device and bandwidth. The long-term goal is to make video playback as smooth, snappy, and high-quality as possible.
 

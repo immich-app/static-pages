@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { MediaRepository } from './media.repository.js';
@@ -79,5 +80,12 @@ describe(MediaRepository.name, () => {
     expect(sizes(variants)).toEqual(['720x480', '900x600']);
     expect(variants.every((variant) => variant.extension === 'webp')).toBe(true);
     expect({ pages: metadata.pages, pageHeight: metadata.pageHeight }).toEqual({ pages: 3, pageHeight: 480 });
+  });
+
+  it('returns an HDR gain map JPEG untouched', async () => {
+    const hdr = readFileSync(new URL('fixtures/hdr-gain-map.jpg', import.meta.url));
+    const variants = await sut.optimizeImage(hdr);
+
+    expect(variants).toEqual([{ buffer: hdr, width: 64, height: 32, extension: 'jpeg' }]);
   });
 });

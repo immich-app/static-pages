@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import '#lib/app.css';
+  import { getPageProvider, siteMetadata } from '#lib';
   import ErrorLayout from '#lib/components/ErrorLayout.svelte';
   import { getOpenApiProviders } from '#lib/services/open-api.js';
   import {
@@ -8,6 +9,7 @@
     CommandPaletteProvider,
     getSiteProviders,
     ScreencastOverlay,
+    setSiteMetadata,
     TooltipProvider,
   } from '@immich/ui';
   import { type Snippet } from 'svelte';
@@ -18,10 +20,11 @@
 
   let { children }: Props = $props();
 
+  setSiteMetadata(siteMetadata);
   commandPaletteManager.enable();
 </script>
 
-<CommandPaletteProvider providers={[...getOpenApiProviders(), ...getSiteProviders()]} />
+<CommandPaletteProvider providers={[getPageProvider(), ...getOpenApiProviders(), ...getSiteProviders()]} />
 <ScreencastOverlay />
 
 <TooltipProvider>

@@ -517,6 +517,63 @@ type: release
   });
 
   describe('markdown', () => {
+    it('should drop the backslash lines outline writes for empty paragraphs, keeping hard breaks', async () => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: String.raw`---
+title: Test
+slug: test
+type: release
+---
+
+* Passkeys
+
+
+\
+## What's Changed
+
+first
+
+\
+
+second\
+third`,
+      });
+
+      await sut.run(POST_URL);
+
+      const body = systemMock.write.mock.calls[0][1];
+      expect(body).toContain("- Passkeys\n\n## What's Changed\n\nfirst\n\nsecond\\\nthird\n");
+      expect(body).not.toContain('\\\\');
+    });
+
+    it.each([
+      { name: 'one hard break as a line break', text: String.raw`on-call.\nAgain`, expected: 'on-call.\\\nAgain\n' },
+      {
+        name: 'two hard breaks as a new paragraph',
+        text: String.raw`on-call.\n\nAgain`,
+        expected: 'on-call.\n\nAgain\n',
+      },
+      {
+        name: 'a hard break after a link',
+        text: String.raw`[docs](https://a.b)\nnext`,
+        expected: '[docs](https://a.b)\\\nnext\n',
+      },
+      { name: 'an escaped backslash as text', text: String.raw`a \\n b`, expected: 'a \\n b\n' },
+      { name: 'code as written', text: String.raw`call ${'`'}printf("\n")${'`'}`, expected: 'call `printf("\\n")`\n' },
+    ])('should render outline $name', async ({ text, expected }) => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: `---\ntitle: Test\nslug: test\ntype: release\n---\n\n${text}`,
+      });
+
+      await sut.run(POST_URL);
+
+      expect(systemMock.write.mock.calls[0][1].split('---\n\n').at(-1)).toBe(expected);
+    });
+
     it('should not escape angle-bracket placeholders with a backslash', async () => {
       outlineMock.getDocument.mockResolvedValue({
         id: 'post-id-1',
@@ -537,6 +594,30 @@ type: release
         expect.stringContaining('<example placeholder?>'),
       );
       expect(systemMock.write).toHaveBeenCalledWith(expect.any(String), expect.not.stringContaining(String.raw`\<`));
+    });
+
+    it('should straighten smart quotes in markup, which would otherwise break svelte', async () => {
+      outlineMock.getDocument.mockResolvedValue({
+        id: 'post-id-1',
+        title: 'Test',
+        text: `---
+title: Test
+slug: test
+type: release
+---
+
+<script>
+  import { Button } from ‘@immich/ui’;
+</script>
+
+<Button color=”secondary” href=”/blog/v4-migration”>Read the “migration guide”</Button>`,
+      });
+
+      await sut.run(POST_URL);
+
+      const body = systemMock.write.mock.calls[0][1];
+      expect(body).toContain(`import { Button } from '@immich/ui';`);
+      expect(body).toContain('<Button color="secondary" href="/blog/v4-migration">Read the “migration guide”</Button>');
     });
   });
 });

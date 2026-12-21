@@ -28,13 +28,13 @@ This release includes enhancements to the asset viewer, security improvements, c
 
 The web has a new action, "Remove from album," available in the asset viewer that makes it easier to remove an asset from an album. This action is available to both album and asset owners.
 
-![](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/7b37dcc0cbe7bb5222325c3f08007ef8.webp)
+![Web asset viewer menu with the Remove from album option](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/7b37dcc0cbe7bb5222325c3f08007ef8.webp)
 
 ### Move to locked folder in the Folder view
 
 Similarly, the folder view now includes the "Move to locked folder" action.
 
-![](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/33185ed2bfdfe2c2da349250f75aab30.webp)
+![Web folder view menu with the Move to locked folder action](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/33185ed2bfdfe2c2da349250f75aab30.webp)
 
 ### Editor shortcuts
 
@@ -46,7 +46,7 @@ Users on the web can now edit with keyboard shortcuts. Press `e` to open the ed
 
 You can now create a new face/person on the fly from the face tagging editor interface
 
-![](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/86baa1aeb6ec1872378f10e603f098e5.webp) ![](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/4600371f78aa2b04feb76728955a727c.webp)
+![Web face tag editor with a Create person button in the person picker](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/86baa1aeb6ec1872378f10e603f098e5.webp) ![Create person dialog for naming and tagging a new face on web](https://static.immich.cloud/blog/b70247c4-5307-4d61-8b4e-c9b588ec7e5b/4600371f78aa2b04feb76728955a727c.webp)
 
 ### Deduplication improvements
 

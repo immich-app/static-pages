@@ -1,12 +1,5 @@
 import { goto } from '$app/navigation';
-import {
-  MenuItemType,
-  type ActionLink,
-  type GithubLinkProps,
-  type GithubLinkType,
-  type IfLike,
-  type MenuItem,
-} from '#lib/types.js';
+import { MenuItemType, type GithubLinkProps, type GithubLinkType, type IfLike, type MenuItem } from '#lib/types.js';
 import type { DateTime } from 'luxon';
 
 export type QueryValue = number | string;
@@ -112,7 +105,7 @@ export const resolveUrl = (url: string, currentHostname?: string) => {
     const target = new URL(url);
     const targetApp = getImmichApp(target.hostname);
     const currentApp = getImmichApp(currentHostname ?? globalThis.location?.hostname ?? 'ui.immich.app');
-    return targetApp && targetApp === currentApp ? target.pathname : target.href;
+    return targetApp && targetApp === currentApp ? target.pathname + target.search + target.hash : target.href;
   } catch {
     return url;
   }
@@ -135,6 +128,10 @@ export type Metadata = {
   imageUrl?: string;
 };
 
+export type SiteMetadataOptions = Metadata & {
+  separator?: string;
+};
+
 export type ArticleMetadata = {
   publishedTime: DateTime;
   modifiedTime?: DateTime;
@@ -148,10 +145,8 @@ export const isMenuItemType = (item: MenuItem): item is MenuItemType => {
   return item === MenuItemType.Divider;
 };
 
-export const isActionLink = (item: MenuItem): item is ActionLink => typeof item === 'object' && 'href' in item;
-
-export const resolveMetadata = (site: Metadata, page?: Metadata, article?: ArticleMetadata) => {
-  const title = page ? `${page.title} | ${site.title}` : site.title;
+export const resolveMetadata = (site: SiteMetadataOptions, page?: Metadata, article?: ArticleMetadata) => {
+  const title = page ? [page.title, site.title].join(site.separator ?? ' | ') : site.title;
   const description = page?.description ?? site.description;
   const imageUrl = page?.imageUrl ?? site?.imageUrl;
   const siteName = page ? `${site.title} — ${site.description}` : site.title;

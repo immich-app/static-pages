@@ -84,7 +84,7 @@ export type IconProps = {
 
 type ButtonOrAnchor =
   | ({ href?: never } & Omit<HTMLButtonAttributes, 'color' | 'size'>)
-  | ({ href: string } & Omit<HTMLAnchorAttributes, 'color' | 'size'>);
+  | ({ href: string } & Omit<HTMLAnchorAttributes, 'color' | 'size'> & { disabled?: boolean });
 
 type ButtonBase = {
   size?: Size;
@@ -101,6 +101,36 @@ export type ButtonProps = ButtonBase & {
   leadingIcon?: IconLike;
   trailingIcon?: IconLike;
 } & ButtonOrAnchor;
+
+export type AccordionProps = {
+  type?: 'single' | 'multiple';
+  disabled?: boolean;
+  class?: string;
+  ref?: HTMLElement | null;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'color' | 'dir' | 'id'>;
+
+export type AccordionItemProps = {
+  title: string;
+  description?: string;
+  icon?: IconLike;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  disabled?: boolean;
+  class?: string;
+  ref?: HTMLElement | null;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'title' | 'color' | 'dir' | 'id'>;
+
+export type AccordionEntry = {
+  readonly value: string;
+  isOpen: () => boolean;
+  setOpen: (open: boolean) => void;
+};
+
+export type AccordionContext = {
+  register: (entry: AccordionEntry) => () => void;
+};
 
 export type ButtonGroupItem<T extends string = string> = {
   value: T;
@@ -140,6 +170,18 @@ export type ContextMenuButtonProps = ButtonBase & {
   bottomItems?: Array<ActionItem | undefined>;
   translations?: TranslationProps<'open_menu'>;
 } & Omit<HTMLButtonAttributes, 'color' | 'size'>;
+
+export type EmptyStateProps = {
+  title?: string;
+  description?: string;
+  src?: string;
+  image?: Snippet;
+  icon?: IconLike;
+  action?: ActionItem;
+  size?: Size;
+  fullWidth?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'title'>;
 
 export type IconButtonProps = ButtonBase & {
   icon: IconLike;
@@ -361,7 +403,7 @@ export enum MenuItemType {
   Divider = 'divider',
 }
 
-export type MenuItem = ActionItem | ActionLink | MenuItemType | undefined;
+export type MenuItem = ActionItem | MenuItemType | undefined;
 export type MenuItems = MenuItem[];
 
 export type MenuProps = {
@@ -405,12 +447,6 @@ export type ActionItemHandler<T extends ActionItem = ActionItem> = (
   actionEvent: ActionEvent<T>,
 ) => unknown | Promise<unknown>;
 
-export type LinkItem = {
-  title: string;
-  description: string;
-  href: string;
-};
-
 export type ActionItemTag = {
   value: string;
   color?: Color;
@@ -418,35 +454,36 @@ export type ActionItemTag = {
   class?: string;
 };
 
-type ActionBase = IfLike & {
-  title: string;
-  description?: string;
-  color?: Color;
-  icon?: IconLike;
-  iconClass?: string;
-};
-
-export type ActionLink = ActionBase & {
-  href: string;
-};
-
-export type ActionItem = ActionBase & {
-  /**
-  renders as badges on the item
-  */
-  tags?: Array<string | ActionItemTag>;
-  /**
-  searchable text in addition to title, tags, and description
-  */
-  text?: string | string[];
-  /**
-  text that should be highlighted as a match
-  */
-  highlights?: string[];
+interface ActionItemFunction {
   onAction: ActionItemHandler;
-  shortcuts?: MaybeArray<Shortcut>;
-  shortcutOptions?: { ignoreInputFields?: boolean; preventDefault?: boolean };
-};
+}
+interface ActionItemLink {
+  onAction?: ActionItemHandler;
+  href: string;
+}
+
+export type ActionItem = IfLike &
+  (ActionItemFunction | ActionItemLink) & {
+    title: string;
+    description?: string;
+    color?: Color;
+    icon?: IconLike;
+    iconClass?: string;
+    /**
+    renders as badges on the item
+    */
+    tags?: Array<string | ActionItemTag>;
+    /**
+    searchable text in addition to title, tags, and description
+    */
+    text?: string | string[];
+    /**
+    text that should be highlighted as a match
+    */
+    highlights?: string[];
+    shortcuts?: MaybeArray<Shortcut>;
+    shortcutOptions?: { ignoreInputFields?: boolean; preventDefault?: boolean };
+  };
 
 export type TableOfContentsItem = {
   id: string;

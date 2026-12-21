@@ -10,9 +10,11 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "sync": "svelte-kit sync",
-    "test:medium": "playwright test"
+    "test:medium": "playwright test --project medium",
+    "test:screens": "playwright test --project 'desktop-*' --project 'mobile-*'"
   },
   "devDependencies": {
+    "@futo-org/squint": "^0.2.0",
     "@playwright/test": "^1.65.1",
     "@sveltejs/adapter-static": "^4.0.0",
     "@sveltejs/kit": "^3.0.0",
@@ -46,7 +48,7 @@
     "tailwind-variants": "^4.0.0"
   },
   "volta": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   },
   "imports": {
     "#lib": "./src/lib/index.js",

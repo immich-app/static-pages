@@ -1,0 +1,80 @@
+name: Screens
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'packages/ui/**'
+      - 'apps/ui.immich.app/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/screens.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/ui/**'
+      - 'apps/ui.immich.app/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/screens.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/.mise/config.toml
+
+jobs:
+  screens:
+    name: Screens
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: token
+        uses: immich-app/devtools/actions/create-workflow-token@f57efd0cf8c0f7724404c0039ed70ba5a4e089a6 # create-workflow-token-action-v3.1.1
+        with:
+          client-id: ${{ secrets.PUSH_O_MATIC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUSH_O_MATIC_APP_KEY }}
+          permission-contents: read
+
+      - name: Setup Mise
+        uses: immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3 # use-mise-action-v3.2.5
+        with:
+          github_token: ${{ steps.token.outputs.token }}
+
+      - name: Get pnpm store directory
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Run install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build:packages
+
+      - name: Run sync
+        run: pnpm sync
+
+      - name: Install Playwright browsers
+        run: mise run playwright-install
+
+      - name: Capture screens
+        run: pnpm --filter ui.immich.app test:screens
+
+      - name: Publish screens
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false
+        run: pnpm --filter ui.immich.app exec squint publish squint-report --project ui

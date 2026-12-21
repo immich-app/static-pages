@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { TimelineItem } from '#lib';
-  import { posts, siteMetadata } from '#lib';
+  import { posts } from '#lib';
   import PageContent from '#lib/components/PageContent.svelte';
   import Timeline from '#lib/components/Timeline.svelte';
   import { asGithubLink, Heading, SiteMetadata, Stack, Text } from '@immich/ui';
@@ -235,7 +235,7 @@
   };
 </script>
 
-<SiteMetadata site={siteMetadata} page={pageMetadata} />
+<SiteMetadata page={pageMetadata} />
 
 <PageContent>
   <Stack class="text-center" gap={4}>

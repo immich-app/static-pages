@@ -269,6 +269,16 @@ exports[`markup > should render text-code.md correctly 1`] = `
 }
 `;
 
+exports[`markup > should render text-entity.md correctly 1`] = `
+{
+  "code": "<script>
+  import { Markdown } from '@immich/ui';
+</script>
+<Markdown.Paragraph><strong>Bold</strong> &mdash; text with AT&amp;T and a &lt; b.</Markdown.Paragraph>
+",
+}
+`;
+
 exports[`markup > should render text-italic.md correctly 1`] = `
 {
   "code": "<script>

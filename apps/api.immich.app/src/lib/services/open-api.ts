@@ -1,4 +1,3 @@
-import { goto } from '$app/navigation';
 import type { Path } from '$app/types';
 import { PUBLIC_IMMICH_SPEC_URL } from '$app/env/public';
 import { ApiPage } from '#lib';
@@ -329,46 +328,49 @@ export const getOpenApi = () => {
 };
 
 export const getOpenApiProviders = () => {
-  const commands: ActionItem[] = [];
-
   try {
-    const { tags, models } = getOpenApi();
-
-    for (const tag of tags) {
-      commands.push({
-        icon: mdiTagMultiple,
-        iconClass: 'text-pink-700 dark:text-pink-200',
-        title: tag.name,
-        tags: ['Tag'],
-        onAction: () => goto(tag.href),
-      });
-
-      for (const endpoint of tag.endpoints) {
-        commands.push({
-          icon: mdiApi,
-          iconClass: 'text-indigo-700 dark:text-indigo-200',
-          title: endpoint.name,
-          description: endpoint.description,
-          tags: ['Endpoint', tag.name],
-          onAction: () => goto(endpoint.href),
-        });
-      }
-    }
-
-    for (const model of models) {
-      commands.push({
-        icon: mdiTag,
-        iconClass: 'text-violet-700 dark:text-violet-200',
-        title: model.name,
-        description: model.description,
-        tags: ['Model'],
-        onAction: () => goto(model.href),
-        text: model.title,
-      });
-    }
+    return [getSearchProvider(getOpenApi())];
   } catch {
-    // noop
+    return [];
+  }
+};
+
+export const getSearchProvider = ({ tags, models }: ReturnType<typeof parseSpec>) => {
+  const actions: ActionItem[] = [];
+
+  for (const tag of tags) {
+    actions.push({
+      icon: mdiTagMultiple,
+      iconClass: 'text-pink-700 dark:text-pink-200',
+      title: tag.name,
+      tags: ['Tag'],
+      href: tag.href,
+    });
+
+    for (const endpoint of tag.endpoints) {
+      actions.push({
+        icon: mdiApi,
+        iconClass: 'text-indigo-700 dark:text-indigo-200',
+        title: `${endpoint.name} | ${endpoint.method} ${endpoint.route}`,
+        description: endpoint.description,
+        tags: ['Endpoint', tag.name],
+        text: endpoint.summary,
+        href: endpoint.href,
+      });
+    }
   }
 
-  return [defaultProvider({ name: 'Search', actions: commands, options: { threshold: 0.4 } })];
+  for (const model of models) {
+    actions.push({
+      icon: mdiTag,
+      iconClass: 'text-violet-700 dark:text-violet-200',
+      title: model.name,
+      description: model.description,
+      tags: ['Model'],
+      href: model.href,
+      text: model.title,
+    });
+  }
+
+  return defaultProvider({ name: 'Search', actions, options: { threshold: 0.4 } });
 };

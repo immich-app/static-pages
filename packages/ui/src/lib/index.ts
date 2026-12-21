@@ -13,6 +13,8 @@ export { default as obtainiumBadge } from '#lib/assets/obtainium-badge.png';
 export { default as playStoreBadge } from '#lib/assets/playstore-badge.png';
 
 // components
+export { default as Accordion } from '#lib/components/Accordion/Accordion.svelte';
+export { default as AccordionItem } from '#lib/components/Accordion/AccordionItem.svelte';
 export { default as ActionBar } from '#lib/components/ActionBar/ActionBar.svelte';
 export { default as ActionButton } from '#lib/components/ActionButton/ActionButton.svelte';
 export { default as Alert } from '#lib/components/Alert/Alert.svelte';
@@ -50,6 +52,7 @@ export { default as ControlBarHeader } from '#lib/components/ControlBar/ControlB
 export { default as ControlBarOverflow } from '#lib/components/ControlBar/ControlBarOverflow.svelte';
 export { default as ControlBarTitle } from '#lib/components/ControlBar/ControlBarTitle.svelte';
 export { default as DatePicker } from '#lib/components/DatePicker/DatePicker.svelte';
+export { default as EmptyState } from '#lib/components/EmptyState/EmptyState.svelte';
 export { default as Field } from '#lib/components/Field/Field.svelte';
 export { default as FormatBytes } from '#lib/components/FormatBytes/FormatBytes.svelte';
 export { default as FormModal } from '#lib/components/FormModal/FormModal.svelte';
@@ -118,6 +121,7 @@ export * from '#lib/services/logo-manager.svelte.js';
 export * from '#lib/services/menu-manager.svelte.js';
 export * from '#lib/services/modal-manager.svelte.js';
 export * from '#lib/services/screencast-manager.svelte.js';
+export * from '#lib/services/site-metadata.js';
 export * from '#lib/services/theme-manager.svelte.js';
 export * from '#lib/services/toast-manager.svelte.js';
 export * from '#lib/services/translation.svelte.js';

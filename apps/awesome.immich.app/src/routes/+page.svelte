@@ -57,7 +57,7 @@
   </button>
 {/snippet}
 
-<SiteMetadata site={siteMetadata} />
+<SiteMetadata />
 
 <Heading size="giant">{siteMetadata.title}</Heading>
 <Text size="large" color="muted">{siteMetadata.description}</Text>

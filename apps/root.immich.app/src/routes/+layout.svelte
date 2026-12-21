@@ -1,6 +1,7 @@
 <script lang="ts">
   import { afterNavigate, beforeNavigate } from '$app/navigation';
   import { page } from '$app/state';
+  import { siteMetadata } from '#lib';
   import '#lib/app.css';
   import { getSearchProvider } from '#lib/search.js';
   import {
@@ -8,6 +9,7 @@
     CommandPaletteProvider,
     getSiteProviders,
     ScreencastOverlay,
+    setSiteMetadata,
     TooltipProvider,
   } from '@immich/ui';
   import { onMount, type Snippet } from 'svelte';
@@ -46,6 +48,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
+  setSiteMetadata(siteMetadata);
   commandPaletteManager.enable();
 </script>
 
