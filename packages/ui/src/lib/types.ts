@@ -283,6 +283,14 @@ export type PasswordInputProps = BaseInputProps<string> & {
   isVisible?: boolean;
 };
 
+export type SearchInputProps = BaseInputProps<string> & {
+  translations?: TranslationProps<'clear'>;
+  loading?: boolean;
+  debounce?: number;
+  onSearch?: (value: string) => void;
+  onReset?: () => void;
+};
+
 export type PinInputProps = {
   ref?: HTMLInputElement | null;
   class?: string;

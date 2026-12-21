@@ -3,6 +3,7 @@ import type { TranslationProps } from '#lib/types.js';
 const defaultTranslations = {
   // common
   cancel: 'Cancel',
+  clear: 'Clear',
   close: 'Close',
   confirm: 'Confirm',
   expand: 'Expand',
