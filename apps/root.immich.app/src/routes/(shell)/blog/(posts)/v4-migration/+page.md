@@ -81,6 +81,12 @@ The environment variable `MACHINE_LEARNING_MODEL_REVISION` now defaults to `v2`
 
 ---
 
+### Postgres VectorChord extension
+
+The minimum version of VectorChord Immich requires has been bumped to `v0.4`. If you are on an older version, updating should be as simple as using a newer Postgres image.
+
+---
+
 ### System config and environment variables
 
 Immich now supports overwriting any admin config setting with an environment variable. They are all prefixed with `IMMICH_CONFIG_` and then follow the path of the setting in its JSON format (cf. the JSON config file).
