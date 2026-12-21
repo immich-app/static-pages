@@ -8,13 +8,13 @@
     label: string;
     search: (query: string, options: { signal: AbortSignal }) => Promise<Person[]>;
     selected?: Person;
-    delay?: number;
+    debounce?: number;
   };
 
-  let { label, search, selected = $bindable(), delay }: Props = $props();
+  let { label, search, selected = $bindable(), debounce }: Props = $props();
 </script>
 
 <Field {label}>
-  <AsyncCombobox bind:selected {search} {delay} toOption={(person) => ({ label: person.name, value: person.id })} />
+  <AsyncCombobox bind:selected {search} {debounce} toOption={(person) => ({ label: person.name, value: person.id })} />
 </Field>
 <output>Selected: {selected?.name ?? 'none'}</output>

@@ -33,7 +33,7 @@ const optionNames = () =>
 describe('AsyncCombobox', () => {
   test('searches once for a burst of typing', async ({ app, render }) => {
     const search = vi.fn(searchByName);
-    await render(AsyncComboboxField, { label: 'Person', search, delay: 1500 });
+    await render(AsyncComboboxField, { label: 'Person', search, debounce: 1500 });
 
     await app.typeInField('Person', 'a');
     await app.press('l');

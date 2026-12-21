@@ -359,7 +359,7 @@ export type AsyncComboboxProps<T> = ComboboxCommonProps & {
   toOption: (item: T) => ComboboxOption;
   selected?: T;
   onChange?: (item: T | undefined) => void;
-  delay?: number;
+  debounce?: number;
   item?: Snippet<[T]>;
 };
 

@@ -8,7 +8,7 @@
     toOption,
     selected = $bindable(),
     onChange,
-    delay = 250,
+    debounce = 250,
     item,
     ...restProps
   }: AsyncComboboxProps<T> = $props();
@@ -34,7 +34,7 @@
 
   const handleSearch = (text: string) => {
     query = text;
-    schedule(delay);
+    schedule(debounce);
   };
 
   const handleOpenChange = (open: boolean) => {
