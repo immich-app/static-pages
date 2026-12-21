@@ -26,6 +26,9 @@ const defaultTranslations = {
   // theme switcher
   dark_theme: 'Toggle dark theme',
 
+  // combobox
+  show_options: 'Show options',
+
   // context menu
   open_menu: 'Open menu',
 

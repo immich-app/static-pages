@@ -39,6 +39,7 @@ export { default as Checkbox } from '#lib/components/Checkbox/Checkbox.svelte';
 export { default as CloseButton } from '#lib/components/CloseButton/CloseButton.svelte';
 export { default as Code } from '#lib/components/Code/Code.svelte';
 export { default as CodeBlock } from '#lib/components/CodeBlock/CodeBlock.svelte';
+export { default as Combobox } from '#lib/components/Combobox/Combobox.svelte';
 export { default as CommandPaletteButton } from '#lib/components/CommandPalette/CommandPaletteButton.svelte';
 export { default as CommandPaletteDefaultProvider } from '#lib/components/CommandPalette/CommandPaletteDefaultProvider.svelte';
 export { default as CommandPaletteProvider } from '#lib/components/CommandPalette/CommandPaletteProvider.svelte';

@@ -334,6 +334,23 @@ export type MultiSelectProps<T extends string> = SelectCommonProps<T> & {
   onSelect?: (options: SelectOption<T>[]) => void;
 };
 
+export type ComboboxOption<T extends string = string> = {
+  label: string;
+  value: T;
+};
+
+export type ComboboxProps<T extends string> = {
+  options: ComboboxOption<T>[];
+  value?: T;
+  onChange?: (value: T | undefined) => void;
+  placeholder?: string;
+  filter?: (option: ComboboxOption<T>, query: string) => boolean;
+  size?: Size;
+  shape?: Shape;
+  class?: string;
+  translations?: TranslationProps<'show_options' | 'search_no_results'>;
+};
+
 export type ToastWithId = ToastItem & { id: string };
 
 type ToastOpenProps = {
