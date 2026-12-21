@@ -339,16 +339,19 @@ export type ComboboxOption<T extends string = string> = {
   value: T;
 };
 
-export type ComboboxProps<T extends string> = {
-  options: ComboboxOption<T>[];
-  value?: T;
-  onChange?: (value: T | undefined) => void;
+export type ComboboxCommonProps = {
   placeholder?: string;
-  filter?: (option: ComboboxOption<T>, query: string) => boolean;
   size?: Size;
   shape?: Shape;
   class?: string;
   translations?: TranslationProps<'show_options' | 'search_no_results'>;
+};
+
+export type ComboboxProps<T extends string> = ComboboxCommonProps & {
+  options: ComboboxOption<T>[];
+  value?: T;
+  onChange?: (value: T | undefined) => void;
+  filter?: (option: ComboboxOption<T>, query: string) => boolean;
 };
 
 export type ToastWithId = ToastItem & { id: string };
