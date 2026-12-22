@@ -76,6 +76,14 @@ export default defineConfig([
       'tscompat/tscompat': ['error', { browserslist: uiBrowsers }],
     },
   },
+  {
+    files: ['packages/exif/**/*.ts'],
+    rules: {
+      'unicorn/prefer-number-coercion': 'off',
+      'unicorn/no-array-callback-reference': 'off',
+      'unicorn/no-array-method-this-argument': 'off',
+    },
+  },
   ...readdirSync('apps').map((name) => ({
     files: ['apps/**/*.svelte'],
     extends: [eslintPluginBetterTailwindcss.configs.recommended],

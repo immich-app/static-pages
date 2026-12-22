@@ -25,6 +25,9 @@
     "packages/svelte-markdown-preprocess": {
       "component": "svelte-markdown-preprocess"
     },
+    "packages/exif": {
+      "component": "exif"
+    },
     "packages/ui": {
       "component": "ui"
     }
