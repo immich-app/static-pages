@@ -2,8 +2,8 @@
 opentofu = "1.13.11"
 terragrunt = "1.2.4"
 node = "26.15.1"
-pnpm = "12.29.0"
-wrangler = "4.173.1"
+pnpm = "12.30.1"
+wrangler = "4.175.0"
 
 [env]
 OP_ACCOUNT = "immich.1password.com"
