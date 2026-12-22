@@ -561,6 +561,14 @@ third`,
         expected: '[docs](https://a.b)\\\nnext\n',
       },
       { name: 'an escaped backslash as text', text: String.raw`a \\n b`, expected: 'a \\n b\n' },
+      {
+        name: 'a typed escape at the start of a line',
+        text: String.raw`\\> 3000 commits`,
+        expected: '&gt; 3000 commits\n',
+      },
+      { name: 'typed escapes in text', text: String.raw`a \\< b \\{c\\}`, expected: 'a &lt; b &lbrace;c&rbrace;\n' },
+      { name: 'a typed escape in code as written', text: '`a \\> b`', expected: '`a \\> b`\n' },
+      { name: 'a quote', text: '> 3000 commits', expected: '> 3000 commits\n' },
       { name: 'code as written', text: String.raw`call ${'`'}printf("\n")${'`'}`, expected: 'call `printf("\\n")`\n' },
     ])('should render outline $name', async ({ text, expected }) => {
       outlineMock.getDocument.mockResolvedValue({

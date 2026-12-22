@@ -32,6 +32,12 @@ Required environment variables:
 
 The post URL may also be supplied via `OUTLINE_POST_URL` instead of an argument.
 
+## Escaping
+
+Outline does not escape `<`, `>`, `{` or `}`, so a line of text starting with `>` is exported exactly
+like a quote. To keep one of these characters as text, type a backslash before it in Outline:
+`\> 3000 commits`. Everything else Outline escapes by itself.
+
 ## Cleanup
 
 Imports never delete, so re-imports and pipeline changes leave old objects behind. The

@@ -1,4 +1,4 @@
-import type { Break, Image, Link, Parent, PhrasingContent } from 'mdast';
+import type { Break, Html, Image, Link, Parent, PhrasingContent, Text } from 'mdast';
 import { join } from 'node:path';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
@@ -13,6 +13,7 @@ import {
   MARKUP,
   OUTLINE_EMPTY_PARAGRAPH,
   OUTLINE_HARD_BREAK,
+  OUTLINE_TYPED_ESCAPE,
   PIPELINE_VERSION,
   SMART_QUOTES,
 } from '../constants.js';
@@ -27,7 +28,7 @@ const cleanTitle = (title: string | null | undefined): string | undefined =>
   title && !title.startsWith(' =') ? title : undefined;
 
 // The markup lands in a Svelte template, where a bare brace would open an expression.
-const ATTRIBUTE_ESCAPES: Record<string, string> = {
+const SVELTE_ENTITIES: Record<string, string> = {
   '&': '&amp;',
   '"': '&quot;',
   '<': '&lt;',
@@ -40,8 +41,7 @@ const attributes = (values: Record<string, string | number | undefined>): string
   Object.entries(values)
     .filter(([, value]) => value !== undefined)
     .map(
-      ([key, value]) =>
-        ` ${key}="${String(value).replaceAll(/[&"<>{}]/g, (character) => ATTRIBUTE_ESCAPES[character])}"`,
+      ([key, value]) => ` ${key}="${String(value).replaceAll(/[&"<>{}]/g, (character) => SVELTE_ENTITIES[character])}"`,
     )
     .join('');
 
@@ -212,6 +212,27 @@ const relinkBareUrls = (document: MarkdownDocument): void => {
   });
 };
 
+const convertTypedEscapes = (document: MarkdownDocument): void => {
+  visit(document, 'text', (node, index, parent) => {
+    if (!parent || typeof index !== 'number') {
+      return;
+    }
+
+    const parts = node.value.split(OUTLINE_TYPED_ESCAPE);
+    if (parts.length === 1) {
+      return;
+    }
+
+    const children = parts
+      .map((value, partIndex): Html | Text =>
+        partIndex % 2 === 0 ? { type: 'text', value } : { type: 'html', value: SVELTE_ENTITIES[value] },
+      )
+      .filter(({ value }) => value);
+    parent.children.splice(index, 1, ...children);
+    return index + children.length;
+  });
+};
+
 const straightenMarkupQuotes = (content: string): string =>
   content.replaceAll(MARKUP, (markup) =>
     Array.from(markup, (character) => SMART_QUOTES[character] ?? character).join(''),
@@ -269,6 +290,7 @@ export class ImportService {
     convertHardBreaks(document, source);
     relinkBareUrls(document);
     removeEmptyParagraphs(document);
+    convertTypedEscapes(document);
     const firstAsCover = postType !== 'release';
 
     let cover: Record<string, unknown> | undefined;
