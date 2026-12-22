@@ -591,6 +591,11 @@
         "description": "Set up Immich with External Libraries on your Rockstor NAS server.",
         "websiteUrl": "https://rockstor.com/docs/interface/docker-based-rock-ons/immich.html",
         "sourceCodeUrl": "https://github.com/rockstor/rockstor-doc"
+      },
+      {
+        "title": "Immich installation guide (Dutch)",
+        "description": "A Dutch-language, step-by-step guide to setting up your own Immich server from scratch: preparing the hardware, installing and configuring Immich, importing your photo library, backups, updates & maintenance, and secure remote access via VPN and DDNS. Aimed at motivated IT users, not experts.",
+        "websiteUrl": "https://github.com/IsabelDR/immich-installatiegids"
       }
     ]
   }
