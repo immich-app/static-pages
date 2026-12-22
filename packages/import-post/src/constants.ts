@@ -24,3 +24,5 @@ export const OUTLINE_EMPTY_PARAGRAPH = '\\';
 export const OUTLINE_HARD_BREAK = 'n';
 
 export const MARKDOWN_ESCAPABLE = /[!-/:-@[-`{-~]/;
+
+export const OUTLINE_TYPED_ESCAPE = /\\([<>{}])/;
