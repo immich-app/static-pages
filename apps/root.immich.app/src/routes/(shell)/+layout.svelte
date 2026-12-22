@@ -3,6 +3,7 @@
   import { page } from '$app/state';
   import { posts } from '#lib';
   import FutoCoin from '#lib/components/FutoCoin.svelte';
+  import { Routes } from '#lib/route.js';
   import '#lib/app.css';
   import {
     AnnouncementBanner,
@@ -30,6 +31,7 @@
     mdiPostOutline,
     mdiScriptTextOutline,
     mdiShoppingOutline,
+    mdiToolboxOutline,
   } from '@mdi/js';
   import { DateTime } from 'luxon';
   import { siGithub } from 'simple-icons';
@@ -122,6 +124,8 @@
 
             <Button href="/roadmap" variant="ghost" color={withActiveColor('/roadmap')}>Roadmap</Button>
 
+            <Button href={Routes.tools()} variant="ghost" color={withActiveColor(Routes.tools())}>Tools</Button>
+
             <Button trailingIcon={mdiOpenInNew} href={Constants.Sites.Store} color="secondary" variant="ghost">
               Merch
             </Button>
@@ -165,6 +169,7 @@
         <NavbarItem title="Documentation" href={Constants.Sites.Docs} icon={mdiScriptTextOutline} />
         <NavbarItem title="Blog" href="/blog" icon={mdiPostOutline} />
         <NavbarItem title="Roadmap" href="/roadmap" icon={mdiChartGantt} />
+        <NavbarItem title="Tools" href={Routes.tools()} icon={mdiToolboxOutline} />
         <NavbarItem title="FUTO" href="https://futo.tech" icon={{ icon: futoSymbol, color: futoBrandFill }} />
         <NavbarItem title="Download" href="/download" icon={mdiDownload} />
         <NavbarItem title="Merch" href={Constants.Sites.Store} icon={mdiShoppingOutline} />

@@ -7,6 +7,7 @@
   import { highlightedLines } from '#lib/compose/highlight.js';
   import { ML_ACCELS, TRANSCODE_ACCELS } from '#lib/compose/hwaccel.js';
   import { decodeShare, encodeShare, randomPassword } from '#lib/compose/share.js';
+  import { Routes } from '#lib/route.js';
   import {
     ActionBar,
     ActionButton,
@@ -277,7 +278,7 @@
         closeIcon={mdiArrowLeft}
         translations={{ close: 'Back' }}
         closeOnEsc={false}
-        onClose={() => goto('/download')}
+        onClose={() => goto(Routes.tools())}
         static
         shape="round"
         variant="filled"
