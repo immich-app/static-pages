@@ -86,6 +86,7 @@ export { default as NumberInput } from '#lib/components/NumberInput/NumberInput.
 export { default as PageFooterNavigation } from '#lib/components/PageFooterNavigation/PageFooterNavigation.svelte';
 export { default as PasswordInput } from '#lib/components/PasswordInput/PasswordInput.svelte';
 export { default as PinInput } from '#lib/components/PinInput/PinInput.svelte';
+export { default as Portal } from '#lib/components/Portal/Portal.svelte';
 export { default as ProgressBar } from '#lib/components/ProgressBar/ProgressBar.svelte';
 export { default as ScreencastOverlay } from '#lib/components/ScreencastOverlay/ScreencastOverlay.svelte';
 export { default as Scrollable } from '#lib/components/Scrollable/Scrollable.svelte';

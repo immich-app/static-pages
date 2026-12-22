@@ -216,6 +216,12 @@ export type StackProps = StackBaseProps & {
 export type HStackProps = StackBaseProps;
 export type VStackProps = StackBaseProps;
 
+export type PortalProps = {
+  to?: Element | string;
+  disabled?: boolean;
+  children?: Snippet;
+};
+
 export type LabelProps = {
   label?: string;
   class?: string;
