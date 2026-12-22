@@ -2,7 +2,7 @@
 import fmUntyped, { FrontMatterOptions, FrontMatterResult } from 'front-matter';
 import { Marked, MarkedExtension, Token, Tokens } from 'marked';
 import { emojify } from 'node-emoji';
-import { createAttributes, createSlugger, escapeHtml, escapeSvelteCode } from './utility.js';
+import { createAttributes, createSlugger, escapeHtml, escapeSvelteCode, escapeSvelteText } from './utility.js';
 
 const fm = fmUntyped as unknown as <T>(file: string, options?: FrontMatterOptions) => FrontMatterResult<T>;
 
@@ -215,7 +215,7 @@ export const markedSvelte = (): MarkedExtension => {
           return token.tokens ? this.parser.parseInline(token.tokens) : normalizeText(token.text);
         }
 
-        return token.text;
+        return escapeSvelteText(token.text);
       },
 
       image({ href, text: alt, title }) {

@@ -51,3 +51,18 @@ describe('image beside text', () => {
     expect(output?.code).toContain('<Markdown.Paragraph> here</Markdown.Paragraph>');
   });
 });
+
+describe('backslash escape', () => {
+  it.each([
+    { content: String.raw`\> 3000 commits`, expected: '&gt; 3000 commits' },
+    { content: String.raw`1 \< 2`, expected: '1 &lt; 2' },
+    { content: String.raw`\&amp;`, expected: '&amp;amp;' },
+    { content: String.raw`\{name\}`, expected: '&#123;name&#125;' },
+    { content: String.raw`\{#if name}`, expected: '&#123;#if name}' },
+    { content: String.raw`\*name\*`, expected: '*name*' },
+  ])('should render $content literally', async ({ content, expected }) => {
+    const sut = svelteMarkdownPreprocess({});
+    const output = await sut.markup({ content, filename: 'a.md' });
+    expect(output?.code).toContain(`<Markdown.Paragraph>${expected}</Markdown.Paragraph>`);
+  });
+});
