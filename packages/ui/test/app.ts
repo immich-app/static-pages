@@ -10,6 +10,7 @@ export const createApp = () => ({
   combobox,
   option,
   spinner: () => page.getByTestId('loading-spinner'),
+  skeleton: () => page.getByTestId('skeleton'),
   selectOption: async (label: string, name: string) => {
     await combobox(label).click();
     await option(name).click();
