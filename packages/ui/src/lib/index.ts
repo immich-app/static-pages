@@ -92,6 +92,7 @@ export { default as Scrollable } from '#lib/components/Scrollable/Scrollable.sve
 export { default as SearchInput } from '#lib/components/SearchInput/SearchInput.svelte';
 export { default as Select } from '#lib/components/Select/Select.svelte';
 export { default as SiteMetadata } from '#lib/components/SiteMetadata/SiteMetadata.svelte';
+export { default as Skeleton } from '#lib/components/Skeleton/Skeleton.svelte';
 export { default as HStack } from '#lib/components/Stack/HStack.svelte';
 export { default as Stack } from '#lib/components/Stack/Stack.svelte';
 export { default as VStack } from '#lib/components/Stack/VStack.svelte';
