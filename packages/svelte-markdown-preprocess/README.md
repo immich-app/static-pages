@@ -89,6 +89,17 @@ The preprocessor looks up the current page and passes it as a `doc` prop.
 `doc` is optional because markdown outside of `src/routes` still gets a layout, but has no entry in
 the collection.
 
+## Escaping
+
+A backslash before a punctuation character renders it literally, as in standard markdown. It also works
+for the characters Svelte treats as syntax.
+
+| Markdown          | Renders as       |
+| ----------------- | ---------------- |
+| `\> 3000 commits` | `> 3000 commits` |
+| `1 \< 2`          | `1 < 2`          |
+| `\{name\}`        | `{name}`         |
+
 ## The virtual module
 
 ```ts

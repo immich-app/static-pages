@@ -40,6 +40,8 @@ export const escapeHtml = (text: string) => {
     .replaceAll("'", '&#39;');
 };
 
+export const escapeSvelteText = (text: string) => escapeHtml(text).replaceAll('{', '&#123;').replaceAll('}', '&#125;');
+
 export const escapeSvelteCode = (text: string) => {
   let escaped = text;
 
