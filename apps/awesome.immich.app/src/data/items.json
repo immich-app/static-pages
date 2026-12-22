@@ -587,9 +587,9 @@
         "sourceCodeUrl": "https://github.com/rockstor/rockstor-doc"
       },
       {
-       "title": "Jouw Immich",
-       "description": "Een stappenplan voor gemotiveerde IT-gebruikers. Nederlandstalige gids voor je eigen Immich-fotoserver, van a tot z.",
-       "websiteUrl": "https://github.com/IsabelDR/immich-installatiegids"
+        "title": "Immich installation guide (Dutch)",
+        "description": "A Dutch-language, step-by-step guide to setting up your own Immich server from scratch: preparing the hardware, installing and configuring Immich, importing your photo library, backups, updates & maintenance, and secure remote access via VPN and DDNS. Aimed at motivated IT users, not experts.",
+        "websiteUrl": "https://github.com/IsabelDR/immich-installatiegids"
       }
     ]
   }
