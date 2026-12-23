@@ -29,8 +29,6 @@ If you made your `docker-compose.yml` with the [Docker Compose builder](/docker-
 
 Then pull the new images and restart Immich with `docker compose pull && docker compose up -d`. Read the breaking changes below before you upgrade.
 
----
-
 ## Breaking changes
 
 This release includes a few breaking changes and deprecations. We are also officially migrating to PostgreSQL 19; while this is not required just yet, we do recommend that you upgrade for the improvements it brings. This post aims to document, explain, and guide users as they upgrade to `v4`. Found something missing? Let us know and we’ll get it fixed.
