@@ -143,7 +143,7 @@
                     <Select.Group>
                       {#each Array.from({ length: 12 }, (_, i) => i + 1) as month (month)}
                         <Select.Item
-                          value={month.toString()}
+                          value={String(month)}
                           label={new Intl.DateTimeFormat(getLocale(), { month: 'long' }).format(
                             new Date(2000, month - 1),
                           )}
@@ -174,8 +174,8 @@
                       <Select.Group>
                         {#each generateYearRange() as year (year)}
                           <Select.Item
-                            value={year.toString()}
-                            label={year.toString()}
+                            value={String(year)}
+                            label={String(year)}
                             class="px-2 py-1 hover:bg-light-200 dark:hover:bg-light-300 cursor-pointer rounded-md data-highlighted:bg-light-300 outline-none text-sm font-medium"
                           >
                             {year}

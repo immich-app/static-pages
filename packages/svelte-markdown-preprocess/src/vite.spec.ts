@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { getHeaders, getHrefFromPath, isMarkdownPath } from './vite.js';
 
+const WAVING_HAND = '\u{1F44B}';
+
 describe('getHeaders', () => {
   test('keeps level two and three headings with anchors matching the rendered ids', () => {
     expect(getHeaders('# Title\n\n## Using `restic`\n\nText\n\n### Sub heading\n\n#### Deep\n')).toEqual([
@@ -27,7 +29,7 @@ describe('getHeaders', () => {
 
   test('replaces emoji shortcodes in the text, but not in the anchor', () => {
     expect(getHeaders('## Bye bye interns! :wave:\n')).toEqual([
-      { id: 'bye-bye-interns-', text: 'Bye bye interns! \u{1F44B}', level: 2 },
+      { id: 'bye-bye-interns-', text: `Bye bye interns! ${WAVING_HAND}`, level: 2 },
     ]);
   });
 

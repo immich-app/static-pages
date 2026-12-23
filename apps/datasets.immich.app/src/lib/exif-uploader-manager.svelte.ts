@@ -42,10 +42,6 @@ class ExifUploaderManager implements UploadableAssets {
   selectedMetadata = $state<Partial<EXIFAsset['metadata']>>({});
   submitDisabled = $state(true);
 
-  constructor() {
-    this.assets = [];
-  }
-
   async addAsset(asset: File) {
     if (asset.size > MAX_FILE_SIZE) {
       toastManager.danger(`File "${asset.name}" exceeds the ${MAX_FILE_SIZE / (1024 * 1024)}MB size limit.`);

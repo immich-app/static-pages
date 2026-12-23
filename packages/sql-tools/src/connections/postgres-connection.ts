@@ -65,7 +65,7 @@ export const createPostgres = (options: DatabasePostgresOptions = {}) => {
       to: 20,
       from: [20, 1700],
       parse: (value: string) => Number.parseInt(value),
-      serialize: (value: number) => value.toString(),
+      serialize: (value: number) => String(value),
     };
   }
 
