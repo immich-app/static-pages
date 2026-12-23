@@ -9,6 +9,11 @@ title: Migrating to v4
 type: post
 ---
 
+:::tip
+Looking for the release notes? Read them [here](/blog/v4.0.0-release)
+
+:::
+
 ## Upgrading to v4
 
 To upgrade, change `IMMICH_VERSION` in your `.env` file from `v3` to `v4`:
@@ -25,11 +30,6 @@ Then pull the new images and restart Immich with `docker compose pull && docker 
 ---
 
 The purpose of this document is to enumerate all the breaking changes that were introduced as part of Immich v4 and provide migration steps when available.
-
-:::tip
-Looking for the release notes? Read them [here](/blog/v4.0.0-release)
-
-:::
 
 ## Breaking changes
 
