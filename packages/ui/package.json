@@ -55,7 +55,7 @@
     "globals": "^17.0.0",
     "playwright": "^1.65.0",
     "publint": "^0.3.0",
-    "sass": "^1.108.2",
+    "sass": "^2.0.0",
     "svelte": "^5.57.1",
     "svelte-check": "^4.7.5",
     "tailwindcss": "^4.2.2",
