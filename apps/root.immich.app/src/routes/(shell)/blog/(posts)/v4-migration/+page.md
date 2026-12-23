@@ -9,6 +9,21 @@ title: Migrating to v4
 type: post
 ---
 
+## Upgrading to v4
+
+To upgrade, change `IMMICH_VERSION` in your `.env` file from `v3` to `v4`:
+
+```diff
+- IMMICH_VERSION=v3
++ IMMICH_VERSION=v4
+```
+
+If you made your `docker-compose.yml` with the [Docker Compose builder](/docker-compose-builder), set **Immich Version Tag** to `v4` there instead and download the new file.
+
+Then pull the new images and restart Immich with `docker compose pull && docker compose up -d`. Read the breaking changes below before you upgrade.
+
+---
+
 The purpose of this document is to enumerate all the breaking changes that were introduced as part of Immich v4 and provide migration steps when available.
 
 :::tip
