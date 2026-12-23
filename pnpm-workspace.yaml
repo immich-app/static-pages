@@ -26,7 +26,7 @@ shamefullyHoist: false
 verifyDepsBeforeRun: install
 
 overrides:
-  svelte-highlight: 7.27.1
+  svelte-highlight: 7.28.1
 
 minimumReleaseAgeExclude:
   - '@futo-org/*'
