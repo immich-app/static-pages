@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { escapeHtml, escapeSvelteCode, getIdFromText } from './utility.js';
 
+const NON_BREAKING_SPACE = '\u{A0}';
+
 describe('utility', () => {
   describe(getIdFromText.name, () => {
     it('should generate a valid ID from text', () => {
@@ -17,7 +19,7 @@ describe('utility', () => {
     });
 
     it('should treat non-breaking spaces as word separators', () => {
-      expect(getIdFromText('Docker tag for v2\u{A0}versions')).toBe('docker-tag-for-v2-versions');
+      expect(getIdFromText(`Docker tag for v2${NON_BREAKING_SPACE}versions`)).toBe('docker-tag-for-v2-versions');
     });
 
     it('should keep underscores like github does', () => {

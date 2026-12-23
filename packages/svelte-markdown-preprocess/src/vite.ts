@@ -88,11 +88,14 @@ const asDoc = (dir: string, path: string): ServerDoc => {
   return { path, attributes, headers: getHeaders(body), body };
 };
 
+const LINE_SEPARATOR = '\u{2028}';
+const PARAGRAPH_SEPARATOR = '\u{2029}';
+
 const serialize = (value: unknown) =>
   JSON.stringify(value)
     .replaceAll('<', String.raw`\u003c`)
-    .replaceAll('\u{2028}', String.raw`\u2028`)
-    .replaceAll('\u{2029}', String.raw`\u2029`);
+    .replaceAll(LINE_SEPARATOR, String.raw`\u2028`)
+    .replaceAll(PARAGRAPH_SEPARATOR, String.raw`\u2029`);
 
 export const svelteMarkdownVite = <T extends ClientDoc = ClientDoc>(options?: SvelteMarkdownViteOptions<T>): Plugin => {
   const { extensions = ['.md', '.mdx'], onDoc = ({ body: _body, ...doc }: ServerDoc) => doc as T } = options ?? {};
