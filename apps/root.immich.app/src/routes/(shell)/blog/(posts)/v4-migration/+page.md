@@ -9,12 +9,25 @@ title: Migrating to v4
 type: post
 ---
 
-The purpose of this document is to enumerate all the breaking changes that were introduced as part of Immich v4 and provide migration steps when available.
-
 :::tip
 Looking for the release notes? Read them [here](/blog/v4.0.0-release)
 
 :::
+
+The purpose of this document is to enumerate all the breaking changes that were introduced as part of Immich v4 and provide migration steps when available.
+
+## Upgrading to v4
+
+To upgrade, change `IMMICH_VERSION` in your `.env` file from `v3` to `v4`:
+
+```diff
+- IMMICH_VERSION=v3
++ IMMICH_VERSION=v4
+```
+
+If you made your `docker-compose.yml` with the [Docker Compose builder](/docker-compose-builder), set **Immich Version Tag** to `v4` there instead and download the new file.
+
+Then pull the new images and restart Immich with `docker compose pull && docker compose up -d`. Read the breaking changes below before you upgrade.
 
 ## Breaking changes
 
@@ -31,7 +44,7 @@ To upgrade a standard docker compose deployment to Postgres 19, first bring down
 
   database:
     container_name: immich_postgres
--   image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+-   image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
 +   image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -44,9 +57,33 @@ To upgrade a standard docker compose deployment to Postgres 19, first bring down
 [...]
 ```
 
-Once done, Postgres should start up with version 19 and Immich should be able to connect. While upgrading, the Postgres database is going to restart. This can result in your Immich server showing intermittent connection issues. The upgrade has been tested with version 14, 15, 16, 17, and 18 of Postgres.
+Then start everything again with `docker compose up -d`. Postgres upgrades the database before it starts, so Immich may show connection errors until it finishes. The upgrade has been tested with version 14, 15, 16, 17, and 18 of Postgres.
 
-Optionally, once the upgrade is complete, you may choose the image without the `-upgrade` tag. This saves storage space and can be considered a cleanup, but is not necessary and running with the `-upgrade` image is perfectly fine.
+To know when the upgrade has finished, follow the database logs with `docker compose logs -f database`. A successful upgrade logs these lines, with your old version in place of `14`:
+
+```
+[major-upgrade] LOG:  Upgrading PostgreSQL 14 -> 19
+[major-upgrade] LOG:  Transferring 14 -> 19
+[major-upgrade] LOG:  Committing the new cluster
+[major-upgrade] LOG:  Major upgrade 14 -> 19 complete
+...
+LOG:  database system is ready to accept connections
+```
+
+The upgrade drops the vector search indexes, and Immich rebuilds them when it next connects. `docker compose logs immich-server` shows `Reindexed clip_index`, `Reindexed face_index` and `No schema drift detected`. Once Immich is up, check that your photos load and that smart search returns results.
+
+The old database is kept in a `14.bak` folder inside your database folder (`DB_DATA_LOCATION`). To roll back, stop the containers, delete the `19` folder, move the contents of `14.bak` back into the database folder and switch back to the previous image. Once everything looks good, you can delete `14.bak` to free up the space.
+
+Optionally, once the upgrade is complete, switch to the same image without the `-upgrade` suffix. The `-upgrade` image is only needed for the upgrade itself; keeping it is harmless, but it logs a warning on every start.
+
+```diff
+  database:
+    container_name: immich_postgres
+-   image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
++   image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+```
+
+Then run `docker compose up -d` again.
 
 If you run your database some other way, you can upgrade by [backing up your instance](https://docs.immich.app/administration/backup-and-restore/), then starting the new Postgres version pointed at an empty folder and restoring the backup. If you prefer to upgrade in-place, we recommend [PostgreSQL’s update documentation](https://www.postgresql.org/docs/current/upgrading.html) or your deployment method’s equivalent as a starting point.
 
