@@ -37,5 +37,5 @@
       items={[Download, PlayOriginal, MenuItemType.Divider, Delete]}
     />
   </div>
-  <Text size="small" color="muted">Menu opened {opened} times</Text>
+  <Text size="small" color="muted">Menu opened: {opened}</Text>
 </Stack>

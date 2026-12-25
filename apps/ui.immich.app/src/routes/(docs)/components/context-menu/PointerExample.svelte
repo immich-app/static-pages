@@ -20,7 +20,7 @@
 <div
   role="region"
   aria-label="Album"
-  class="border-light-300 grid h-32 place-items-center rounded-xl border border-dashed"
+  class="grid h-32 place-items-center rounded-xl border border-dashed border-light-300"
   {oncontextmenu}
 >
   Right-click anywhere here

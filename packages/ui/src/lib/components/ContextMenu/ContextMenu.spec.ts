@@ -3,7 +3,7 @@ import ContextMenu from '#lib/components/ContextMenu/ContextMenu.svelte';
 import { MenuItemType, type MenuItems } from '#lib/types.js';
 import { test } from '#test/fixtures.js';
 import { render } from 'vitest-browser-svelte';
-import { describe, expect, vi } from 'vitest';
+import { describe, expect, onTestFinished, vi } from 'vitest';
 
 describe('ContextMenu', () => {
   test('does not run a disabled item', async ({ app }) => {
@@ -36,6 +36,22 @@ describe('ContextMenu', () => {
     await expect.poll(() => Math.round(app.menu().element().getBoundingClientRect().top)).toBe(100);
   });
 
+  test('opens inside the fullscreen element', async ({ app }) => {
+    const viewer = document.createElement('section');
+    document.body.append(viewer);
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => viewer });
+    onTestFinished(() => {
+      Reflect.deleteProperty(document, 'fullscreenElement');
+      viewer.remove();
+    });
+    render(ContextMenu, {
+      props: { onClose: vi.fn(), target: { x: 10, y: 10 }, items: [{ title: 'Slideshow', onAction: vi.fn() }] },
+    });
+
+    await expect.element(app.menu()).toBeVisible();
+    expect(viewer.contains(app.menu().element())).toBe(true);
+  });
+
   test('shows the description and shortcut of an item', async ({ app }) => {
     render(ContextMenu, {
       props: {
@@ -50,6 +66,22 @@ describe('ContextMenu', () => {
     await expect.element(app.menuItem('Download')).toHaveAccessibleDescription('Edited version');
     await expect.element(app.menuItem('Download')).toHaveAttribute('aria-keyshortcuts', 'Shift+D');
     await expect.element(app.text('⇧D')).toBeVisible();
+  });
+
+  test('shows items that share a title', async ({ app }) => {
+    render(ContextMenu, {
+      props: {
+        onClose: vi.fn(),
+        target: { x: 10, y: 10 },
+        items: [
+          { title: 'Download', description: 'Original', onAction: vi.fn() },
+          { title: 'Download', description: 'Edited', onAction: vi.fn() },
+        ],
+      },
+    });
+
+    await expect.element(app.menu()).toBeVisible();
+    expect(app.menuItem('Download').elements()).toHaveLength(2);
   });
 
   test('collapses dividers left by hidden items', async ({ app }) => {

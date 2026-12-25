@@ -112,6 +112,7 @@
 
   const { anchor, alignOffset, sideOffset } = $derived(toAnchor(target));
   const { side, align } = $derived(getAlignment(position));
+  const portalTarget = document.fullscreenElement ?? undefined;
 </script>
 
 {#snippet itemIcon(item: ActionItem)}
@@ -137,13 +138,13 @@
 {/snippet}
 
 <DropdownMenu.Root open={true} onOpenChange={() => onClose()}>
-  <DropdownMenu.Portal>
+  <DropdownMenu.Portal to={portalTarget}>
     <DropdownMenu.Content forceMount customAnchor={anchor} {side} {align} {alignOffset} {sideOffset}>
       {#snippet child({ wrapperProps, props, open })}
         {#if open}
           <div {...wrapperProps} class={zIndex.ContextMenu}>
             <div {...props} {...restProps} class={cleanClass(wrapperStyles({ size }), className)} transition:fly>
-              {#each filteredItems as item, i (isMenuItemType(item) ? i : item.title)}
+              {#each filteredItems as item, i (i)}
                 {#if isMenuItemType(item)}
                   <DropdownMenu.Separator class="dark:border-light-300 my-0.5 border-t" />
                 {:else if 'href' in item && !item.disabled}
@@ -178,7 +179,7 @@
               {#if filteredBottomItems.length > 0}
                 <DropdownMenu.Separator class="dark:border-light-300 my-0.5 border-t" />
                 <div class="flex gap-1 px-1">
-                  {#each filteredBottomItems as item (item.title)}
+                  {#each filteredBottomItems as item, i (i)}
                     {#if item.icon}
                       {#if 'href' in item}
                         <DropdownMenu.Item>
