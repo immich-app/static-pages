@@ -56,6 +56,8 @@ export { default as ControlBarTitle } from '#lib/components/ControlBar/ControlBa
 export { default as DatePicker } from '#lib/components/DatePicker/DatePicker.svelte';
 export { default as EmptyState } from '#lib/components/EmptyState/EmptyState.svelte';
 export { default as Field } from '#lib/components/Field/Field.svelte';
+export { default as Form } from '#lib/components/Form/Form.svelte';
+export { default as FormActions } from '#lib/components/Form/FormActions.svelte';
 export { default as FormatBytes } from '#lib/components/FormatBytes/FormatBytes.svelte';
 export { default as FormModal } from '#lib/components/FormModal/FormModal.svelte';
 export { default as FutoLogo } from '#lib/components/FutoLogo/FutoLogo.svelte';
@@ -119,6 +121,8 @@ export { default as TooltipProvider } from '#lib/components/Tooltip/TooltipProvi
 
 // helpers
 export * from '#lib/actions/shortcut.js';
+export { getFormContext } from '#lib/common/context.svelte.js';
+export * from '#lib/components/Form/form-state.svelte.js';
 export * from '#lib/commands.js';
 export * from '#lib/services/command-palette-manager.svelte.js';
 export * from '#lib/services/logo-manager.svelte.js';

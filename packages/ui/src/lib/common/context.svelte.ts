@@ -1,5 +1,6 @@
 import type { ChildKey } from '#lib/constants.js';
 import type { ModalEntry } from '#lib/state/modal-state.svelte.js';
+import type { FormState } from '#lib/components/Form/form-state.svelte.js';
 import type { AccordionContext, ChildContext, ChildData, FieldContext, TableContext } from '#lib/types.js';
 import { withPrefix } from '#lib/utilities/internal.js';
 import { getContext, setContext } from 'svelte';
@@ -44,6 +45,14 @@ export const setFieldHelperTextContext = (helperTextId: () => string | undefined
   setContext(fieldHelperTextKey, helperTextId);
 export const getFieldHelperTextId = () =>
   getContext<undefined | (() => string | undefined)>(fieldHelperTextKey) ?? (() => undefined);
+
+const formKey = Symbol(withPrefix('form'));
+
+export const setFormContext = <T extends object>(context: () => FormState<T>) => setContext(formKey, context);
+export const getFormContext = <T extends object = Record<string, unknown>>() => {
+  const context = getContext<(() => FormState<T>) | undefined>(formKey);
+  return () => context?.();
+};
 
 const tableKey = Symbol(withPrefix('table'));
 
