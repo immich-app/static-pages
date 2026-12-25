@@ -1,9 +1,8 @@
 <script lang="ts">
-  import Button from '#lib/components/Button/Button.svelte';
   import Modal from '#lib/components/Modal/Modal.svelte';
   import ModalBody from '#lib/components/Modal/ModalBody.svelte';
   import ModalFooter from '#lib/components/Modal/ModalFooter.svelte';
-  import HStack from '#lib/components/Stack/HStack.svelte';
+  import FormButtons from '#lib/internal/FormButtons.svelte';
   import { t } from '#lib/services/translation.svelte.js';
   import type { Color, ModalSize } from '#lib/types.js';
   import { generateId } from '#lib/utilities/internal.js';
@@ -77,13 +76,17 @@
     </form>
   </ModalBody>
   <ModalFooter>
-    <HStack fullWidth>
-      <Button shape="round" color={cancelColor} fullWidth onclick={() => onClose()} disabled={loading}>
-        {cancelText}
-      </Button>
-      <Button shape="round" type="submit" color={submitColor} fullWidth {disabled} {loading} form={formId}>
-        {submitText}
-      </Button>
-    </HStack>
+    <FormButtons
+      fullWidth
+      {formId}
+      {loading}
+      secondaryText={cancelText}
+      secondaryColor={cancelColor}
+      secondaryDisabled={loading}
+      onSecondary={() => onClose()}
+      {submitText}
+      {submitColor}
+      submitDisabled={disabled}
+    />
   </ModalFooter>
 </Modal>
