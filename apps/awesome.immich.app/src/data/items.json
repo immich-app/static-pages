@@ -495,6 +495,12 @@
         "description": "Georeferencing web app for photos without GPS data. Estimates positions from capture time between geotagged photos and GPX tracks, shows them on a map, and lets you review and save locations to Immich individually or in batches. Also supports reusable places, timestamp correction and time-zone handling. Uses only the Immich API.",
         "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Album Designer for Immich",
+        "description": "Arrange albums by hand, add headings and text between the photos, and publish them as static web pages with a secret link. Uses only the Immich API, read-only.",
+        "sourceCodeUrl": "https://github.com/teconomix/immich-album-designer",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
