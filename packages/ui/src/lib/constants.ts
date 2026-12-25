@@ -27,6 +27,7 @@ export const zIndex = {
   CarouselImage: 'z-1',
   CodeBlockCopyButton: 'z-10',
   AppShellSidebar: 'z-30',
+  SidePanel: 'z-30',
   AppShellBar: 'z-35',
   ModalBackdrop: 'z-40',
   ModalContent: 'z-50',
