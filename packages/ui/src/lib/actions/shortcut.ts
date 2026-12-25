@@ -54,6 +54,11 @@ export const shortcutLabel = (shortcut: Shortcut) => {
   return label;
 };
 
+export const toAriaShortcut = ({ key, alt, ctrl, shift, meta }: Shortcut) =>
+  [ctrl && 'Control', alt && 'Alt', meta && 'Meta', shift && 'Shift', key.length === 1 ? key.toUpperCase() : key]
+    .filter(Boolean)
+    .join('+');
+
 /** Determines whether an event should be ignored. The event will be ignored if:
 - The element dispatching the event is not the same as the element which the event listener is attached to
 - The element dispatching the event is an input field

@@ -39,6 +39,9 @@ export const createApp = () => ({
   modalCloseButton: (title: string) =>
     page.getByRole('dialog').filter({ hasText: title }).getByRole('button', { name: 'Close', exact: true }),
   pressKey: (key: string) => userEvent.keyboard(key),
+  menu: () => page.getByRole('menu'),
+  menuItem: (name: string) => page.getByRole('menuitem', { name }),
+  separators: () => page.getByRole('separator'),
 });
 
 export type App = ReturnType<typeof createApp>;

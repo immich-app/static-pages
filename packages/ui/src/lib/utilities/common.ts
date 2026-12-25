@@ -1,5 +1,13 @@
 import { goto } from '$app/navigation';
-import { MenuItemType, type GithubLinkProps, type GithubLinkType, type IfLike, type MenuItem } from '#lib/types.js';
+import {
+  MenuItemType,
+  type ActionItem,
+  type GithubLinkProps,
+  type GithubLinkType,
+  type IfLike,
+  type MenuItem,
+  type MenuItems,
+} from '#lib/types.js';
 import type { DateTime } from 'luxon';
 
 export type QueryValue = number | string;
@@ -185,4 +193,23 @@ export const isEnabled = ({ $if }: IfLike) => {
   }
 
   return !!$if();
+};
+
+export const getVisibleMenuItems = (items: MenuItems = []) => {
+  const results: Array<ActionItem | MenuItemType> = [];
+  for (const item of items) {
+    if (!item || (!isMenuItemType(item) && !isEnabled(item))) {
+      continue;
+    }
+
+    const previous = results.at(-1);
+    if (isMenuItemType(item) && (previous === undefined || isMenuItemType(previous))) {
+      continue;
+    }
+
+    results.push(item);
+  }
+
+  const last = results.at(-1);
+  return last !== undefined && isMenuItemType(last) ? results.slice(0, -1) : results;
 };

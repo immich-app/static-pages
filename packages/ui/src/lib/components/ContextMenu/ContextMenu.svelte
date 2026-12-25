@@ -4,9 +4,10 @@
   import Text from '#lib/components/Text/Text.svelte';
   import { zIndex } from '#lib/constants.js';
   import { styleVariants } from '#lib/styles.js';
-  import { type ActionItem, type ContextMenuProps, type MenuItems } from '#lib/types.js';
-  import { isEnabled, isMenuItemType } from '#lib/utilities/common.js';
-  import { cleanClass } from '#lib/utilities/internal.js';
+  import { shortcutLabel, toAriaShortcut } from '#lib/actions/shortcut.js';
+  import { type ActionItem, type ContextMenuProps, type MenuPoint } from '#lib/types.js';
+  import { getVisibleMenuItems, isMenuItemType } from '#lib/utilities/common.js';
+  import { asArray, cleanClass, generateId } from '#lib/utilities/internal.js';
   import { DropdownMenu } from 'bits-ui';
   import { fly } from 'svelte/transition';
   import { tv } from 'tailwind-variants';
@@ -23,7 +24,7 @@
   }: ContextMenuProps = $props();
 
   const itemStyles = tv({
-    base: 'data-highlighted:bg-light-200 flex items-center gap-1 rounded-lg p-1 text-start outline-none hover:cursor-pointer',
+    base: 'data-highlighted:bg-light-200 flex items-center gap-1 rounded-lg p-1 text-start outline-none hover:cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50',
     variants: {
       color: styleVariants.textColor,
       inset: {
@@ -84,37 +85,32 @@
     }
   };
 
-  const getFilteredItems = (items?: MenuItems) => {
-    if (!items) {
-      return [];
-    }
+  const id = generateId();
 
-    const results = [];
-    for (const item of items) {
-      if (item && (isMenuItemType(item) || isEnabled(item))) {
-        results.push(item);
-      }
-    }
+  const itemAria = (item: ActionItem, key: string) => ({
+    'aria-labelledby': `${key}-title`,
+    'aria-describedby': item.description ? `${key}-description` : undefined,
+    'aria-keyshortcuts':
+      asArray(item.shortcuts)
+        .map((shortcut) => toAriaShortcut(shortcut))
+        .join(' ') || undefined,
+  });
 
-    // remove trailing dividers
-    for (let i = results.length - 1; i >= 0; i--) {
-      const item = results[i];
-      if (isMenuItemType(item)) {
-        results.pop();
-        continue;
-      }
+  const filteredItems = $derived(getVisibleMenuItems(items));
+  const filteredBottomItems = $derived(
+    getVisibleMenuItems(bottomItems).filter((item): item is ActionItem => !isMenuItemType(item)),
+  );
 
-      break;
-    }
+  const toAnchor = (target: HTMLElement | MenuPoint) =>
+    target instanceof HTMLElement
+      ? { anchor: target, alignOffset: target.clientWidth / 2, sideOffset: -target.clientHeight / 2 }
+      : {
+          anchor: { getBoundingClientRect: () => new DOMRect(target.x, target.y, 0, 0) },
+          alignOffset: 0,
+          sideOffset: 0,
+        };
 
-    return results;
-  };
-
-  const filteredItems = $derived(getFilteredItems(items));
-  const filteredBottomItems = $derived(getFilteredItems(bottomItems) as ActionItem[]);
-
-  const alignOffset = $derived(target.clientWidth / 2);
-  const sideOffset = $derived(-target.clientHeight / 2);
+  const { anchor, alignOffset, sideOffset } = $derived(toAnchor(target));
   const { side, align } = $derived(getAlignment(position));
 </script>
 
@@ -124,14 +120,25 @@
   {/if}
 {/snippet}
 
-{#snippet itemText(item: ActionItem)}
+{#snippet itemText(item: ActionItem, key: string)}
+  {@const shortcut = asArray(item.shortcuts)[0]}
   {@render itemIcon(item)}
-  <Text class="grow text-start font-medium select-none" size="medium">{item.title}</Text>
+  <span class="flex grow flex-col py-1 pe-2 select-none">
+    <span class="flex items-baseline justify-between gap-4">
+      <Text inline id="{key}-title" class="font-medium" size="medium">{item.title}</Text>
+      {#if shortcut}
+        <Text inline size="small" color="muted">{shortcutLabel(shortcut)}</Text>
+      {/if}
+    </span>
+    {#if item.description}
+      <Text inline id="{key}-description" size="small" color="muted">{item.description}</Text>
+    {/if}
+  </span>
 {/snippet}
 
 <DropdownMenu.Root open={true} onOpenChange={() => onClose()}>
   <DropdownMenu.Portal>
-    <DropdownMenu.Content forceMount customAnchor={target} {side} {align} {alignOffset} {sideOffset}>
+    <DropdownMenu.Content forceMount customAnchor={anchor} {side} {align} {alignOffset} {sideOffset}>
       {#snippet child({ wrapperProps, props, open })}
         {#if open}
           <div {...wrapperProps} class={zIndex.ContextMenu}>
@@ -139,28 +146,31 @@
               {#each filteredItems as item, i (isMenuItemType(item) ? i : item.title)}
                 {#if isMenuItemType(item)}
                   <DropdownMenu.Separator class="dark:border-light-300 my-0.5 border-t" />
-                {:else if 'href' in item}
+                {:else if 'href' in item && !item.disabled}
                   <DropdownMenu.Item>
                     {#snippet child({ props })}
                       <Link
                         underline={false}
                         {...props}
+                        {...itemAria(item, `${id}-${i}`)}
                         onclick={(event: MouseEvent) => item.onAction?.({ action: item, event })}
                         href={item.href}
                         class={itemStyles({ color: item.color, inset: true })}
                       >
-                        {@render itemText(item)}
+                        {@render itemText(item, `${id}-${i}`)}
                       </Link>
                     {/snippet}
                   </DropdownMenu.Item>
                 {:else}
                   <DropdownMenu.Item
                     textValue={item.title}
+                    disabled={item.disabled}
+                    {...itemAria(item, `${id}-${i}`)}
                     closeOnSelect
-                    onSelect={(event) => item.onAction({ action: item, event })}
+                    onSelect={(event) => item.onAction?.({ action: item, event })}
                     class={itemStyles({ color: item.color, inset: true })}
                   >
-                    {@render itemText(item)}
+                    {@render itemText(item, `${id}-${i}`)}
                   </DropdownMenu.Item>
                 {/if}
               {/each}

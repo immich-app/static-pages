@@ -19,7 +19,8 @@
   const common = $derived({
     variant: variantOverride ?? 'ghost',
     color: colorOverride ?? action.color ?? 'secondary',
-    ...('href' in action && { href: action.href }),
+    disabled: action.disabled,
+    ...('href' in action && !action.disabled && { href: action.href }),
     onclick: (event: MouseEvent) => action.onAction?.({ action, event }),
   });
 </script>
