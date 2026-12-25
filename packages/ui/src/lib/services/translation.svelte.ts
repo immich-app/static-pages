@@ -62,6 +62,8 @@ const defaultTranslations = {
   save: 'Save',
 
   supporter: 'Supporter',
+
+  unsaved_change: 'Unsaved change',
 };
 
 export type Translations = typeof defaultTranslations;

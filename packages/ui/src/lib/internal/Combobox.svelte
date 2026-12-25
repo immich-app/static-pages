@@ -1,13 +1,13 @@
 <script lang="ts" generics="T extends string">
-  import { getFieldContext } from '#lib/common/context.svelte.js';
+  import { getFieldContext, getFieldHelperTextId } from '#lib/common/context.svelte.js';
   import Icon from '#lib/components/Icon/Icon.svelte';
   import Label from '#lib/components/Label/Label.svelte';
-  import Text from '#lib/components/Text/Text.svelte';
+  import FieldDescription from '#lib/internal/FieldDescription.svelte';
   import OptionList from '#lib/internal/OptionList.svelte';
   import { t } from '#lib/services/translation.svelte.js';
   import { inputContainerStyles, inputStyles } from '#lib/styles.js';
   import type { ComboboxCommonProps, ComboboxOption } from '#lib/types.js';
-  import { cleanClass } from '#lib/utilities/internal.js';
+  import { cleanClass, joinIds } from '#lib/utilities/internal.js';
   import { mdiChevronDown } from '@mdi/js';
   import { Combobox } from 'bits-ui';
   import type { Snippet } from 'svelte';
@@ -40,6 +40,7 @@
   }: Props = $props();
 
   const context = getFieldContext();
+  const helperTextId = getFieldHelperTextId();
   const { label, description, required, invalid, disabled, ...labelProps } = $derived(context());
   const size = $derived(initialSize ?? labelProps.size ?? 'small');
   const roundedSize = $derived(shape === 'semi-round' ? size : undefined);
@@ -92,7 +93,7 @@
   {/if}
 
   {#if description}
-    <Text color="muted" size="small" id={descriptionId} class="mb-2">{description}</Text>
+    <FieldDescription id={descriptionId} {description} color="muted" class="mb-2" />
   {/if}
 
   <Combobox.Root
@@ -113,7 +114,8 @@
         id={inputId}
         aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : placeholder}
-        aria-describedby={descriptionId}
+        aria-describedby={joinIds(descriptionId, helperTextId())}
+        aria-invalid={invalid || undefined}
         aria-required={!!required}
         {placeholder}
         onclick={(event) => handleClick(event.currentTarget)}
