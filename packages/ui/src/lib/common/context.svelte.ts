@@ -19,10 +19,12 @@ export const getAccordionContext = () => {
 
 const fieldKey = Symbol(withPrefix('field'));
 const fieldHelperTextKey = Symbol(withPrefix('field-helper-text'));
+const fieldsetKey = Symbol(withPrefix('fieldset'));
 
 export const setFieldContext = (context: () => FieldContext) => setContext(fieldKey, context);
 export const getFieldContext = () => {
   const context = getContext<undefined | (() => FieldContext)>(fieldKey);
+  const fieldset = getFieldsetContext();
 
   return () => {
     const {
@@ -36,7 +38,16 @@ export const getFieldContext = () => {
       ...restProps
     } = context?.() || {};
 
-    return { label, description, color, invalid, readOnly, required, disabled, ...restProps };
+    return {
+      label,
+      description,
+      color,
+      invalid,
+      readOnly,
+      required,
+      disabled: disabled || fieldset().disabled,
+      ...restProps,
+    };
   };
 };
 
@@ -44,6 +55,12 @@ export const setFieldHelperTextContext = (helperTextId: () => string | undefined
   setContext(fieldHelperTextKey, helperTextId);
 export const getFieldHelperTextId = () =>
   getContext<undefined | (() => string | undefined)>(fieldHelperTextKey) ?? (() => undefined);
+
+type FieldsetContext = { disabled: boolean };
+
+export const setFieldsetContext = (context: () => FieldsetContext) => setContext(fieldsetKey, context);
+export const getFieldsetContext = () =>
+  getContext<undefined | (() => FieldsetContext)>(fieldsetKey) ?? (() => ({ disabled: false }));
 
 const tableKey = Symbol(withPrefix('table'));
 

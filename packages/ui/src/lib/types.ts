@@ -8,6 +8,7 @@ import type {
   HTMLAnchorAttributes,
   HTMLAttributes,
   HTMLButtonAttributes,
+  HTMLFieldsetAttributes,
   HTMLInputAttributes,
   HTMLLabelAttributes,
   HTMLTextareaAttributes,
@@ -235,6 +236,14 @@ export type FieldContext = {
   required?: boolean | 'indicator';
   readOnly?: boolean;
 } & LabelProps;
+
+export type FieldsetProps = {
+  label?: string;
+  description?: string | Snippet;
+  disabled?: boolean;
+  class?: string;
+  children: Snippet;
+} & Omit<HTMLFieldsetAttributes, 'disabled'>;
 
 export type TableSpacing = Size;
 
