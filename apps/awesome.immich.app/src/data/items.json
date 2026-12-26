@@ -496,6 +496,12 @@
         "websiteUrl": "https://finnfreitag.com/projects/immich-geopic",
         "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Album Designer for Immich",
+        "description": "Arrange albums by hand, add headings and text between the photos, and publish them as static web pages with a secret link. Uses only the Immich API, read-only.",
+        "sourceCodeUrl": "https://github.com/teconomix/immich-album-designer",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
