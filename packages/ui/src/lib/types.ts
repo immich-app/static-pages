@@ -163,6 +163,23 @@ export type CloseButtonProps = {
   translations?: TranslationProps<'close'>;
 } & ButtonOrAnchor;
 
+export type SidePanelProps = {
+  title: string;
+  onClose: () => void;
+  controls?: Snippet;
+  footer?: Snippet;
+  children: Snippet;
+  class?: string;
+  translations?: TranslationProps<'close' | 'back'>;
+} & Omit<HTMLAttributes<HTMLElement>, 'class' | 'title' | 'children'>;
+
+export type SidePanelSectionProps = {
+  title: string;
+  controls?: Snippet;
+  children: Snippet;
+  class?: string;
+} & Omit<HTMLAttributes<HTMLElement>, 'class' | 'title' | 'children'>;
+
 export type ContextMenuButtonProps = ButtonBase & {
   icon?: IconLike;
   position?: ContextMenuPosition;

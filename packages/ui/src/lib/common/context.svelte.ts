@@ -17,6 +17,11 @@ export const getAccordionContext = () => {
   return context;
 };
 
+const sidePanelKey = Symbol(withPrefix('side-panel'));
+
+export const setSidePanelContext = () => setContext(sidePanelKey, true);
+export const isInsideSidePanel = () => getContext<boolean | undefined>(sidePanelKey) ?? false;
+
 const fieldKey = Symbol(withPrefix('field'));
 
 export const setFieldContext = (context: () => FieldContext) => setContext(fieldKey, context);

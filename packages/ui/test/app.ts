@@ -19,6 +19,8 @@ export const createApp = () => ({
   image: (name: string) => page.getByRole('img', { name, exact: true }),
   link,
   main: () => page.getByRole('main'),
+  sidePanel: (name: string) => page.getByRole('complementary', { name, exact: true }),
+  heading: (name: string, level: number) => page.getByRole('heading', { name, level, exact: true }),
   textarea: (label: string) => page.getByRole('textbox', { name: label, exact: true }),
   commandPalette: () => page.getByPlaceholder('Search...', { exact: true }),
   press: (keys: string) => userEvent.keyboard(keys),
