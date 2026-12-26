@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.97.0](https://github.com/immich-app/static-pages/compare/ui-v0.96.2...ui-v0.97.0) (2026-12-26)
+
+
+### Features
+
+* **ui:** accordion component ([#1113](https://github.com/immich-app/static-pages/issues/1113)) ([7349140](https://github.com/immich-app/static-pages/commit/73491402f6f4f25fedcb04e748627601877b3d82))
+* **ui:** async combobox ([#1123](https://github.com/immich-app/static-pages/issues/1123)) ([b05300e](https://github.com/immich-app/static-pages/commit/b05300ef23e38182262e6f769c8de64c79d10de5))
+* **ui:** combobox component ([#1120](https://github.com/immich-app/static-pages/issues/1120)) ([76152e0](https://github.com/immich-app/static-pages/commit/76152e0794ecacf80e3de3d94dbb072350bf488b))
+* **ui:** empty state component ([#1108](https://github.com/immich-app/static-pages/issues/1108)) ([1436865](https://github.com/immich-app/static-pages/commit/1436865f404c830c66f2d7b7bb30a636b083a0fb))
+* **ui:** search input component ([#1116](https://github.com/immich-app/static-pages/issues/1116)) ([0a49da1](https://github.com/immich-app/static-pages/commit/0a49da14aacdc355ae22ef8da1fe5e75469a2aa2))
+* **ui:** site metadata from layout context ([#1103](https://github.com/immich-app/static-pages/issues/1103)) ([8c0d58b](https://github.com/immich-app/static-pages/commit/8c0d58bdcb0ad81557763086443196317a98d197))
+* **ui:** skeleton component ([#1138](https://github.com/immich-app/static-pages/issues/1138)) ([c046fd4](https://github.com/immich-app/static-pages/commit/c046fd45010c4b682a8ddb2720a561d980e95bcc))
+
+
+### Bug Fixes
+
+* **ui:** app shell main landmark ([#1092](https://github.com/immich-app/static-pages/issues/1092)) ([576cbc3](https://github.com/immich-app/static-pages/commit/576cbc3b8ada77be7dad7c3f4119bbb2467b980d))
+* **ui:** code block diff row width ([#1101](https://github.com/immich-app/static-pages/issues/1101)) ([8bb7676](https://github.com/immich-app/static-pages/commit/8bb7676fef53d40147686987b288d3dfa3cc26a1))
+* **ui:** control bar escape ([#1119](https://github.com/immich-app/static-pages/issues/1119)) ([f2cad8a](https://github.com/immich-app/static-pages/commit/f2cad8a36e813b2e3f6235f11d5e244de007d729))
+* **ui:** hide unlabeled icons from assistive tech ([#1091](https://github.com/immich-app/static-pages/issues/1091)) ([8cf4333](https://github.com/immich-app/static-pages/commit/8cf43332d1e554539551c79ae1b98c1810839121))
+* **ui:** keep query and hash in resolveUrl ([#1110](https://github.com/immich-app/static-pages/issues/1110)) ([d9ac0c5](https://github.com/immich-app/static-pages/commit/d9ac0c53a25d91c0593530ac7a947e845fb96de2))
+* **ui:** modals move focus in and have a name ([#1114](https://github.com/immich-app/static-pages/issues/1114)) ([a60092c](https://github.com/immich-app/static-pages/commit/a60092c16f55a5df2a8a2f63ba43ca796f6555c4))
+
 ## [0.96.2](https://github.com/immich-app/static-pages/compare/ui-v0.96.1...ui-v0.96.2) (2026-12-17)
 
 
