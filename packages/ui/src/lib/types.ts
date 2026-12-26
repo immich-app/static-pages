@@ -169,6 +169,7 @@ export type ContextMenuButtonProps = ButtonBase & {
   items: MenuItems;
   bottomItems?: Array<ActionItem | undefined>;
   translations?: TranslationProps<'open_menu'>;
+  onOpen?: () => void;
 } & Omit<HTMLButtonAttributes, 'color' | 'size'>;
 
 export type EmptyStateProps = {
@@ -451,8 +452,10 @@ export type MenuProps = {
 
 export type ContextMenuPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
+export type MenuPoint = { x: number; y: number };
+
 export type ContextMenuBaseProps = MenuProps & {
-  target: HTMLElement;
+  target: HTMLElement | MenuPoint;
   position?: ContextMenuPosition;
 };
 
@@ -503,6 +506,7 @@ export type ActionItem = IfLike &
   (ActionItemFunction | ActionItemLink) & {
     title: string;
     description?: string;
+    disabled?: boolean;
     color?: Color;
     icon?: IconLike;
     iconClass?: string;

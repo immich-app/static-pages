@@ -6,7 +6,7 @@
   import { mdiPlus } from '@mdi/js';
 
   type Props = {
-    action: ActionItem & { data?: { title?: string } };
+    action: ActionItem;
     color?: Color;
     shape?: Shape;
     size?: Size;
@@ -15,26 +15,28 @@
   };
 
   const { action, type = 'icon', shape, size, color: colorOverride, variant: variantOverride }: Props = $props();
-  const { title, icon } = $derived(action);
+  const { title, icon, description } = $derived(action);
   const common = $derived({
     variant: variantOverride ?? 'ghost',
     color: colorOverride ?? action.color ?? 'secondary',
-    ...('href' in action && { href: action.href }),
+    disabled: action.disabled,
+    ...('href' in action && !action.disabled && { href: action.href }),
     onclick: (event: MouseEvent) => action.onAction?.({ action, event }),
   });
 </script>
 
 {#if isEnabled(action)}
   {#if type === 'icon'}
-    <IconButton {...common} {size} shape={shape ?? 'round'} icon={icon ?? mdiPlus} aria-label={title} />
-  {:else if type === 'button'}
-    <Button
+    <IconButton
       {...common}
-      shape={shape ?? 'semi-round'}
-      size={size ?? 'small'}
-      leadingIcon={icon}
-      title={action.data?.title}
-    >
+      {size}
+      shape={shape ?? 'round'}
+      icon={icon ?? mdiPlus}
+      aria-label={title}
+      title={description}
+    />
+  {:else if type === 'button'}
+    <Button {...common} shape={shape ?? 'semi-round'} size={size ?? 'small'} leadingIcon={icon} title={description}>
       {title}
     </Button>
   {/if}

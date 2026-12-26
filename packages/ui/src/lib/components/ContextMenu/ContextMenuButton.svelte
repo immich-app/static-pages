@@ -3,6 +3,7 @@
   import { menuManager } from '#lib/services/menu-manager.svelte.js';
   import { t } from '#lib/services/translation.svelte.js';
   import type { ContextMenuButtonProps } from '#lib/types.js';
+  import { getVisibleMenuItems } from '#lib/utilities/common.js';
   import { mdiDotsVertical } from '@mdi/js';
 
   const {
@@ -15,17 +16,19 @@
     items,
     bottomItems,
     translations,
+    onOpen,
     ...rest
   }: ContextMenuButtonProps = $props();
 
   const onclick = async (event: Event) => {
     event.stopPropagation();
     event.preventDefault();
+    onOpen?.();
     await menuManager.show({ target: event.currentTarget as HTMLElement, position, items, bottomItems });
   };
 </script>
 
-{#if items.length > 0}
+{#if getVisibleMenuItems(items).length > 0}
   <IconButton
     {icon}
     {color}
