@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.3](https://github.com/immich-app/static-pages/compare/svelte-markdown-preprocess-v0.8.2...svelte-markdown-preprocess-v0.8.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **root.immich.app:** literal &mdash; in blog posts ([#1106](https://github.com/immich-app/static-pages/issues/1106)) ([7d3629c](https://github.com/immich-app/static-pages/commit/7d3629caff462748fb8ebe12be8276c35e6041d9))
+* **svelte-markdown-preprocess:** backslash escapes ([#1134](https://github.com/immich-app/static-pages/issues/1134)) ([afd17b3](https://github.com/immich-app/static-pages/commit/afd17b3867e07b26ad73e5f73d33197dc525053b))
+
 ## [0.8.2](https://github.com/immich-app/static-pages/compare/svelte-markdown-preprocess-v0.8.1...svelte-markdown-preprocess-v0.8.2) (2026-11-20)
 
 
