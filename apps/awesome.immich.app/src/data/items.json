@@ -191,6 +191,13 @@
         "websiteUrl": "https://immich-retrace-demo.holoskii.me",
         "sourceCodeUrl": "https://github.com/holoskii/immich-retrace",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immac",
+        "description": "Unofficial native MacOS Immich client for browsing, editing, and uploading. Browse via window or finder, widgets, watch a folder, search library, manage duplicates, and more",
+        "websiteUrl": "https://itsyourstruly.github.io/immac/",
+        "sourceCodeUrl": "https://github.com/itsyourstruly/immac",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
