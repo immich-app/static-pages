@@ -191,6 +191,12 @@
         "websiteUrl": "https://immich-retrace-demo.holoskii.me",
         "sourceCodeUrl": "https://github.com/holoskii/immich-retrace",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "SpellBook",
+        "description": "Unofficial iPhone and iPad app that brings your photos back through \"spells\" instead of one endless grid: today's date through the years, your year as a paint fan of colors, a dark earth lit up where you've been. Search and the full library are there too. Uses only the Immich API.",
+        "sourceCodeUrl": "https://github.com/silentminty/spellbook",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
