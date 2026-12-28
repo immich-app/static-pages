@@ -168,6 +168,7 @@ export const components: ComponentItem[] = [
   { name: 'DatePicker', icon: mdiCalendar },
   { name: 'EmptyState', icon: mdiTrayRemove },
   { name: 'Field', icon: mdiListBoxOutline, activeIcon: mdiListBox },
+  { name: 'Form', icon: mdiFormTextbox },
   { name: 'FormatBytes', icon: mdiNumeric },
   { name: 'FormModal', icon: mdiWindowMaximize },
   { name: 'FutoLogo', icon: mdiCircleOutline, activeIcon: mdiCircle },

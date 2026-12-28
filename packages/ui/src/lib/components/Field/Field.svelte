@@ -1,18 +1,27 @@
 <script lang="ts">
-  import { setChildContext, setFieldContext, setFieldHelperTextContext } from '#lib/common/context.svelte.js';
+  import {
+    getFormContext,
+    setChildContext,
+    setFieldContext,
+    setFieldHelperTextContext,
+  } from '#lib/common/context.svelte.js';
   import { ChildKey } from '#lib/constants.js';
   import type { FieldContext } from '#lib/types.js';
   import { cleanClass } from '#lib/utilities/internal.js';
   import { type Snippet } from 'svelte';
 
   type Props = FieldContext & {
+    name?: string;
+    ignoreOrder?: boolean;
     class?: string;
     children: Snippet;
   };
 
-  const { class: className, children, ...props }: Props = $props();
+  const { name, ignoreOrder, class: className, children, ...props }: Props = $props();
 
-  const state = $derived(props);
+  const getForm = getFormContext();
+  const dirty = $derived(props.dirty ?? (name ? getForm()?.isDirty(name, { ignoreOrder }) : undefined));
+  const state = $derived({ ...props, dirty });
 
   setFieldContext(() => state);
 

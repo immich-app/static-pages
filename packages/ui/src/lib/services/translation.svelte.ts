@@ -60,6 +60,7 @@ const defaultTranslations = {
   toast_danger_title: 'Error',
 
   save: 'Save',
+  reset: 'Reset',
 
   supporter: 'Supporter',
 
