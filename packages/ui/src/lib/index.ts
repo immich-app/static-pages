@@ -56,6 +56,7 @@ export { default as ControlBarTitle } from '#lib/components/ControlBar/ControlBa
 export { default as DatePicker } from '#lib/components/DatePicker/DatePicker.svelte';
 export { default as EmptyState } from '#lib/components/EmptyState/EmptyState.svelte';
 export { default as Field } from '#lib/components/Field/Field.svelte';
+export { default as Fieldset } from '#lib/components/Fieldset/Fieldset.svelte';
 export { default as FormatBytes } from '#lib/components/FormatBytes/FormatBytes.svelte';
 export { default as FormModal } from '#lib/components/FormModal/FormModal.svelte';
 export { default as FutoLogo } from '#lib/components/FutoLogo/FutoLogo.svelte';

@@ -15,6 +15,7 @@ export const createApp = () => ({
     await combobox(label).click();
     await option(name).click();
   },
+  group: (name: string) => page.getByRole('group', { name, exact: true }),
   radio: (name: string) => page.getByRole('radio', { name, exact: true }),
   image: (name: string) => page.getByRole('img', { name, exact: true }),
   link,
