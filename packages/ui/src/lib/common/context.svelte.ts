@@ -18,11 +18,13 @@ export const getAccordionContext = () => {
 };
 
 const fieldKey = Symbol(withPrefix('field'));
+const fieldHelperTextKey = Symbol(withPrefix('field-helper-text'));
 
 export const setFieldContext = (context: () => FieldContext) => setContext(fieldKey, context);
 export const getFieldContext = () => {
+  const context = getContext<undefined | (() => FieldContext)>(fieldKey);
+
   return () => {
-    const context = getContext(fieldKey) as undefined | (() => FieldContext);
     const {
       label,
       color = 'secondary',
@@ -37,6 +39,11 @@ export const getFieldContext = () => {
     return { label, description, color, invalid, readOnly, required, disabled, ...restProps };
   };
 };
+
+export const setFieldHelperTextContext = (helperTextId: () => string | undefined) =>
+  setContext(fieldHelperTextKey, helperTextId);
+export const getFieldHelperTextId = () =>
+  getContext<undefined | (() => string | undefined)>(fieldHelperTextKey) ?? (() => undefined);
 
 const tableKey = Symbol(withPrefix('table'));
 

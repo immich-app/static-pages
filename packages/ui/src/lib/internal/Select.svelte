@@ -1,13 +1,13 @@
 <script lang="ts" generics="T extends string">
-  import { getFieldContext } from '#lib/common/context.svelte.js';
+  import { getFieldContext, getFieldHelperTextId } from '#lib/common/context.svelte.js';
   import Icon from '#lib/components/Icon/Icon.svelte';
   import Label from '#lib/components/Label/Label.svelte';
-  import Text from '#lib/components/Text/Text.svelte';
   import Tooltip from '#lib/components/Tooltip/Tooltip.svelte';
   import OptionList from '#lib/internal/OptionList.svelte';
   import { styleVariants } from '#lib/styles.js';
   import type { SelectCommonProps, SelectOption } from '#lib/types.js';
-  import { cleanClass, generateId } from '#lib/utilities/internal.js';
+  import FieldDescription from '#lib/internal/FieldDescription.svelte';
+  import { cleanClass, generateId, joinIds } from '#lib/utilities/internal.js';
   import { mdiChevronDown } from '@mdi/js';
   import { Select } from 'bits-ui';
   import { tv } from 'tailwind-variants';
@@ -46,6 +46,7 @@
   };
 
   const context = getFieldContext();
+  const helperTextId = getFieldHelperTextId();
   const { label, description, required, invalid, disabled, ...labelProps } = $derived(context());
   const size = $derived(initialSize ?? labelProps.size ?? 'small');
   const roundedSize = $derived(shape === 'semi-round' ? size : undefined);
@@ -142,7 +143,7 @@
   {/if}
 
   {#if description}
-    <Text color="muted" size="small" id={descriptionId} class="mb-2">{description}</Text>
+    <FieldDescription id={descriptionId} {description} color="muted" class="mb-2" />
   {/if}
 
   <Select.Root
@@ -164,7 +165,8 @@
             shape,
             roundedSize,
           })}
-          aria-describedby={descriptionId}
+          aria-describedby={joinIds(descriptionId, helperTextId())}
+          aria-invalid={invalid || undefined}
           aria-label={label ? undefined : placeholder}
         >
           <div

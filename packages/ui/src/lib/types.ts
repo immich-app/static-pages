@@ -222,12 +222,14 @@ export type LabelProps = {
   size?: Size;
   color?: TextColor;
   requiredIndicator?: boolean;
+  dirty?: boolean;
+  translations?: TranslationProps<'unsaved_change'>;
   children?: Snippet;
 } & HTMLLabelAttributes;
 
 export type FieldContext = {
   label?: string;
-  description?: string;
+  description?: string | Snippet;
   invalid?: boolean;
   disabled?: boolean;
   required?: boolean | 'indicator';

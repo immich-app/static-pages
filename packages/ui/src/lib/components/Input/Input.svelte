@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { getFieldContext } from '#lib/common/context.svelte.js';
+  import { getFieldContext, getFieldHelperTextId } from '#lib/common/context.svelte.js';
   import Label from '#lib/components/Label/Label.svelte';
   import Text from '#lib/components/Text/Text.svelte';
   import InputIcon from '#lib/internal/InputIcon.svelte';
   import { inputContainerStyles, inputStyles } from '#lib/styles.js';
   import type { InputProps } from '#lib/types.js';
-  import { cleanClass } from '#lib/utilities/internal.js';
+  import FieldDescription from '#lib/internal/FieldDescription.svelte';
+  import { cleanClass, joinIds } from '#lib/utilities/internal.js';
   import { tv } from 'tailwind-variants';
 
   let {
@@ -19,10 +20,12 @@
     trailingIcon,
     trailingText,
     inputSize,
+    'aria-describedby': ariaDescribedBy,
     ...restProps
   }: InputProps = $props();
 
   const context = getFieldContext();
+  const helperTextId = getFieldHelperTextId();
 
   const { label, description, readOnly, required, invalid, disabled, ...labelProps } = $derived(context());
   const size = $derived(initialSize ?? labelProps.size ?? 'small');
@@ -48,7 +51,7 @@
   {/if}
 
   {#if description}
-    <Text color="muted" size="small" id={descriptionId} class="mb-2">{description}</Text>
+    <FieldDescription id={descriptionId} {description} color="muted" class="mb-2" />
   {/if}
 
   <div
@@ -72,7 +75,8 @@
       aria-required={!!required}
       {disabled}
       aria-disabled={disabled}
-      aria-describedby={descriptionId}
+      aria-describedby={joinIds(descriptionId, helperTextId(), ariaDescribedBy)}
+      aria-invalid={invalid || undefined}
       readonly={readOnly}
       size={inputSize}
       aria-readonly={readOnly}

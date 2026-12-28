@@ -20,6 +20,8 @@ export const withPrefix = (key: string) => `immich-ui-${key}`;
 let _count = 0;
 export const generateId = (): string => `ui-id-${_count++}`;
 
+export const joinIds = (...ids: Array<string | null | undefined>) => ids.filter(Boolean).join(' ') || undefined;
+
 export const isIconLike = (icon: unknown): icon is IconLike => {
   return typeof icon === 'string' || !!(icon && typeof icon === 'object' && 'path' in icon);
 };

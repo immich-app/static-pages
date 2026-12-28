@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { getFieldContext } from '#lib/common/context.svelte.js';
+  import { getFieldContext, getFieldHelperTextId } from '#lib/common/context.svelte.js';
   import Icon from '#lib/components/Icon/Icon.svelte';
   import Label from '#lib/components/Label/Label.svelte';
-  import Text from '#lib/components/Text/Text.svelte';
   import { styleVariants } from '#lib/styles.js';
   import type { Color, Shape, Size } from '#lib/types.js';
-  import { cleanClass, generateId } from '#lib/utilities/internal.js';
+  import FieldDescription from '#lib/internal/FieldDescription.svelte';
+  import { cleanClass, generateId, joinIds } from '#lib/utilities/internal.js';
   import { mdiCheck, mdiMinus } from '@mdi/js';
   import { Checkbox as CheckboxPrimitive, type WithoutChildrenOrChild } from 'bits-ui';
   import { tv } from 'tailwind-variants';
@@ -25,10 +25,12 @@
     color = 'primary',
     shape = 'semi-round',
     size: initialSize,
+    'aria-describedby': ariaDescribedBy,
     ...restProps
   }: CheckboxProps = $props();
 
   const context = getFieldContext();
+  const helperTextId = getFieldHelperTextId();
   const { readOnly, required, invalid, disabled, label, description, ...labelProps } = $derived(context());
   const size = $derived(initialSize ?? labelProps.size ?? 'small');
 
@@ -87,7 +89,7 @@
   {#if label}
     <Label id={labelId} for={inputId} {label} requiredIndicator={required === 'indicator'} {...labelProps} {size} />
     {#if description}
-      <Text color="secondary" size="small" id={descriptionId}>{description}</Text>
+      <FieldDescription id={descriptionId} {description} color="secondary" />
     {/if}
   {/if}
 
@@ -107,7 +109,8 @@
     disabled={disabled || readOnly}
     required={!!required}
     aria-readonly={disabled || readOnly}
-    aria-describedby={descriptionId}
+    aria-describedby={joinIds(descriptionId, helperTextId(), ariaDescribedBy)}
+    aria-invalid={invalid || undefined}
     {...restProps}
   >
     {#snippet children({ checked, indeterminate })}

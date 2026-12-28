@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { getFieldContext } from '#lib/common/context.svelte.js';
+  import { getFieldContext, getFieldHelperTextId } from '#lib/common/context.svelte.js';
   import Label from '#lib/components/Label/Label.svelte';
-  import Text from '#lib/components/Text/Text.svelte';
   import { styleVariants } from '#lib/styles.js';
   import type { TextareaProps } from '#lib/types.js';
-  import { cleanClass, generateId } from '#lib/utilities/internal.js';
+  import FieldDescription from '#lib/internal/FieldDescription.svelte';
+  import { cleanClass, generateId, joinIds } from '#lib/utilities/internal.js';
   import { tv } from 'tailwind-variants';
 
   let {
@@ -17,12 +17,14 @@
     rows = variant === 'ghost' ? 1 : undefined,
     grow = variant === 'ghost',
     value = $bindable<string>(),
+    'aria-describedby': ariaDescribedBy,
     ...restProps
   }: TextareaProps = $props();
 
   let clientWidth = $state(0);
 
   const context = getFieldContext();
+  const helperTextId = getFieldHelperTextId();
   const { label, description, readOnly, required, invalid, disabled, ...labelProps } = $derived(context());
   const size = $derived(initialSize ?? labelProps.size ?? 'small');
 
@@ -125,7 +127,7 @@
   {/if}
 
   {#if description}
-    <Text color="secondary" size="small" id={descriptionId}>{description}</Text>
+    <FieldDescription id={descriptionId} {description} color="secondary" />
   {/if}
 
   <div class="relative w-full">
@@ -136,7 +138,8 @@
       aria-required={!!required}
       {disabled}
       aria-disabled={disabled}
-      aria-describedby={descriptionId}
+      aria-describedby={joinIds(descriptionId, helperTextId(), ariaDescribedBy)}
+      aria-invalid={invalid || undefined}
       readonly={readOnly}
       aria-readonly={readOnly}
       {rows}

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { getFieldContext } from '#lib/common/context.svelte.js';
+  import { getFieldContext, getFieldHelperTextId } from '#lib/common/context.svelte.js';
   import Label from '#lib/components/Label/Label.svelte';
-  import Text from '#lib/components/Text/Text.svelte';
   import type { Color } from '#lib/types.js';
-  import { cleanClass, generateId } from '#lib/utilities/internal.js';
+  import FieldDescription from '#lib/internal/FieldDescription.svelte';
+  import { cleanClass, generateId, joinIds } from '#lib/utilities/internal.js';
   import { Switch, type WithoutChildrenOrChild } from 'bits-ui';
   import { tv } from 'tailwind-variants';
 
@@ -20,11 +20,13 @@
     ref = $bindable(null),
     color = 'primary',
     class: className,
+    'aria-describedby': ariaDescribedBy,
     ...restProps
   }: Props = $props();
 
   const context = getFieldContext();
-  const { readOnly, required, disabled, label, description, ...labelProps } = $derived(context());
+  const helperTextId = getFieldHelperTextId();
+  const { readOnly, required, invalid, disabled, label, description, ...labelProps } = $derived(context());
   const size = $derived(labelProps.size ?? 'small');
 
   const enabled = $derived(checked && !disabled);
@@ -65,7 +67,7 @@
 
   const inputId = $derived(`input-${id}`);
   const labelId = $derived(label ? `label-${id}` : restProps['aria-labelledby']);
-  const descriptionId = $derived(description ? `description-${id}` : restProps['aria-describedby']);
+  const descriptionId = $derived(description ? `description-${id}` : undefined);
 </script>
 
 <div class={cleanClass(label ? 'flex w-full items-center gap-3' : undefined, className)}>
@@ -73,7 +75,7 @@
     <div class="min-w-0 flex-1 text-start">
       <Label id={labelId} for={inputId} {label} requiredIndicator={required === 'indicator'} {...labelProps} {size} />
       {#if description}
-        <Text color="muted" size="small" id={descriptionId}>{description}</Text>
+        <FieldDescription id={descriptionId} {description} color="muted" />
       {/if}
     </div>
   {/if}
@@ -87,7 +89,8 @@
     required={!!required}
     aria-readonly={readOnly}
     aria-labelledby={labelId}
-    aria-describedby={descriptionId}
+    aria-describedby={joinIds(descriptionId, helperTextId(), ariaDescribedBy)}
+    aria-invalid={invalid || undefined}
     {...restProps}
   >
     <Switch.Thumb class={dot({ fillColor: enabled ? color : 'default' })} />
