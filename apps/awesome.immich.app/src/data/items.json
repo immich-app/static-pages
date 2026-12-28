@@ -496,6 +496,12 @@
         "websiteUrl": "https://finnfreitag.com/projects/immich-geopic",
         "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immissing",
+        "description": "Tells people, the admin, or both when a phone stops backing up. Read-only, uses only the Immich API. Docker.",
+        "sourceCodeUrl": "https://github.com/HomeLabineer/immissing",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
