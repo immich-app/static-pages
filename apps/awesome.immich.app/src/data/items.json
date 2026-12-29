@@ -496,6 +496,12 @@
         "websiteUrl": "https://finnfreitag.com/projects/immich-geopic",
         "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Taxonero",
+        "description": "Identifies the animals, plants and fungi in your photos with local AI models, checks each species against GBIF observations near where the photo was taken, and writes the confirmed ones back to Immich as hierarchical tags. Includes a review dashboard with range maps. Uses only the Immich API and never modifies or deletes your photos.",
+        "sourceCodeUrl": "https://github.com/adn-dan/taxonero",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
