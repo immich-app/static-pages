@@ -191,6 +191,12 @@
         "websiteUrl": "https://immich-retrace-demo.holoskii.me",
         "sourceCodeUrl": "https://github.com/holoskii/immich-retrace",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich Connect",
+        "description": "Chat about photos and share them with people on the same Immich server, one to one or in groups. Uses only the Immich API and keeps no copies of media.",
+        "sourceCodeUrl": "https://github.com/connorpink/immich-connect",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
