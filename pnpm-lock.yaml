@@ -739,8 +739,8 @@ importers:
         specifier: ^4.3.1
         version: 4.3.1
       diff:
-        specifier: ^9.0.0
-        version: 9.0.0
+        specifier: ^10.0.0
+        version: 10.0.1
       feed:
         specifier: ^6.0.0
         version: 6.0.0
@@ -3420,9 +3420,8 @@ packages:
   devtools-protocol@0.0.1766765:
     resolution: {integrity: sha512-WSFivu4hU2A9JoLVD3xjGxP/uEqvj4LPx8bRworwGs+ciVcpHibtTAZ8kEigvxWvJ5Uc8uRIW7pKqUZGXNO8wQ==}
 
-  diff@9.0.0:
-    resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
-    engines: {node: '>=0.3.1'}
+  diff@10.0.1:
+    resolution: {integrity: sha512-fWUzbsVHDNoW/++dd0s3nrRiidk2uU12VJYV+km5D1KrDmYeBytG2aNcdHQqB/M2dHGBtrKAV2/sFVCvk1392w==}
 
   docker-compose@1.5.0:
     resolution: {integrity: sha512-O+eD6c63+BJORUWddXA7uAlI6H1KLDPd/aS14k73nXYpFliM48C3xrrKB3sXsR1Fp/rHUZQe7+fJ+QA7+jepyw==}
@@ -6884,7 +6883,7 @@ snapshots:
 
   '@types/diff@8.0.0':
     dependencies:
-      diff: 9.0.0
+      diff: 10.0.1
 
   '@types/docker-modem@3.0.6':
     dependencies:
@@ -7672,7 +7671,7 @@ snapshots:
 
   devtools-protocol@0.0.1766765: {}
 
-  diff@9.0.0: {}
+  diff@10.0.1: {}
 
   docker-compose@1.5.0:
     dependencies:
