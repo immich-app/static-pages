@@ -351,6 +351,12 @@
         "description": "Turn flatbed scans into an organised Immich library. ImmiScan combines multi-photo cropping, straightening, review, tagging and import in one container with a keyboard-friendly web interface.",
         "sourceCodeUrl": "https://github.com/afalzon/ImmiScan",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Pathifier",
+        "description": "Self-hosted map for Garmin activities and GPX tracks that shows your Immich photos where they were taken and in the matching hike or ride. Photos without GPS are placed on the track by capture time. Uses only the Immich API with a read-only key; correcting photo locations in Immich is optional and needs asset.update.",
+        "sourceCodeUrl": "https://github.com/vailsen/pathifier",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
