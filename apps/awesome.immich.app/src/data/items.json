@@ -130,6 +130,12 @@
         "sourceCodeUrl": "https://github.com/MateEke/picture-frame"
       },
       {
+        "title": "Glassworks Photos",
+        "description": "Turns an Android tablet running a Home Assistant dashboard into a photo frame when idle. Shows photos and videos from an Immich album with an optional clock.",
+        "websiteUrl": "https://www.glassworks.dev/docs/shards/photos",
+        "sourceCodeUrl": "https://github.com/GlassworksHQ/glassworks/tree/main/shards/photos"
+      },
+      {
         "title": "Immich Screensaver",
         "description": "Native Windows screensaver that shows photos from your Immich server, with a different photo on each monitor, album selection, configurable crossfades and a clock overlay.",
         "websiteUrl": "https://www.schottstaedt.net/en/immich-screensaver-windows",
