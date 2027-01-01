@@ -291,6 +291,12 @@
         "description": "Export the GPS-tagged photos of an Immich album to KML 2.2 or KMZ, with timestamps, camera metadata, optional per-day folders and a chronological route track. Read-only album API with your own API key, or offline from exported album JSON.",
         "sourceCodeUrl": "https://github.com/TaroSchenker/immich-album-kml",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "immich-query-albums",
+        "description": "Zero-dependency Python CLI to create and idempotently sync private Immich v4 albums from declarative boolean expressions over recognized people and GPS geofences (circles, bounding boxes, named place aliases, GeoNames places, and administrative locations).",
+        "sourceCodeUrl": "https://github.com/seb4stien/immich-query-albums",
+        "tags": ["Vibe-Coded"]
       }
     ]
   },
