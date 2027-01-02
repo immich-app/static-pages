@@ -496,6 +496,12 @@
         "websiteUrl": "https://finnfreitag.com/projects/immich-geopic",
         "sourceCodeUrl": "https://github.com/finn-freitag/Immich-GeoPic",
         "tags": ["Vibe-Coded"]
+      },
+      {
+        "title": "Immich-Go GUI",
+        "description": "Cross-platform desktop GUI (Windows, macOS, Linux) for immich-go. Visually configure bulk upload, archive, stack, and automated background backup workflows from local folders, Google Photos Takeout, iCloud, Picasa, and other Immich servers, with multi-server profiles, OS keyring secret storage, masked command previews, dry runs, and an embedded terminal.",
+        "websiteUrl": "https://shitan198u.github.io/immich-go-gui/",
+        "sourceCodeUrl": "https://github.com/shitan198u/immich-go-gui"
       }
     ]
   },
