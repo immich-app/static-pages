@@ -455,6 +455,7 @@
       {
         "title": "BotaniSense for Immich",
         "description": "Finds the plant photos in your Immich library, boxes each plant with its own bundled detector (even in a crowded shot of pots) and groups similar plants into named collections, with BioCLIP-2 species suggestions, species/genus/family views, a map and smart-album sync. Docker (CPU-only) or native on Apple Silicon.",
+        "websiteUrl": "https://botanisense.app/immich.html",
         "sourceCodeUrl": "https://github.com/cxcxcxcx/botanisense-for-immich",
         "tags": ["Vibe-Coded"]
       },
